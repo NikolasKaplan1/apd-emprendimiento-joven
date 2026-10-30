@@ -1,0 +1,17 @@
+# Sistema
+.DS_Store
+
+# Credenciales
+.env
+*.properties
+
+# Ficheros grandes (dejar el enlace en la ficha)
+*.zip
+*.sav
+*.dta
+*.parquet
+datos/originales/**/*.csv
+!datos/originales/**/muestra_*.csv
+
+# Pentaho
+*.log
