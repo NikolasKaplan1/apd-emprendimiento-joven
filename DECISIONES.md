@@ -1,7 +1,60 @@
 # Decisiones
 
-| Fecha | Decisión | Por qué |
-|---|---|---|
-| 23/10/2026 | Un solo hecho, EMPRENDIMIENTO, con dimensiones Territorio, Año, Sector y Perfil | Lo pidió la profesora: diseño más sencillo y ampliar solo si hay datos |
-| 23/10/2026 | Pentaho para toda la ETL; Python solo justificado | Pentaho es obligatorio en la práctica |
-| 23/10/2026 | Dos BD en MySQL: `staging` y `almacen` | Lo elegido se carga primero en una BD intermedia |
+Aquí se apuntan las decisiones de diseño del proyecto y las que hemos ido tomando al investigar las fuentes y descubrir cómo vienen los datos (un formato raro, una fila que se pierde, una fuente que ya no se actualiza). Cada una lleva la fecha, el porqué y **quién lo decidió**, para que haya trazabilidad. Si algo falla o hay que cambiarlo, se sabe de dónde viene y a quién preguntar.
+
+Las decisiones de la exploración (F0) que tomó una sola persona se revisan en grupo en la puesta en común del 06/11.
+
+## Diseño y alcance
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 16/10/2026 | Tema de emprender siendo joven en España frente a Europa | Hay varias fuentes abiertas y la pregunta es clara | Grupo |
+| 22/10/2026 | Explorar todas las columnas y quitar del diseño lo que no tenga datos. La IA entra solo como atributo de la empresa | Lo indicó el profesor | Profesor |
+| 23/10/2026 | Un solo hecho, EMPRENDIMIENTO, con dimensiones Territorio, Año, Sector y Perfil | Lo pidió la profesora. Diseño más sencillo y ampliar solo si hay datos | Profesora |
+| 23/10/2026 | Pentaho para toda la ETL y Python solo justificado | Pentaho es obligatorio en la práctica | Profesora |
+| 23/10/2026 | Dos BD en MySQL, `staging` y `almacen` | Lo elegido se carga primero en una BD intermedia | Profesora |
+| 30/10/2026 | Usar a la vez el GEM por persona y el GEM por país, integrados por Territorio y Año, con 2019-2022 como periodo común de partida | La profesora pidió integrarlos. Los datos por persona acaban en 2022 y ve difícil interpolar cuatro años | Profesora |
+| 30/10/2026 | Python solo para pasar el `.sav` del GEM a CSV | Pentaho no lee ficheros `.sav`. La profesora dio el visto bueno | Grupo y profesora |
+| 30/10/2026 | En la limpieza se filtra Europa y se quita el resto de países | La pregunta compara España con Europa | Grupo |
+| 05/11/2026 | Alargar el análisis hasta 2025-2026 con fuentes que tengan datos reales, sin interpolar | Lo sugirió la profesora el 30/10 | Rares |
+| 05/11/2026 | No usar los indicadores *Doing Business* del Banco Mundial (días y coste de abrir una empresa) | El Banco Mundial cerró ese informe en 2021 | Rares |
+
+## Exploración de fuentes (F0)
+
+Cómo hemos buscado, guardado y documentado las fuentes.
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 30/10/2026 | Cada uno sube lo que encuentra a `datasets_raw/<nombre>/`, sin *pull request*, y se pone en común antes de decidir qué fuentes se quedan | Ir rápido mientras se explora | Grupo |
+| 05/11/2026 | Cada fuente se descarga con un script y se guarda tal cual, sin tocarla | Cualquiera puede volver a bajarla. El enunciado pide un repositorio reproducible | Rares |
+| 05/11/2026 | Cada fuente lleva una ficha con qué trae cada fichero, los años, las columnas, la licencia y los problemas detectados | Sirve para elegir fuentes y para el Apartado 2 | Rares |
+| 05/11/2026 | Los ficheros de más de 45 MB no se suben y se bajan con su script | GitHub avisa a partir de 50 MB y rechaza a partir de 100 MB | Rares |
+
+## Pentaho
+
+Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
+
+| Fecha | Decisión | Qué descubrimos o por qué | Quién lo decidió |
+|---|---|---|---|
+| 05/11/2026 | Un `.ktr` de exploración por fuente, con un paso de lectura por fichero y sin unir nada | Al abrir una fuente se ven todas sus tablas y cada paso se comprueba por separado | Rares |
+| 05/11/2026 | Rutas relativas con `${Internal.Entry.Current.Directory}` | Los `.ktr` abren igual en el ordenador de cualquiera | Rares |
+| 05/11/2026 | En la exploración todo se lee como texto (String), salvo la Seguridad Social | Explorar es ver los datos tal cual. Con tipos, valores como `-` o `3.360,5` paran la lectura antes de verlos. Los tipos se fijan al limpiar | Rares |
+| 05/11/2026 | Los campos se escriben a mano cuando el fichero trae líneas de título antes de la cabecera | *Get Fields* toma siempre la primera línea como cabecera y salía una sola columna | Rares |
+| 05/11/2026 | Seguridad Social con *Text file input*, codificación ISO-8859-1, formato `mixed` y 2 líneas de cabecera | Con 3 líneas se perdía la primera fila de datos sin dar error, porque con *No empty rows* la línea vacía no cuenta como cabecera | Rares |
+| 05/11/2026 | Excel del Ministerio con el motor *POI Streaming* | Con el motor normal las 19 comunidades autónomas salían vacías sin dar error | Rares |
+| 05/11/2026 | En el Excel del Ministerio se leen todos los grupos de edad y se quitan las columnas vacías ya en la exploración | Con todos los grupos se valida que la suma da el total y se compara a los jóvenes con el resto | Rares |
+| 05/11/2026 | Los nombres de campo que empiezan por número llevan un prefijo (`edad_16_25`) | Un nombre que empieza por número da problemas en MySQL | Rares |
+| 05/11/2026 | Cada `.ktr` se valida contando filas con `validar_ktr.py`, que compara lo que lee Pentaho con lo que tiene el fichero | Pentaho puede perder filas sin avisar, como pasó con la Seguridad Social y el Ministerio | Rares |
+
+## Repositorio
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 05/11/2026 | README centrado en lo que pide el enunciado (resumen, fuentes con licencia, apartados, reproducción, licencia y referencias) | El Apartado 8 puntúa justo eso y da contexto común al grupo | Rares |
+
+## Pendiente de decidir en grupo
+
+- Qué fuentes se quedan y qué países se comparan.
+- Si se añade la comunidad autónoma como dimensión, solo para España.
+- El reparto de los apartados.
+- La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
