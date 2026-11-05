@@ -155,4 +155,4 @@ Mientras dura la exploración, los scripts y los `.ktr` están en `datasets_raw/
 
 ## Autores
 
-Rares Andrei Mocanu · Nicolás · Alex · Germán
+Rares Andrei Mocanu · Nikolas Moses Kaplan · Alejandro Párraga Sánchez · Germán Hurtado Rodríguez
