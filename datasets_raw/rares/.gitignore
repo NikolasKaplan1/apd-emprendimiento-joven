@@ -1,0 +1,7 @@
+# Pasan de 45 MB y GitHub avisa a partir de 50 MB y rechaza a partir de 100 MB.
+# Se regeneran con el script de su fuente (ver LEEME.md).
+eurostat/bd_size.csv
+eurostat/ilc_li04.csv
+ine/dirce_empresas_ccaa_actividad_estrato_73020.csv
+ocde/tie_altas_bajas_quiebras.csv
+*.gz

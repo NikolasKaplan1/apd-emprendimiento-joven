@@ -1,0 +1,70 @@
+columna,descripcion,codigo,significado
+ctryalp,Country Internet Alphanumeric (2-letter),,
+yrsurv,Year survey was administered,,
+gender,A.  What is your gender?,-2.0,Refused
+gender,A.  What is your gender?,-1.0,Don't Know
+gender,A.  What is your gender?,1.0,Male
+gender,A.  What is your gender?,2.0,Female
+age,B.  What is your current age (in years)?,-2.0,Refused
+age,B.  What is your current age (in years)?,-1.0,Don't Know
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,1.0,0-17
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,2.0,18-24
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,3.0,25-34
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,4.0,35-44
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,5.0,45-54
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,6.0,55-64
+age9c,D.  Age range for all respondents recoded from AGE and AGE7c.,7.0,65-120
+WEIGHT_L,"Weight for 18-64 labour force, adjusted to census data",,
+GEMEDUC,GEMEDUC. GEM harmonized educational attaiment,-2.0,CAN NOT CODE
+GEMEDUC,GEMEDUC. GEM harmonized educational attaiment,0.0,NONE
+GEMEDUC,GEMEDUC. GEM harmonized educational attaiment,111.0,SOME SECONDARY
+GEMEDUC,GEMEDUC. GEM harmonized educational attaiment,1212.0,SECONDARY DEGREE
+GEMEDUC,GEMEDUC. GEM harmonized educational attaiment,1316.0,POST SECONDARY
+GEMEDUC,GEMEDUC. GEM harmonized educational attaiment,1720.0,GRAD EXP
+GEMWORK3,GEMWORK3. GEM harmonized work status: 3 categories,-2.0,"Missing, cannot classify"
+GEMWORK3,GEMWORK3. GEM harmonized work status: 3 categories,10.0,"Work:F-T, P-T"
+GEMWORK3,GEMWORK3. GEM harmonized work status: 3 categories,20.0,Not working
+GEMWORK3,GEMWORK3. GEM harmonized work status: 3 categories,30.0,Retired students
+GEMHHINC,GEMHHINC. GEM income recoded into thirds,-2.0,Miss/cannot code
+GEMHHINC,GEMHHINC. GEM income recoded into thirds,33.0,Lowest 33%tile
+GEMHHINC,GEMHHINC. GEM income recoded into thirds,3467.0,Middle 33%tile
+GEMHHINC,GEMHHINC. GEM income recoded into thirds,68100.0,Upper  33%tile
+TEAyy,Involved in Total early-stage Entrepreneurial Activity,0.0,No
+TEAyy,Involved in Total early-stage Entrepreneurial Activity,1.0,Yes
+OWNMGEyy,OWNS AND MANAGES OWN BUSINESS (compressed for DK/REF),0.0,NO
+OWNMGEyy,OWNS AND MANAGES OWN BUSINESS (compressed for DK/REF),1.0,YES
+SUSKILyy,"Has the knowledge, skill and experience required to start a new business, agree/disagree",-2.0,Refused
+SUSKILyy,"Has the knowledge, skill and experience required to start a new business, agree/disagree",-1.0,Don't Know
+SUSKILyy,"Has the knowledge, skill and experience required to start a new business, agree/disagree",0.0,DISAGREE
+SUSKILyy,"Has the knowledge, skill and experience required to start a new business, agree/disagree",1.0,AGREE
+FRFAILyy,"Would not start a business for fear it might fail, agree/other",0.0,DISAGREE
+FRFAILyy,"Would not start a business for fear it might fail, agree/other",1.0,AGREE
+FRFAILyy,"Would not start a business for fear it might fail, agree/other",8.0,DONT KNOW / NO OPINION
+FRFAILyy,"Would not start a business for fear it might fail, agree/other",9.0,REFUSED
+TEAyyTEC,TEA: Technology sector,0.0,NO/LOW TECHNOLOGY SECTOR
+TEAyyTEC,TEA: Technology sector,1.0,MEDIUM- OR HIGH-TECH SECTOR
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",-2.0,NOT CLASSIFIED/MISSING
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",1.0,"AGRICULTURE,FORESTRY,FISHING"
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",2.0,"MINING,CONSTRUCTION"
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",3.0,MANUFACTURING
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",4.0,"UTILISATION, TRANSPORT, STORAGE"
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",5.0,WHOLESALE TRADE
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",6.0,"RETAIL TRADE, HOTELS & RESTAURANTS"
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",7.0,INFORMATION AND COMMUNICATION
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",8.0,"FINANCIAL INTERMEDIATION, REAL ESTATE ACTIVITIES"
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",9.0,PROFESSIONAL SERVICES
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",10.0,ADMINISTRATIVE SERVICES
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",11.0,"GOVERNMENT, HEALTH, EDUCATION, SOCIAL SERVICES"
+TEAISIC4_1D,"TEA: Industry ISIC version 4, 1-digit code",12.0,PERSONAL/CONSUMER SERVICE ACTIVITIES
+TEAyyJNW,"TEA: current number of jobs, 4 categories",1.0,No job
+TEAyyJNW,"TEA: current number of jobs, 4 categories",2.0,1-5 jobs
+TEAyyJNW,"TEA: current number of jobs, 4 categories",3.0,6-19 jobs
+TEAyyJNW,"TEA: current number of jobs, 4 categories",4.0,20+ jobs
+TEAyyJ5Y,"TEA: expected number of jobs, 4 categories",1.0,No job
+TEAyyJ5Y,"TEA: expected number of jobs, 4 categories",2.0,1-5 jobs
+TEAyyJ5Y,"TEA: expected number of jobs, 4 categories",3.0,6-19 jobs
+TEAyyJ5Y,"TEA: expected number of jobs, 4 categories",4.0,20+ jobs
+TEAyyMOT4yes,Early-stage entrepreneur motive: To earn a living because jobs are scarce,0.0,No/No opinion
+TEAyyMOT4yes,Early-stage entrepreneur motive: To earn a living because jobs are scarce,1.0,Yes
+TEAyyMOT4yes,Early-stage entrepreneur motive: To earn a living because jobs are scarce,8.0,Dont know
+TEAyyMOT4yes,Early-stage entrepreneur motive: To earn a living because jobs are scarce,9.0,Refused

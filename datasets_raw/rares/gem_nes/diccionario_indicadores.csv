@@ -1,0 +1,13 @@
+posicion,id_gem,descripcion
+4,financing_for_entrepreneurs,The availability of financial resources—equity and debt—for small and medium enterprises (SMEs) (including grants and subsidies)
+5,governmental_support_and_policies,The extent to which public policies support entrepreneurship - entrepreneurship as a relevant economic issue
+6,taxes_and_bureaucracy,The extent to which public policies support entrepreneurship - taxes or regulations are either size-neutral or encourage new and SMEs
+7,governmental_programs,"The presence and quality of programs directly assisting SMEs at all levels of government (national, regional, municipal)"
+8,basic_school_entrepreneurial_education_and_training,The extent to which training in creating or managing SMEs is incorporated within the education and training system at primary and secondary levels
+9,post_school_entrepreneurial_education_and_training,"The extent to which training in creating or managing SMEs is incorporated within the education and training system in higher education such as vocational, college, business schools, etc."
+10,rd_transfer,The extent to which national research and development will lead to new commercial opportunities and is available to SMEs
+11,commercial_and_professional_infrastructure,"The presence of property rights, commercial, accounting and other legal and assessment services and institutions that support or promote SMEs"
+12,internal_market_dynamics,The level of change in markets from year to year
+13,internal_market_openness,The extent to which new firms are free to enter existing markets
+14,physical_and_services_infrastructure,"Ease of access to physical resources—communication, utilities, transportation, land or space—at a price that does not discriminate against SMEs"
+15,cultural_and_social_norms,The extent to which social and cultural norms encourage or allow actions leading to new business methods or activities that can potentially increase personal wealth and income
