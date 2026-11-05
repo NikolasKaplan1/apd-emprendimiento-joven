@@ -1,31 +1,158 @@
 # Emprender siendo joven en España frente a Europa
 
-Práctica en grupo de **Adquisición y Preparación de Datos** (3º GIIA, Universidad de Alicante).
+![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
+![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
+![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
+![Estado](https://img.shields.io/badge/estado-F0%20exploración-yellow)
 
-Rares, Nicolás, Alex y Germán.
+Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
-## Qué hay en cada carpeta
+> **¿Le compensa a un joven emprender en España, comparado con Europa, y en qué situaciones?**
 
-| Carpeta | Contenido |
-|---|---|
-| `datos/originales/` | Datos tal cual se descargan (GEM, INE, Eurostat…). Los ficheros grandes no se suben: se deja el enlace en su ficha. |
-| `fichas/` | Una ficha por fuente: qué es, columnas, años y problemas. |
-| `pentaho/` | Transformaciones (`.ktr`) y trabajos (`.kjb`). Siempre con rutas relativas. |
-| `sql/` | Creación de las BD `staging` y `almacen` (MySQL). |
-| `graficos/` | Visualizaciones. |
-| `memoria/` | Memoria de la práctica. |
+Integramos datos abiertos de ocho fuentes públicas en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho. Después publicamos parte de los datos como tripletas con schema.org y respondemos a las preguntas con dos visualizaciones.
+
+---
+
+## Preguntas
+
+| # | Pregunta | Versión | Datos hasta |
+|---|---|---|---|
+| P1 | ¿Se emprende más o menos en España que en la UE? | v1 | 2025 |
+| P4 | ¿Cuánto autoempleo joven hay y dónde? | v1 | 09/2026 |
+| P5 | ¿Emprenden más los hombres o las mujeres? | v1 | 2025-2026 |
+| P6 | ¿En qué sectores emprenden más los jóvenes? | v1 | 2025 |
+| P2 | ¿Cuántas empresas sobreviven? | v2 | 2024-2026 |
+| P3 | ¿Se gana más por cuenta propia o ajena? | v2 | 2025 |
+| P7 | ¿Qué estudios tienen los que emprenden? | v2-v3 | 2025 |
+| P8 | ¿Influyen la financiación o la formación en emprendimiento? | v3 | 2025 |
+
+La **v1** es lo mínimo que tiene que funcionar. La v2 y la v3 se añaden si los datos y el tiempo lo permiten.
+
+## Flujo de datos
+
+```mermaid
+flowchart LR
+    F["Fuentes abiertas<br/>GEM · Eurostat · INE · Ministerio<br/>Seg. Social · Banco Mundial · OCDE"] -->|scripts de descarga| O["datos/originales"]
+    O -->|Pentaho| S[("MySQL<br/>staging")]
+    W["Wikidata"] -->|enriquecimiento| S
+    S -->|"Pentaho<br/>limpieza, transformación y validación"| A[("MySQL<br/>almacen")]
+    A --> T["Tripletas<br/>schema.org"]
+    A --> V["2 visualizaciones"]
+```
+
+El modelo tiene **un hecho, EMPRENDIMIENTO**, con las dimensiones Territorio, Año, Sector y Perfil de la persona. Los datos del GEM por persona (hasta 2022) y por país (hasta 2025) se integran por Territorio y Año.
+
+## Fuentes de datos
+
+| Fuente | Qué aporta | Hasta | Licencia |
+|---|---|---|---|
+| [GEM](https://www.gemconsortium.org/data), encuesta a adultos (APS) | Emprendimiento por persona (edad, sexo, estudios, sector) y por país | 2022 por persona, 2025 por país | ⚠️ Por confirmar |
+| [GEM](https://www.gemconsortium.org/data/key-nes), encuesta a expertos (NES) | Financiación, formación y políticas por país | 2025 | ⚠️ Por confirmar |
+| [Eurostat](https://ec.europa.eu/eurostat) | Autónomos por edad, sector y estudios, renta y pobreza por situación laboral, demografía de empresas, IA en empresas | 2025 | [CC BY 4.0](https://ec.europa.eu/eurostat/help/copyright-notice) |
+| [INE](https://www.ine.es) | EPA (autónomos por edad), salarios por edad, DIRCE y sociedades mercantiles | 2026 T3 | [CC BY 4.0](https://ine.es/dyngs/AYU/index.htm?cid=125) |
+| [Ministerio de Trabajo](https://www.mites.gob.es/es/estadisticas/mercado_trabajo/TAASS/welcome.htm) | Autónomos afiliados por edad, comunidad, antigüedad, altas y bajas | 09/2026 | ⚠️ Por confirmar |
+| [Seguridad Social](https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen) | Afiliados por comunidad, edad y régimen (RETA) | 10/2026 | ⚠️ Por confirmar |
+| [Banco Mundial](https://data.worldbank.org) | Autónomos, paro joven, empresas nuevas, PIB per cápita y crédito | 2025 | [CC BY 4.0](https://www.worldbank.org/en/about/legal/Permissions) |
+| [OCDE](https://www.oecd.org/en/data.html) | Altas, bajas y quiebras de empresas por trimestre | 2025 T2 | ⚠️ Por confirmar |
+| [Wikidata](https://www.wikidata.org) | Tabla de países para cruzar fuentes y enriquecer | — | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) |
+
+Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y su script de descarga.
+
+## Cómo responde al enunciado
+
+| Apartado | Peso | Dónde está | Estado |
+|---|---|---|---|
+| 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
+| 2. Necesidades de datos y selección de fuentes | 10 % | `fichas/`, `datasets_raw/` | 🟡 En curso |
+| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | `sql/` | ⏳ |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | `pentaho/` | 🟡 Exploración hecha |
+| 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
+| 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
+| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
+| 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 En curso |
+| Exposición y defensa | 10 % | — | ⏳ |
+
+**Apartado 4.** Las siete tareas son obligatorias y cada una queda documentada, también las que no apliquen, con la comprobación hecha. Son corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer, detectar y tratar atípicos (con gráfico de caja) y validar. Un trabajo (`.kjb`) orquesta todas las transformaciones.
+
+## Estructura
+
+```
+├── datasets_raw/<nombre>/   Exploración (F0). Lo que ha encontrado cada uno, con su LEEME.md
+├── datos/originales/        Fuentes elegidas, tal cual se descargan
+├── fichas/                  Una ficha por fuente
+├── scripts/                 Descarga de cada fuente
+├── pentaho/                 Transformaciones (.ktr) y trabajo (.kjb), con rutas relativas
+├── sql/                     Creación de las bases de datos staging y almacen
+├── tripletas/               Datos en schema.org
+├── graficos/                Visualizaciones
+├── memoria/                 Memoria en PDF
+├── DECISIONES.md            Decisiones del grupo con fecha y porqué
+└── README.md
+```
+
+`scripts/` y `tripletas/` se crearán cuando elijamos las fuentes y lleguemos al Apartado 5.
+
+## Reproducir el trabajo
+
+**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 (solo para descargar).
+
+1. Clonar el repositorio.
+   ```bash
+   git clone https://github.com/NikolasKaplan1/apd-emprendimiento-joven.git
+   cd apd-emprendimiento-joven
+   ```
+2. Descargar los ficheros que no se suben por tamaño, con el script de su fuente (`bash scripts/descargar_<fuente>.sh`).
+3. Crear las bases de datos con los scripts de `sql/`.
+4. Ejecutar en Spoon el trabajo de `pentaho/`, que limpia y carga todo.
+
+Mientras dura la exploración, los scripts y los `.ktr` están en `datasets_raw/<nombre>/`. Por ejemplo, `datasets_raw/rares/scripts/validar_ktr.py` comprueba que cada `.ktr` lee todas las filas de su fichero.
 
 ## Cómo trabajamos
 
-- Nadie sube directo a `main`. Cada tarea en su rama y entra por *pull request* revisada por otro compañero.
-- Cada decisión importante va a `DECISIONES.md` con fecha y porqué.
-- Sin contraseñas ni ficheros enormes en el repositorio.
+- **Exploración (F0).** Cada uno sube lo suyo a `datasets_raw/<nombre>/` y se pone en común en clase.
+- **Desde F1.** Nadie sube directo a `main`. Cada tarea va en su rama y entra por *pull request* revisada por otro compañero.
+- Cada decisión importante va a [`DECISIONES.md`](DECISIONES.md).
+- Sin contraseñas ni ficheros de más de 50 MB. GitHub rechaza los de más de 100 MB.
 
-## Fechas
+## Indicaciones del profesorado
 
-| Cuándo | Qué |
+| Fecha | Indicación |
 |---|---|
-| Noviembre | Almacén en MySQL y limpieza en Pentaho |
-| Principios de diciembre | Tripletas, 2 gráficos y memoria |
-| 11/12 | Entrega (objetivo: 10/12) |
-| 18/12 | Defensa (provisional) |
+| 22/10 | Explorar todas las columnas y quitar del diseño lo que no tenga datos. Buscar medidas como el capital social. La IA, solo como atributo de empresa |
+| 23/10 | Un solo hecho, EMPRENDIMIENTO, con la persona como dimensión. Empezar sencillo y ampliar si hay datos |
+| 23/10 | Un almacén intermedio (`staging`) antes del almacén final. Pentaho obligatorio y Python solo justificado |
+| 30/10 | Integrar el GEM por persona y por país. Periodo común 2019-2022, salvo fuentes con datos reales más recientes |
+| 30/10 | Todas las tareas del Apartado 4 son obligatorias. Si una no aplica, se justifica que se ha comprobado |
+
+## Calendario
+
+| Fase | Qué | Fecha |
+|---|---|---|
+| **F0** | Explorar las fuentes y ponerlas en común | 06/11 |
+| F1 | Apartados 1 y 2 | 06/11 |
+| F2 | Diseño del almacén y SQL | 13/11 |
+| F3 | Limpieza y carga con Pentaho | 20/11 a 27/11 |
+| F4 | Tripletas y visualizaciones | 04/12 |
+| F5 | Memoria y repositorio | 10/12 |
+| | **Entrega** | **11/12** |
+| | Defensa (provisional) | 18/12 |
+
+## Licencia
+
+⚠️ **Pendiente de decidir en grupo.** La propuesta es MIT para el código (scripts, `.ktr`, SQL) y CC BY 4.0 para la documentación y los datos elaborados por nosotros. Los datos originales mantienen la licencia de su fuente (ver la tabla de fuentes).
+
+## Referencias
+
+- Global Entrepreneurship Monitor. *Adult Population Survey* y *National Expert Survey*. https://www.gemconsortium.org/data
+- Eurostat. Base de datos de difusión. https://ec.europa.eu/eurostat/data/database
+- Instituto Nacional de Estadística. EPA, Encuesta Anual de Estructura Salarial, DIRCE y Sociedades Mercantiles. https://www.ine.es
+- Ministerio de Trabajo y Economía Social. Estadística de personas trabajadoras por cuenta propia afiliadas a la Seguridad Social. https://www.mites.gob.es/es/estadisticas/mercado_trabajo/TAASS/welcome.htm
+- Seguridad Social. Afiliados medios, vía datos.gob.es. https://datos.gob.es
+- Banco Mundial. World Development Indicators. https://data.worldbank.org
+- OCDE. Timely Indicators of Entrepreneurship. https://data-explorer.oecd.org
+- Wikidata. https://www.wikidata.org
+- schema.org. https://schema.org
+
+## Autores
+
+Rares Andrei Mocanu · Nicolás · Alex · Germán
