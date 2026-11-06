@@ -1,0 +1,35 @@
+# Transformaciones de Pentaho
+
+Todas usan rutas relativas (`${Internal.Entry.Current.Directory}`), así que abren igual en cualquier ordenador si se mantiene la estructura del repositorio.
+
+## Exploración (`exploracion/`)
+
+Un `.ktr` por fuente, con un paso de lectura por fichero, para abrir cualquier dato en Spoon y hacer *Preview*. **No limpian nada**, porque es la fase de exploración. Todo se lee como texto (salvo la Seguridad Social) para ver los datos tal cual. Los tipos se fijan al limpiar.
+
+| `.ktr` | Pasos | Filas |
+|---|---|---|
+| `f0_explorar_eurostat` | 18 | 3.533.755 |
+| `f0_explorar_ine` | 13 | 612.509 |
+| `f0_explorar_ocde` | 1 | 347.320 |
+| `f0_explorar_gem_persona` | 5 (4 años y el diccionario) | 289.784 |
+| `f0_explorar_gem_2022` | 1 | 84.217 |
+| `f0_explorar_ss_regimen` | 1 | 3.560 |
+| `f0_explorar_ss_edad` | 1 | 3.560 |
+| `f0_explorar_banco_mundial` | 8 (7 indicadores y los metadatos) | 2.127 |
+| `f0_explorar_gem_nes` | 2 (datos y diccionario) | 1.239 |
+| `f0_explorar_gem_indicadores` | 1 | 1.227 |
+| `f0_explorar_gem_pais` | 4 | 189 |
+| `f0_explorar_ministerio_aut9` | 2 (lectura y quitar columnas vacías) | 107 |
+| `f0_explorar_wikidata` | 1 | 60 |
+
+## Integración
+
+| `.ktr` | Qué hace | Autor |
+|---|---|---|
+| `GEM_unificar_anios` | Lee los siete años de `gem_aps_persona_mundo/`, se queda con 14 columnas, les quita el sufijo del año (`TEAyy`, `TEA18` → `TEA`) y escribe `datos/intermedios/GEM_unificado.csv` (1.201.481 filas) | Germán |
+
+El parámetro `DATA_DIR` es la carpeta de los CSV y por defecto apunta a `datos/originales/gem_aps_persona_mundo/`. Pentaho busca cada columna **por su nombre en la cabecera**, no por su posición, y eso importa porque `gender` es la columna 148 en 2015 y la 10 en 2019.
+
+## Comprobación
+
+`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 06/11/2026 son **14 `.ktr` y 73 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)).

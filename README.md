@@ -63,9 +63,9 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | Apartado | Peso | Dónde está | Estado |
 |---|---|---|---|
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
-| 2. Necesidades de datos y selección de fuentes | 10 % | `fichas/`, `datasets_raw/` | 🟡 En curso |
+| 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | `sql/` | ⏳ |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | `pentaho/` | 🟡 Exploración hecha |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Exploración hecha |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
@@ -77,20 +77,23 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ## Estructura
 
 ```
-├── datasets_raw/<nombre>/   Exploración (F0). Lo que ha encontrado cada uno, con su LEEME.md
-├── datos/originales/        Fuentes elegidas, tal cual se descargan
-├── fichas/                  Una ficha por fuente
-├── scripts/                 Descarga de cada fuente
-├── pentaho/                 Transformaciones (.ktr) y trabajo (.kjb), con rutas relativas
-├── sql/                     Creación de las bases de datos staging y almacen
-├── tripletas/               Datos en schema.org
-├── graficos/                Visualizaciones
-├── memoria/                 Memoria en PDF
-├── DECISIONES.md            Decisiones del grupo con fecha y porqué
+├── datos/
+│   ├── originales/<fuente>/   Cada fuente tal cual se descarga, sin tocar
+│   └── intermedios/           Salidas de Pentaho que se regeneran (no se suben)
+├── fichas/                    Una ficha por fuente y un índice (README.md)
+├── scripts/                   Descarga de cada fuente, paso del .sav a CSV y validación de los .ktr
+├── pentaho/
+│   ├── exploracion/           Un .ktr por fuente para ver los datos (F0)
+│   └── *.ktr, *.kjb           Integración, limpieza y carga, con rutas relativas
+├── sql/                       Creación de las bases de datos staging y almacen
+├── tripletas/                 Datos en schema.org
+├── graficos/                  Visualizaciones
+├── memoria/                   Memoria en PDF
+├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
 
-`scripts/` y `tripletas/` se crearán cuando elijamos las fuentes y lleguemos al Apartado 5.
+`tripletas/` se creará al llegar al Apartado 5.
 
 ## Reproducir el trabajo
 
@@ -101,20 +104,15 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
    git clone https://github.com/NikolasKaplan1/apd-emprendimiento-joven.git
    cd apd-emprendimiento-joven
    ```
-2. Descargar los ficheros que no se suben por tamaño, con el script de su fuente (`bash scripts/descargar_<fuente>.sh`).
+2. Descargar los ficheros que no se suben por tamaño. La lista y el comando de cada uno están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
 3. Crear las bases de datos con los scripts de `sql/`.
 4. Ejecutar en Spoon el trabajo de `pentaho/`, que limpia y carga todo.
 
-Mientras dura la exploración, los scripts y los `.ktr` están en `datasets_raw/<nombre>/`. Por ejemplo, `datasets_raw/rares/scripts/validar_ktr.py` comprueba que cada `.ktr` lee todas las filas de su fichero.
-
-| Carpeta | Qué hay |
-|---|---|
-| [`datasets_raw/rares/`](datasets_raw/rares/LEEME.md) | Las ocho fuentes con su ficha, su script de descarga y un `.ktr` de exploración por fuente |
-| [`datasets_raw/german/`](datasets_raw/german/LEEME.md) | El GEM por persona de 2015 a 2022 de todo el mundo y un `.ktr` que junta los siete años en una tabla |
+Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 
 ## Cómo trabajamos
 
-- **Exploración (F0).** Cada uno sube lo suyo a `datasets_raw/<nombre>/` y se pone en común en clase.
+- **Exploración (F0).** Cada uno subió lo suyo a una carpeta con su nombre y el 06/11 se juntó todo por fuente. Quién encontró cada fuente está en [`fichas/README.md`](fichas/README.md).
 - **Desde F1.** Nadie sube directo a `main`. Cada tarea va en su rama y entra por *pull request* revisada por otro compañero.
 - Cada decisión importante va a [`DECISIONES.md`](DECISIONES.md).
 - Sin contraseñas ni ficheros de más de 50 MB. GitHub rechaza los de más de 100 MB.
@@ -128,6 +126,7 @@ Mientras dura la exploración, los scripts y los `.ktr` están en `datasets_raw/
 | 23/10 | Un almacén intermedio (`staging`) antes del almacén final. Pentaho obligatorio y Python solo justificado |
 | 30/10 | Integrar el GEM por persona y por país. Periodo común 2019-2022, salvo fuentes con datos reales más recientes |
 | 30/10 | Todas las tareas del Apartado 4 son obligatorias. Si una no aplica, se justifica que se ha comprobado |
+| 06/11 | Pentaho también para orquestar. Un dato que falta se consigue o se renuncia a él. Quitar lo que no aporta al problema cuenta como redundancia. Basta con una técnica de características (un *split* ya cumple). Enriquecer es añadir variables valiosas, como la latitud y la longitud. Los atípicos se miran con al menos dos gráficos y la decisión se escribe. Validar rangos, formatos y dominios |
 
 ## Calendario
 

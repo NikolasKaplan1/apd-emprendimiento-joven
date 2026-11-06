@@ -5,13 +5,21 @@
 .env
 *.properties
 
-# Ficheros grandes (dejar el enlace en la ficha)
+# Formatos que no se suben
 *.zip
+*.gz
 *.sav
 *.dta
 *.parquet
-datos/originales/**/*.csv
-!datos/originales/**/muestra_*.csv
 
-# Pentaho
+# Ficheros de más de 45 MB. GitHub avisa a partir de 50 MB y rechaza a partir de 100 MB.
+# Cómo conseguir cada uno está en fichas/README.md.
+datos/originales/eurostat/bd_size.csv
+datos/originales/eurostat/ilc_li04.csv
+datos/originales/ine/dirce_empresas_ccaa_actividad_estrato_73020.csv
+datos/originales/ocde/tie_altas_bajas_quiebras.csv
+datos/originales/gem_aps_persona_mundo/*.csv
+
+# Salidas de Pentaho que se regeneran
+datos/intermedios/
 *.log

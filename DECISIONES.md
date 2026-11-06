@@ -29,7 +29,7 @@ Cómo hemos buscado, guardado y documentado las fuentes.
 | 05/11/2026 | Cada fuente se descarga con un script y se guarda tal cual, sin tocarla | Cualquiera puede volver a bajarla. El enunciado pide un repositorio reproducible | Rares |
 | 05/11/2026 | Cada fuente lleva una ficha con qué trae cada fichero, los años, las columnas, la licencia y los problemas detectados | Sirve para elegir fuentes y para el Apartado 2 | Rares |
 | 05/11/2026 | Los ficheros de más de 45 MB no se suben y se bajan con su script | GitHub avisa a partir de 50 MB y rechaza a partir de 100 MB | Rares |
-| 06/11/2026 | El GEM por persona de 2015 a 2022 con todos los países se queda en `datasets_raw/german/` y sus CSV no se suben | Cada CSV pesa entre 118 y 179 MB. Cómo conseguirlos está en su `LEEME.md` | Germán y Rares |
+| 06/11/2026 | El GEM por persona de 2015 a 2022 con todos los países entra como `gem_aps_persona_mundo/` y sus CSV no se suben | Cada CSV pesa entre 118 y 179 MB. Cómo conseguirlos está en `fichas/gem_aps.md` | Germán y Rares |
 
 ## Pentaho
 
@@ -48,6 +48,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | 05/11/2026 | Cada `.ktr` se valida contando filas con `validar_ktr.py`, que compara lo que lee Pentaho con lo que tiene el fichero | Pentaho puede perder filas sin avisar, como pasó con la Seguridad Social y el Ministerio | Rares |
 | 06/11/2026 | Un `.ktr` que junta los siete años del GEM por persona en una tabla, quedándose con 14 columnas y quitando el sufijo del año a sus nombres | Así se compara la misma pregunta año a año. En 2018 el sufijo es `18` y en el resto `yy` | Germán |
 | 06/11/2026 | En `GEM_unificar_anios.ktr`, la carpeta de los CSV (`DATA_DIR`) pasa a ser una ruta relativa por defecto | Antes apuntaba a `C:/RUTA/A/Datasets` y había que cambiarla en cada ordenador | Rares |
+| 06/11/2026 | La salida de `GEM_unificar_anios.ktr` va a `datos/intermedios/`, que no se sube | Antes se escribía junto a los CSV originales. `datos/originales/` solo guarda las fuentes tal cual | Rares |
 | 06/11/2026 | En `GEM_unificar_anios.ktr`, `weight` se lee como texto | En 2021 hay 42 pesos en notación científica (`1.22e-15`). Con el formato `#.#` la salida se paraba a las 790.333 filas, de 1.201.481. Es la misma regla de leer todo como texto en la exploración | Rares |
 
 ## Repositorio
@@ -55,6 +56,8 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | Fecha | Decisión | Por qué | Quién lo decidió |
 |---|---|---|---|
 | 05/11/2026 | README centrado en lo que pide el enunciado (resumen, fuentes con licencia, apartados, reproducción, licencia y referencias) | El Apartado 8 puntúa justo eso y da contexto común al grupo | Rares |
+| 06/11/2026 | Acabada la puesta en común, se quitan las carpetas con nombre de `datasets_raw/` y todo se ordena por fuente. Los datos van a `datos/originales/<fuente>/`, las fichas a `fichas/`, los scripts a `scripts/` y los `.ktr` a `pentaho/`. Quién encontró cada fuente queda en `fichas/README.md` | Es la estructura del README desde el principio. Con todo por fuente se encuentra cualquier dato sin saber quién lo subió. Después de mover se validaron otra vez los 14 `.ktr` (73 pasos, sin errores) | Rares |
+| 06/11/2026 | El `.gitignore` deja fuera solo los ficheros de más de 45 MB, uno a uno, en vez de todos los CSV de `datos/originales/` | Con la regla anterior no se habría subido ninguna fuente, y la decisión del 05/11 es subir las de menos de 45 MB | Rares |
 
 ## Pendiente de decidir en grupo
 
@@ -62,3 +65,12 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 - Si se añade la comunidad autónoma como dimensión, solo para España.
 - El reparto de los apartados.
 - La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
+- Si se juntan las dos versiones del GEM por persona. La mundial da la serie desde 2015 y la de la UE da 2020 y el sector (ver `fichas/gem_aps.md`).
+- Contar la historia con `ilc_iw01`. En 2024, en España, un autónomo de 16 a 29 años tenía un 23,8 % de riesgo de pobreza y un asalariado de su edad un 8,5 %. En la UE, un 24,0 % y un 7,7 %.
+
+## Pendiente de hacer
+
+- Germán confirma el enlace de descarga de los CSV del GEM mundial.
+- Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
+- Confirmar la escala de las notas del GEM NES en su metodología.
+- Revisar como posible atípico el dato de 2025 de `ilc_iw01` para autónomos jóvenes de España, que cae de 23,8 % a 11,1 %.
