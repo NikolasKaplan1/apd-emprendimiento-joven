@@ -19,7 +19,7 @@ Estadísticas oficiales de la UE. Se descargan con `scripts/descargar_eurostat.s
 | `lfso_17sephir` | Módulo 2017. Si el autónomo piensa contratar | 2017 | Crecimiento. Sin edad |
 | `bd_size` | Altas, bajas y supervivencia de empresas por tamaño y sector | 2015-2024 | Supervivencia (P2). Recortado a secciones y totales NACE |
 | `bd_l_form` | Demografía de empresas por forma jurídica y sector | 2015-2024 | Supervivencia de empresas de persona física, que son autónomos |
-| `isoc_eb_ai` | Empresas que usan inteligencia artificial | 2021-2025 | Atributo de empresa, como dijo el profesor el 22/10 |
+| `isoc_eb_ai` | Empresas que usan inteligencia artificial | 2021-2025 | Atributo de empresa, como dijo el profesor el 16/10 |
 | `une_rt_a` | Paro por edad | 2015-2025 | Contexto. Si hay poco empleo, ¿se emprende más? |
 | `edat_lfse_20` | Jóvenes que ni estudian ni trabajan (NEET) | 2015-2025 | Contexto joven |
 | `demo_pjangroup` | Población por grupo de edad y sexo | 2015-2025 | Para pasar números absolutos a tasas |

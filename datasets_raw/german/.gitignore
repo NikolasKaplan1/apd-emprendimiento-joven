@@ -1,0 +1,6 @@
+# Cada CSV del GEM pesa entre 118 y 179 MB y GitHub rechaza los de más de 100 MB.
+# Se descargan a mano (ver LEEME.md).
+gem_aps_global/*.csv
+
+# Salida de GEM_unificar_anios.ktr (60 MB). Se regenera en segundos.
+GEM_unificado*

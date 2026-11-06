@@ -107,6 +107,11 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 Mientras dura la exploración, los scripts y los `.ktr` están en `datasets_raw/<nombre>/`. Por ejemplo, `datasets_raw/rares/scripts/validar_ktr.py` comprueba que cada `.ktr` lee todas las filas de su fichero.
 
+| Carpeta | Qué hay |
+|---|---|
+| [`datasets_raw/rares/`](datasets_raw/rares/LEEME.md) | Las ocho fuentes con su ficha, su script de descarga y un `.ktr` de exploración por fuente |
+| [`datasets_raw/german/`](datasets_raw/german/LEEME.md) | El GEM por persona de 2015 a 2022 de todo el mundo y un `.ktr` que junta los siete años en una tabla |
+
 ## Cómo trabajamos
 
 - **Exploración (F0).** Cada uno sube lo suyo a `datasets_raw/<nombre>/` y se pone en común en clase.
@@ -118,7 +123,7 @@ Mientras dura la exploración, los scripts y los `.ktr` están en `datasets_raw/
 
 | Fecha | Indicación |
 |---|---|
-| 22/10 | Explorar todas las columnas y quitar del diseño lo que no tenga datos. Buscar medidas como el capital social. La IA, solo como atributo de empresa |
+| 16/10 | Explorar todas las columnas y quitar del diseño lo que no tenga datos. Buscar medidas como el capital social. La IA, solo como atributo de empresa |
 | 23/10 | Un solo hecho, EMPRENDIMIENTO, con la persona como dimensión. Empezar sencillo y ampliar si hay datos |
 | 23/10 | Un almacén intermedio (`staging`) antes del almacén final. Pentaho obligatorio y Python solo justificado |
 | 30/10 | Integrar el GEM por persona y por país. Periodo común 2019-2022, salvo fuentes con datos reales más recientes |
