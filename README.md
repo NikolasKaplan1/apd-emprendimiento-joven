@@ -3,13 +3,13 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F0%20exploración-yellow)
+![Estado](https://img.shields.io/badge/estado-F2%20limpieza%20por%20bloques-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
 > **¿Le compensa a un joven emprender en España, comparado con Europa, y en qué situaciones?**
 
-Integramos datos abiertos de ocho fuentes públicas en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho. Después publicamos parte de los datos como tripletas con schema.org y respondemos a las preguntas con dos visualizaciones.
+Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eurostat y Wikidata) en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho. Después publicamos parte de los datos como tripletas con schema.org y respondemos a las preguntas con dos visualizaciones.
 
 ---
 
@@ -18,11 +18,11 @@ Integramos datos abiertos de ocho fuentes públicas en un almacén de datos en M
 | # | Pregunta | Versión | Datos hasta |
 |---|---|---|---|
 | P1 | ¿Se emprende más o menos en España que en la UE? | v1 | 2025 |
-| P4 | ¿Cuánto autoempleo joven hay y dónde? | v1 | 09/2026 |
-| P5 | ¿Emprenden más los hombres o las mujeres? | v1 | 2025-2026 |
-| P6 | ¿En qué sectores emprenden más los jóvenes? | v1 | 2025 |
+| P3 | ¿Le compensa a un joven ser autónomo? (riesgo de pobreza de autónomos frente a asalariados) | v1 | 2025 |
+| P4 | ¿Cuánto autoempleo joven hay y dónde? | v1 | 2025 |
+| P5 | ¿Emprenden más los hombres o las mujeres? | v1 | 2025 |
+| P6 | ¿En qué sectores emprenden más los jóvenes? | v2 | 2025 |
 | P2 | ¿Cuántas empresas sobreviven? | v2 | 2024-2026 |
-| P3 | ¿Se gana más por cuenta propia o ajena? | v2 | 2025 |
 | P7 | ¿Qué estudios tienen los que emprenden? | v2-v3 | 2025 |
 | P8 | ¿Influyen la financiación o la formación en emprendimiento? | v3 | 2025 |
 
@@ -32,15 +32,16 @@ La **v1** es lo mínimo que tiene que funcionar. La v2 y la v3 se añaden si los
 
 ```mermaid
 flowchart LR
-    F["Fuentes abiertas<br/>GEM · Eurostat · INE · Ministerio<br/>Seg. Social · Banco Mundial · OCDE"] -->|scripts de descarga| O["datos/originales"]
-    O -->|Pentaho| S[("MySQL<br/>staging")]
-    W["Wikidata"] -->|enriquecimiento| S
-    S -->|"Pentaho<br/>limpieza, transformación y validación"| A[("MySQL<br/>almacen")]
+    F["Fuentes abiertas<br/>GEM · Eurostat · Wikidata"] -->|scripts de descarga| O["datos/originales"]
+    O -->|"Pentaho, 4 f1_limpiar<br/>(uno por bloque)"| L["datos/limpios<br/>formato largo"]
+    L -->|"Pentaho, f2_unificar"| U["datos/unificado<br/>emprendimiento.csv"]
+    U -->|Pentaho| S[("MySQL<br/>staging")]
+    S --> A[("MySQL<br/>almacen")]
     A --> T["Tripletas<br/>schema.org"]
     A --> V["2 visualizaciones"]
 ```
 
-El modelo tiene **un hecho, EMPRENDIMIENTO**, con las dimensiones Territorio, Año, Sector y Perfil de la persona. Los datos del GEM por persona (hasta 2022) y por país (hasta 2025) se integran por Territorio y Año.
+El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf).
 
 ## Fuentes de datos
 
@@ -64,31 +65,36 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 |---|---|---|---|
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
-| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | `sql/` | ⏳ |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Exploración hecha |
+| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/`](docs/guia_del_grupo_06-11.pdf), `sql/` | 🟡 Diseño conceptual propuesto |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Criterios comunes hechos, limpieza en curso |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 En curso |
 | Exposición y defensa | 10 % | — | ⏳ |
 
-**Apartado 4.** Las siete tareas son obligatorias y cada una queda documentada, también las que no apliquen, con la comprobación hecha. Son corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer, detectar y tratar atípicos (con gráfico de caja) y validar. Un trabajo (`.kjb`) orquesta todas las transformaciones.
+**Apartado 4.** Las siete tareas son obligatorias y cada una queda documentada, también las que no apliquen, con la comprobación hecha. Son corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer, detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año) y validar. Un trabajo (`.kjb`) orquesta todas las transformaciones.
 
 ## Estructura
 
 ```
 ├── datos/
 │   ├── originales/<fuente>/   Cada fuente tal cual se descarga, sin tocar
-│   └── intermedios/           Salidas de Pentaho que se regeneran (no se suben)
+│   ├── intermedios/           Salidas de Pentaho que se regeneran (no se suben)
+│   ├── limpios/               Un CSV por bloque de limpieza, todos con el mismo formato
+│   └── unificado/             El CSV unificado que se carga en MySQL
 ├── fichas/                    Una ficha por fuente y un índice (README.md)
 ├── scripts/                   Descarga de cada fuente, paso del .sav a CSV y validación de los .ktr
 ├── pentaho/
 │   ├── exploracion/           Un .ktr por fuente para ver los datos (F0)
+│   ├── evidencias/            Lo que hizo cada bloque en las tareas del Apartado 4 y sus gráficos de caja
+│   ├── EVIDENCIAS.md          Índice de las evidencias por bloque
 │   └── *.ktr, *.kjb           Integración, limpieza y carga, con rutas relativas
 ├── sql/                       Creación de las bases de datos staging y almacen
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
+├── docs/                      Guía del grupo (diseño, criterios y pasos de cada bloque)
 ├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
@@ -132,12 +138,14 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 
 | Fase | Qué | Fecha |
 |---|---|---|
-| **F0** | Explorar las fuentes y ponerlas en común | 06/11 |
-| F1 | Apartados 1 y 2 | 06/11 |
-| F2 | Diseño del almacén y SQL | 13/11 |
-| F3 | Limpieza y carga con Pentaho | 20/11 a 27/11 |
-| F4 | Tripletas y visualizaciones | 04/12 |
-| F5 | Memoria y repositorio | 10/12 |
+| F0 | Explorar las fuentes y ponerlas en común | 06/11 |
+| F1 | Apartados 1 y 2, diseño conceptual y criterios comunes de limpieza | 06/11 |
+| **F2** | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
+| F3 | CSV unificado y trabajo `.kjb`, entre todos | 13/11 |
+| F4 | Diseño lógico y físico, SQL y carga en MySQL | 13/11 a 19/11 |
+| F5 | Cerrar el Apartado 4 con las evidencias y los atípicos decididos | 20/11 a 27/11 |
+| F6 | Tripletas y visualizaciones | 28/11 a 04/12 |
+| F7 | Memoria y repositorio | 05/12 a 11/12 |
 | | **Entrega** | **11/12** |
 | | Defensa (provisional) | 18/12 |
 

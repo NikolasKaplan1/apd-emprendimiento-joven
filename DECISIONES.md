@@ -10,7 +10,7 @@ Las decisiones de la exploración (F0) que tomó una sola persona se revisan en 
 |---|---|---|---|
 | 16/10/2026 | Tema de emprender siendo joven en España frente a Europa | Hay varias fuentes abiertas y la pregunta es clara | Grupo |
 | 16/10/2026 | Explorar todas las columnas y quitar del diseño lo que no tenga datos. La IA entra solo como atributo de la empresa | Lo indicó el profesor | Profesor |
-| 23/10/2026 | Un solo hecho, EMPRENDIMIENTO, con dimensiones Territorio, Año, Sector y Perfil | Lo pidió la profesora. Diseño más sencillo y ampliar solo si hay datos | Profesora |
+| 23/10/2026 | Un solo hecho, EMPRENDIMIENTO, con dimensiones Territorio, Año, Sector y Perfil (el 06/11 se propone dejar Sector para la v2) | Lo pidió la profesora. Diseño más sencillo y ampliar solo si hay datos | Profesora |
 | 23/10/2026 | Pentaho para toda la ETL y Python solo justificado | Pentaho es obligatorio en la práctica | Profesora |
 | 23/10/2026 | Dos BD en MySQL, `staging` y `almacen` | Lo elegido se carga primero en una BD intermedia | Profesora |
 | 30/10/2026 | Usar a la vez el GEM por persona y el GEM por país, integrados por Territorio y Año, con 2019-2022 como periodo común de partida | La profesora pidió integrarlos. Los datos por persona acaban en 2022 y ve difícil interpolar cuatro años | Profesora |
@@ -18,6 +18,24 @@ Las decisiones de la exploración (F0) que tomó una sola persona se revisan en 
 | 30/10/2026 | En la limpieza se filtra Europa y se quita el resto de países | La pregunta compara España con Europa | Grupo |
 | 05/11/2026 | Alargar el análisis hasta 2025-2026 con fuentes que tengan datos reales, sin interpolar | Lo sugirió la profesora el 30/10 | Rares |
 | 05/11/2026 | No usar los indicadores *Doing Business* del Banco Mundial (días y coste de abrir una empresa) | El Banco Mundial cerró ese informe en 2021 | Rares |
+
+## Diseño del almacén y limpieza (propuesta del 06/11)
+
+Salen del diseño conceptual, que se hizo después de explorar los datos porque la profesora explicó que el almacén marca qué campos hacen falta. La explicación completa está en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf). **Pendientes de aprobar por el grupo** y de enseñar a la profesora el 13/11.
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 06/11/2026 | Diseñar el almacén antes de seguir limpiando y sacar de él las columnas de cada fuente | La profesora dijo que el almacén marca los requisitos del CSV | Rares, tras hablar con la profesora |
+| 06/11/2026 | Preguntas de la v1 P1, P3, P4 y P5. P6, P7 y P2 pasan a la v2 | P3 es la pregunta del tema y `ilc_iw01` la cubre hasta 2025. El sector solo viene en el GEM de 2020 y P2 cuenta empresas, no personas | Propuesta de Rares |
+| 06/11/2026 | Una fila del hecho es un país × año × perfil (sexo y grupo de edad), con totales (`total`, `todos`) como perfiles | Eurostat solo da datos por país. Las tasas no se suman, así que los totales se guardan hechos | Propuesta de Rares |
+| 06/11/2026 | Joven = 20-29, adulto = 30-64 y todos = 18-64 | Es el único tramo joven común a todas las fuentes. En `ilc_iw01`, los autónomos de 20-24 están vacíos en 59 de 121 filas y los de 20-29 en 11 | Propuesta de Rares |
+| 06/11/2026 | Dimensiones Territorio, Tiempo y Perfil, y 8 medidas (TEA calculada y publicada, encuestados, autónomos, ocupados, tasa de autoempleo y riesgo de pobreza de autónomos y asalariados) | Lo más sencillo que responde las 4 preguntas y cubre las 7 tareas del Apartado 4 | Propuesta de Rares |
+| 06/11/2026 | Los autónomos jóvenes salen de `yth_empl_040` y no de sumar tramos de `lfsa_egaps` | Dan el mismo número (España 2024, 63,0 mil mujeres en las dos), pero `yth_empl_040` tiene 3 vacíos en vez de 43. Es la evidencia de la tarea de redundancia | Propuesta de Rares |
+| 06/11/2026 | Cuatro bloques de limpieza con 16 criterios comunes, y cada uno escribe un CSV en `datos/limpios/` con el mismo formato largo | La profesora pidió criterios comunes y un CSV unificado. Con el mismo formato el paso de unión junta los bloques sin errores | Propuesta de Rares |
+| 06/11/2026 | Germán hace el bloque 1 (GEM por persona), Rares el 3 (autoempleo), y Nikolas y Alejandro se reparten el 2 (riesgo de pobreza, Tiempo y Perfil) y el 4 (GEM por país y Territorio) | Germán ya hizo el `.ktr` del GEM y el bloque 3 es el más delicado | Germán y Rares, falta lo de Nikolas y Alejandro |
+| 06/11/2026 | Cada bloque apunta sus tareas y decisiones en `pentaho/evidencias/bloque-N.md`, y solo toca sus archivos. Las decisiones se pasan aquí al juntar los bloques | Si los cuatro escriben en el mismo archivo, las ramas chocan al juntarlas | Propuesta de Rares |
+| 06/11/2026 | Cada bloque mira sus atípicos con un gráfico de caja y uno de líneas por año, y escribe la decisión | La profesora pidió al menos un par de visualizaciones y la decisión escrita | Profesora |
+| 06/11/2026 | Orden de trabajo. Primero cada uno su `.ktr` hasta el 12/11, el 13/11 el CSV unificado entre todos y después el diseño lógico y físico | No se puede cargar el almacén sin el CSV unificado | Propuesta de Rares |
 
 ## Exploración de fuentes (F0)
 
@@ -61,16 +79,14 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 
 ## Pendiente de decidir en grupo
 
-- Qué fuentes se quedan y qué países se comparan.
+- Aprobar la propuesta del 06/11 (fuentes, países, preguntas, diseño y bloques de limpieza), de la sección «Diseño del almacén y limpieza».
 - Si se añade la comunidad autónoma como dimensión, solo para España.
 - El reparto de los apartados.
 - La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
-- Si se juntan las dos versiones del GEM por persona. La mundial da la serie desde 2015 y la de la UE da 2020 y el sector (ver `fichas/gem_aps.md`).
-- Contar la historia con `ilc_iw01`. En 2024, en España, un autónomo de 16 a 29 años tenía un 23,8 % de riesgo de pobreza y un asalariado de su edad un 8,5 %. En la UE, un 24,0 % y un 7,7 %.
 
 ## Pendiente de hacer
 
 - Germán confirma el enlace de descarga de los CSV del GEM mundial.
 - Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
 - Confirmar la escala de las notas del GEM NES en su metodología.
-- Revisar como posible atípico el dato de 2025 de `ilc_iw01` para autónomos jóvenes de España, que cae de 23,8 % a 11,1 %.
+- Revisar como posible atípico el dato de 2025 de `ilc_iw01` para autónomos jóvenes de España, que cae de 23,8 % a 11,1 % en 16-29 y de 22,7 % a 10,4 % en 20-29. Lo decide el bloque 2 en su tarea de atípicos.
