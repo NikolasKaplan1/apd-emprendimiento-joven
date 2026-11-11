@@ -30,6 +30,16 @@ Un `.ktr` por fuente, con un paso de lectura por fichero, para abrir cualquier d
 
 El parámetro `DATA_DIR` es la carpeta de los CSV y por defecto apunta a `datos/originales/gem_aps_persona_mundo/`. Pentaho busca cada columna **por su nombre en la cabecera**, no por su posición, y eso importa porque `gender` es la columna 148 en 2015 y la 10 en 2019.
 
+## Limpieza (F1)
+
+Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un CSV en `datos/limpios/` con el formato largo común. Lo que hace cada paso, las filas antes y después y las decisiones están en [`evidencias/`](EVIDENCIAS.md).
+
+| `.ktr` | Qué hace | Salida | Autor |
+|---|---|---|---|
+| `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) | Rares |
+
 ## Comprobación
 
-`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 06/11/2026 son **14 `.ktr` y 73 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)).
+`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 06/11/2026 son **14 `.ktr` y 73 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
+
+Los dos gráficos de atípicos de cada bloque (tarea T6) se dibujan con `scripts/grafico_caja.py`, porque Pentaho no hace gráficos de caja. Por ejemplo, `python3 scripts/grafico_caja.py datos/limpios/autoempleo.csv tasa_autoempleo --bloque 3`. Usa los mismos límites de 1,5 × RIC que el paso de atípicos de Pentaho y guarda las imágenes en `evidencias/`.
