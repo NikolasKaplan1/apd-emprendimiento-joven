@@ -1,0 +1,12 @@
+pais,codigo_eurostat,nombre_gem,nombre_es,es_agregado,latitud,longitud
+DE,DE,Germany,Alemania,no,51.000000,10.000000
+ES,ES,Spain,España,no,40.200000,-3.500000
+EU27,EU27_2020,,Unión Europea,si,,
+GR,EL,Greece,Grecia,no,38.500000,23.000000
+HR,HR,Croatia,Croacia,no,45.250000,15.466667
+LU,LU,Luxembourg,Luxemburgo,no,49.770000,6.130000
+NL,NL,Netherlands,Países Bajos,no,52.366667,4.883333
+PL,PL,Poland,Polonia,no,52.000000,19.000000
+SE,SE,Sweden,Suecia,no,61.000000,15.000000
+SI,SI,Slovenia,Eslovenia,no,46.000000,15.000000
+SK,SK,Slovakia,Eslovaquia,no,48.700000,19.700000
