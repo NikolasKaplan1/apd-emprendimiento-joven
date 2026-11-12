@@ -1,61 +1,61 @@
-pais,nombre_es,nombre_en,iso2,iso3,ue,euro,capital_es,poblacion,superficie_km2
-http://www.wikidata.org/entity/Q228,Andorra,Andorra,AD,AND,false,true,Andorra la Vieja,89752.0,468.0
-http://www.wikidata.org/entity/Q222,Albania,Albania,AL,ALB,false,false,Tirana,2811655.0,28748.0
-http://www.wikidata.org/entity/Q40,Austria,Austria,AT,AUT,true,true,Viena,8979894.0,83878.99
-http://www.wikidata.org/entity/Q225,Bosnia y Herzegovina,Bosnia and Herzegovina,BA,BIH,false,false,Sarajevo,3816459.0,10.0
-http://www.wikidata.org/entity/Q225,Bosnia y Herzegovina,Bosnia and Herzegovina,BA,BIH,false,false,Sarajevo,3816459.0,51187.0
-http://www.wikidata.org/entity/Q225,Bosnia y Herzegovina,Bosnia and Herzegovina,BA,BIH,false,false,Sarajevo,3816459.0,51209.2
-http://www.wikidata.org/entity/Q31,Bélgica,Belgium,BE,BEL,true,true,Bruselas,11825551.0,30688.0
-http://www.wikidata.org/entity/Q219,Bulgaria,Bulgaria,BG,BGR,true,true,Sofía,6423207.0,110993.6
-http://www.wikidata.org/entity/Q184,Bielorrusia,Belarus,BY,BLR,false,false,Minsk,9056080.0,207596.76
-http://www.wikidata.org/entity/Q39,Suiza,Switzerland,CH,CHE,false,false,Berna,9104063.0,41291.0
-http://www.wikidata.org/entity/Q229,Chipre,Cyprus,CY,CYP,true,true,Nicosia,1344976.0,9242.45
-http://www.wikidata.org/entity/Q213,República Checa,Czech Republic,CZ,CZE,true,false,Praga,10909500.0,78871.0
-http://www.wikidata.org/entity/Q183,Alemania,Germany,DE,DEU,true,true,Berlín,83467117.0,357587.77
-http://www.wikidata.org/entity/Q35,Dinamarca,Denmark,DK,DNK,true,false,Copenhague,5822863.0,42925.46
-http://www.wikidata.org/entity/Q191,Estonia,Estonia,EE,EST,true,true,Tallin,1369995.0,45335.0
-http://www.wikidata.org/entity/Q29,España,Spain,ES,ESP,true,true,Madrid,48592909.0,505990.0
-http://www.wikidata.org/entity/Q33,Finlandia,Finland,FI,FIN,true,true,Helsinki,5652881.0,338478.34
-http://www.wikidata.org/entity/Q142,Francia,France,FR,FRA,true,true,París,68605616.0,643801.0
-http://www.wikidata.org/entity/Q145,Reino Unido,United Kingdom,GB,GBR,false,false,Londres,67326569.0,242495.0
-http://www.wikidata.org/entity/Q230,Georgia,Georgia,GE,GEO,false,false,Tiflis,3929581.0,69700.0
-http://www.wikidata.org/entity/Q41,Grecia,Greece,GR,GRC,true,true,Atenas,10482487.0,131957.0
-http://www.wikidata.org/entity/Q224,Croacia,Croatia,HR,HRV,true,true,Zagreb,3871833.0,56594.0
-http://www.wikidata.org/entity/Q28,Hungría,Hungary,HU,HUN,true,false,Budapest,9603634.0,93011.4
-http://www.wikidata.org/entity/Q27,Irlanda,Ireland,IE,IRL,true,true,Dublín,5149139.0,69797.0
-http://www.wikidata.org/entity/Q189,Islandia,Iceland,IS,ISL,false,false,Reikiavik,364260.0,103004.0
-http://www.wikidata.org/entity/Q38,Italia,Italy,IT,ITA,true,true,Roma,58850717.0,302068.0
-http://www.wikidata.org/entity/Q232,Kazajistán,Kazakhstan,KZ,KAZ,false,false,Astaná,20139914.0,2724900.0
-http://www.wikidata.org/entity/Q347,Liechtenstein,Liechtenstein,LI,LIE,false,false,Vaduz,37922.0,160.0
-http://www.wikidata.org/entity/Q37,Lituania,Lithuania,LT,LTU,true,true,Vilna,2860002.0,65300.0
-http://www.wikidata.org/entity/Q32,Luxemburgo,Luxembourg,LU,LUX,true,true,Luxemburgo,690959.0,2593.05
-http://www.wikidata.org/entity/Q211,Letonia,Latvia,LV,LVA,true,true,Riga,1845096.0,61760.39
-http://www.wikidata.org/entity/Q211,Letonia,Latvia,LV,LVA,true,true,Riga,1845096.0,64593.77
-http://www.wikidata.org/entity/Q235,Mónaco,Monaco,MC,MCO,false,true,Mónaco,38857.0,2.08
-http://www.wikidata.org/entity/Q217,Moldavia,Moldova,MD,MDA,false,false,Chisináu,2409207.0,33843.5
-http://www.wikidata.org/entity/Q236,Montenegro,Montenegro,ME,MNE,false,true,Podgorica,617213.0,13883.0
-http://www.wikidata.org/entity/Q221,Macedonia del Norte,North Macedonia,MK,MKD,false,false,Skopie,1836713.0,25713.0
-http://www.wikidata.org/entity/Q233,Malta,Malta,MT,MLT,true,true,La Valeta,553214.0,316.0
-http://www.wikidata.org/entity/Q29999,Reino de los Países Bajos,Kingdom of the Netherlands,NL,NLD,false,true,Ámsterdam,17100715.0,42201.0
-http://www.wikidata.org/entity/Q20,Noruega,Norway,NO,NOR,false,false,,5627400.0,385207.0
-http://www.wikidata.org/entity/Q36,Polonia,Poland,PL,POL,true,false,Varsovia,37563071.0,312683.0
-http://www.wikidata.org/entity/Q45,Portugal,Portugal,PT,PRT,true,true,Lisboa,10347892.0,92225.0
-http://www.wikidata.org/entity/Q218,Rumania,Romania,RO,ROU,true,false,Bucarest,19053815.0,238397.0
-http://www.wikidata.org/entity/Q403,Serbia,Serbia,RS,SRB,false,false,Belgrado,6605168.0,88499.0
-http://www.wikidata.org/entity/Q159,Rusia,Russia,RU,RUS,false,false,Moscú,146119928.0,17075400.0
-http://www.wikidata.org/entity/Q34,Suecia,Sweden,SE,SWE,true,false,Estocolmo,10609460.0,447425.16
-http://www.wikidata.org/entity/Q215,Eslovenia,Slovenia,SI,SVN,true,true,Liubliana,2066880.0,20271.0
-http://www.wikidata.org/entity/Q214,Eslovaquia,Slovakia,SK,SVK,true,true,Bratislava,5409407.0,49033.720839
-http://www.wikidata.org/entity/Q238,San Marino,San Marino,SM,SMR,false,true,San Marino,34167.0,61.2
-http://www.wikidata.org/entity/Q43,Turquía,Turkey,TR,TUR,false,false,Ankara,85372377.0,783562.0
-http://www.wikidata.org/entity/Q212,Ucrania,Ukraine,UA,UKR,false,false,Kiev,41167335.0,603550.0
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,466.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,572.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,594.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,605.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,618.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,711.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,746.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,764.0,0.44
-http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,949.0,0.44
-http://www.wikidata.org/entity/Q1246,Kosovo,Kosovo,XK,XKS,false,true,Pristina,1586659.0,10909.0
+pais,nombre_es,nombre_en,iso2,iso3,ue,euro,capital_es,poblacion,superficie_km2,coord
+http://www.wikidata.org/entity/Q228,Andorra,Andorra,AD,AND,false,true,Andorra la Vieja,89752.0,468.0,Point(1.6 42.5425)
+http://www.wikidata.org/entity/Q222,Albania,Albania,AL,ALB,false,false,Tirana,2811655.0,28748.0,Point(20.0 41.0)
+http://www.wikidata.org/entity/Q40,Austria,Austria,AT,AUT,true,true,Viena,8979894.0,83878.99,Point(14.0 48.0)
+http://www.wikidata.org/entity/Q225,Bosnia y Herzegovina,Bosnia and Herzegovina,BA,BIH,false,false,Sarajevo,3816459.0,10.0,Point(18.0 44.0)
+http://www.wikidata.org/entity/Q225,Bosnia y Herzegovina,Bosnia and Herzegovina,BA,BIH,false,false,Sarajevo,3816459.0,51187.0,Point(18.0 44.0)
+http://www.wikidata.org/entity/Q225,Bosnia y Herzegovina,Bosnia and Herzegovina,BA,BIH,false,false,Sarajevo,3816459.0,51209.2,Point(18.0 44.0)
+http://www.wikidata.org/entity/Q31,Bélgica,Belgium,BE,BEL,true,true,Bruselas,11825551.0,30688.0,Point(4.668055555 50.641111111)
+http://www.wikidata.org/entity/Q219,Bulgaria,Bulgaria,BG,BGR,true,true,Sofía,6423207.0,110993.6,Point(25.5 42.75)
+http://www.wikidata.org/entity/Q184,Bielorrusia,Belarus,BY,BLR,false,false,Minsk,9056080.0,207596.76,Point(28.046666666 53.528333333)
+http://www.wikidata.org/entity/Q39,Suiza,Switzerland,CH,CHE,false,false,Berna,9104063.0,41291.0,Point(8.231973 46.798562)
+http://www.wikidata.org/entity/Q229,Chipre,Cyprus,CY,CYP,true,true,Nicosia,1344976.0,9242.45,Point(33.0 35.0)
+http://www.wikidata.org/entity/Q213,República Checa,Czech Republic,CZ,CZE,true,false,Praga,10909500.0,78871.0,Point(15.0 50.0)
+http://www.wikidata.org/entity/Q183,Alemania,Germany,DE,DEU,true,true,Berlín,83467117.0,357587.77,Point(10.0 51.0)
+http://www.wikidata.org/entity/Q35,Dinamarca,Denmark,DK,DNK,true,false,Copenhague,5822863.0,42925.46,Point(10.0 56.0)
+http://www.wikidata.org/entity/Q191,Estonia,Estonia,EE,EST,true,true,Tallin,1369995.0,45335.0,Point(26.0 59.0)
+http://www.wikidata.org/entity/Q29,España,Spain,ES,ESP,true,true,Madrid,48592909.0,505990.0,Point(-3.5 40.2)
+http://www.wikidata.org/entity/Q33,Finlandia,Finland,FI,FIN,true,true,Helsinki,5652881.0,338478.34,Point(27.0 65.0)
+http://www.wikidata.org/entity/Q142,Francia,France,FR,FRA,true,true,París,68605616.0,643801.0,Point(2.0 47.0)
+http://www.wikidata.org/entity/Q145,Reino Unido,United Kingdom,GB,GBR,false,false,Londres,67326569.0,242495.0,Point(-2.0 54.6)
+http://www.wikidata.org/entity/Q230,Georgia,Georgia,GE,GEO,false,false,Tiflis,3929581.0,69700.0,Point(44.0 42.0)
+http://www.wikidata.org/entity/Q41,Grecia,Greece,GR,GRC,true,true,Atenas,10482487.0,131957.0,Point(23.0 38.5)
+http://www.wikidata.org/entity/Q224,Croacia,Croatia,HR,HRV,true,true,Zagreb,3871833.0,56594.0,Point(15.466667 45.25)
+http://www.wikidata.org/entity/Q28,Hungría,Hungary,HU,HUN,true,false,Budapest,9603634.0,93011.4,Point(19.0 47.0)
+http://www.wikidata.org/entity/Q27,Irlanda,Ireland,IE,IRL,true,true,Dublín,5149139.0,69797.0,Point(-8.0 53.0)
+http://www.wikidata.org/entity/Q189,Islandia,Iceland,IS,ISL,false,false,Reikiavik,364260.0,103004.0,Point(-19.0 65.0)
+http://www.wikidata.org/entity/Q38,Italia,Italy,IT,ITA,true,true,Roma,58850717.0,302068.0,Point(12.5 42.5)
+http://www.wikidata.org/entity/Q232,Kazajistán,Kazakhstan,KZ,KAZ,false,false,Astaná,20139914.0,2724910.0,Point(68.0 48.0)
+http://www.wikidata.org/entity/Q347,Liechtenstein,Liechtenstein,LI,LIE,false,false,Vaduz,37922.0,160.5,Point(9.553889 47.145)
+http://www.wikidata.org/entity/Q37,Lituania,Lithuania,LT,LTU,true,true,Vilna,2860002.0,65300.0,Point(24.0 55.2)
+http://www.wikidata.org/entity/Q32,Luxemburgo,Luxembourg,LU,LUX,true,true,Luxemburgo,690959.0,2593.05,Point(6.13 49.77)
+http://www.wikidata.org/entity/Q211,Letonia,Latvia,LV,LVA,true,true,Riga,1845096.0,61760.39,Point(25.0 57.0)
+http://www.wikidata.org/entity/Q211,Letonia,Latvia,LV,LVA,true,true,Riga,1845096.0,64593.77,Point(25.0 57.0)
+http://www.wikidata.org/entity/Q235,Mónaco,Monaco,MC,MCO,false,true,Mónaco,38857.0,2.08,Point(7.42 43.731111111)
+http://www.wikidata.org/entity/Q217,Moldavia,Moldova,MD,MDA,false,false,Chisináu,2409207.0,33843.5,Point(28.516667 47.25)
+http://www.wikidata.org/entity/Q236,Montenegro,Montenegro,ME,MNE,false,true,Podgorica,617213.0,13883.0,Point(19.216667 42.766667)
+http://www.wikidata.org/entity/Q221,Macedonia del Norte,North Macedonia,MK,MKD,false,false,Skopie,1836713.0,25713.0,Point(21.716667 41.65)
+http://www.wikidata.org/entity/Q233,Malta,Malta,MT,MLT,true,true,La Valeta,553214.0,316.0,Point(14.4 35.9)
+http://www.wikidata.org/entity/Q29999,Reino de los Países Bajos,Kingdom of the Netherlands,NL,NLD,false,true,Ámsterdam,17100715.0,42201.0,Point(4.883333333 52.366666666)
+http://www.wikidata.org/entity/Q20,Noruega,Norway,NO,NOR,false,false,,5627400.0,385207.0,Point(10.683333333 59.933333333)
+http://www.wikidata.org/entity/Q36,Polonia,Poland,PL,POL,true,false,Varsovia,37563071.0,312683.0,Point(19.0 52.0)
+http://www.wikidata.org/entity/Q45,Portugal,Portugal,PT,PRT,true,true,Lisboa,10347892.0,92225.0,Point(-9.183333333 38.7)
+http://www.wikidata.org/entity/Q218,Rumania,Romania,RO,ROU,true,false,Bucarest,19053815.0,238397.0,Point(25.0 46.0)
+http://www.wikidata.org/entity/Q403,Serbia,Serbia,RS,SRB,false,false,Belgrado,6605168.0,88499.0,Point(20.933333333 43.95)
+http://www.wikidata.org/entity/Q159,Rusia,Russia,RU,RUS,false,false,Moscú,146119928.0,17098246.0,Point(94.25 66.416666666)
+http://www.wikidata.org/entity/Q34,Suecia,Sweden,SE,SWE,true,false,Estocolmo,10609460.0,447425.16,Point(15.0 61.0)
+http://www.wikidata.org/entity/Q215,Eslovenia,Slovenia,SI,SVN,true,true,Liubliana,2066880.0,20271.0,Point(15.0 46.0)
+http://www.wikidata.org/entity/Q214,Eslovaquia,Slovakia,SK,SVK,true,true,Bratislava,5409407.0,49033.720839,Point(19.7 48.7)
+http://www.wikidata.org/entity/Q238,San Marino,San Marino,SM,SMR,false,true,San Marino,34167.0,61.2,Point(12.466666666 43.933333333)
+http://www.wikidata.org/entity/Q43,Turquía,Turkey,TR,TUR,false,false,Ankara,85372377.0,783562.0,Point(36.0 39.0)
+http://www.wikidata.org/entity/Q212,Ucrania,Ukraine,UA,UKR,false,false,Kiev,41167335.0,603550.0,Point(32.0 49.0)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,466.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,572.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,594.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,605.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,618.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,711.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,746.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,764.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q237,Ciudad del Vaticano,Vatican City,VA,VAT,false,true,Ciudad del Vaticano,949.0,0.44,Point(12.453 41.904)
+http://www.wikidata.org/entity/Q1246,Kosovo,Kosovo,XK,XKS,false,true,Pristina,1586659.0,10909.0,Point(20.833333333 42.55)

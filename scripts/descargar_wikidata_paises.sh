@@ -8,7 +8,7 @@ DESTINO="datos/originales/wikidata"
 mkdir -p "$DESTINO"
 
 read -r -d '' CONSULTA <<'SPARQL' || true
-SELECT DISTINCT ?pais ?nombre_es ?nombre_en ?iso2 ?iso3 ?ue ?euro ?capital_es ?poblacion ?superficie_km2 WHERE {
+SELECT DISTINCT ?pais ?nombre_es ?nombre_en ?iso2 ?iso3 ?ue ?euro ?capital_es ?poblacion ?superficie_km2 ?coord WHERE {
   # «Estado soberano» o «país». Con solo el primero faltan Dinamarca y Países Bajos
   VALUES ?tipo { wd:Q3624078 wd:Q6256 }
   ?pais wdt:P31 ?tipo; wdt:P30 wd:Q46; wdt:P297 ?iso2; wdt:P298 ?iso3.
@@ -21,6 +21,7 @@ SELECT DISTINCT ?pais ?nombre_es ?nombre_en ?iso2 ?iso3 ?ue ?euro ?capital_es ?p
   OPTIONAL { ?pais wdt:P36 ?capital. ?capital rdfs:label ?capital_es. FILTER(LANG(?capital_es) = "es") }
   OPTIONAL { ?pais wdt:P1082 ?poblacion }
   OPTIONAL { ?pais wdt:P2046 ?superficie_km2 }
+  OPTIONAL { ?pais wdt:P625 ?coord }
   ?pais rdfs:label ?nombre_es. FILTER(LANG(?nombre_es) = "es")
   ?pais rdfs:label ?nombre_en. FILTER(LANG(?nombre_en) = "en")
 }
