@@ -103,7 +103,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 ## Reproducir el trabajo
 
-**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 (solo para descargar).
+**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 para descargar las fuentes, comprobar los `.ktr` y dibujar los gráficos de atípicos (este último con matplotlib 3.10, `pip install matplotlib`).
 
 1. Clonar el repositorio.
    ```bash
