@@ -31,6 +31,12 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 | `f1_limpiar_gem_persona` | Bloque 1. TEA calculada y encuestados de 2015 a 2022, de los ocho CSV del GEM por persona (`gem_aps_persona_mundo/`). Lee cada año en su propia rama, filtra los 10 países y las edades de 18 a 64, calcula la TEA ponderada con cuatro agrupaciones, marca los atípicos y valida con un *Data validator* contra `territorio.csv`. El parámetro `DATA_DIR` apunta a la carpeta de los CSV | `gem_persona.csv` (1.350 filas) | Germán |
 | `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) | Rares |
 
+## Unificación (F3)
+
+| `.ktr` | Qué hace | Salida | Autor |
+|---|---|---|---|
+| `f2_unificar` | Lee los cuatro CSV limpios, los une, ordena por celda (`pais`, `anio`, `sexo`, `grupo_edad`) y pasa los indicadores a columnas con *Row denormaliser*, con una columna `_fiable` para cada medida de Eurostat. Quita las columnas que solo tienen sentido por valor (`tramo_edad`, `unidad`, `fuente`, `nota`), que se guardan en `staging`. La T7 cuenta las celdas con dato de cada medida y compara la TEA calculada con la publicada (67 de 75 a menos de una décima) | `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas) | Los cuatro, en clase el 13/11 |
+
 ## Comprobación
 
 `python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 06/11/2026 son **14 `.ktr` y 73 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
