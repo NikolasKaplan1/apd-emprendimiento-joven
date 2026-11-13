@@ -41,7 +41,7 @@ flowchart LR
     A --> V["2 visualizaciones"]
 ```
 
-El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf).
+El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf), y todo lo hecho hasta el 13/11, con el porqué y el plan siguiente, en [`docs/guia_del_grupo_13-11.pdf`](docs/guia_del_grupo_13-11.pdf).
 
 ## Fuentes de datos
 
@@ -94,7 +94,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
-├── docs/                      Guía del grupo (diseño, criterios y pasos de cada bloque)
+├── docs/                      Guías del grupo (diseño y criterios del 06/11, y estado y plan del 13/11)
 ├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
