@@ -3,7 +3,7 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F2%20limpieza%20por%20bloques-yellow)
+![Estado](https://img.shields.io/badge/estado-F3%20CSV%20unificado-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -66,7 +66,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/`](docs/guia_del_grupo_06-11.pdf), `sql/` | 🟡 Diseño conceptual propuesto |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Criterios comunes hechos, limpieza en curso |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Cuatro bloques limpios y unificados en `emprendimiento.csv`. Falta el `.kjb` |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
@@ -140,8 +140,8 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 |---|---|---|
 | F0 | Explorar las fuentes y ponerlas en común | 06/11 |
 | F1 | Apartados 1 y 2, diseño conceptual y criterios comunes de limpieza | 06/11 |
-| **F2** | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
-| F3 | CSV unificado y trabajo `.kjb`, entre todos | 13/11 |
+| F2 | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
+| **F3** | CSV unificado y trabajo `.kjb`, entre todos | 13/11 |
 | F4 | Diseño lógico y físico, SQL y carga en MySQL | 13/11 a 19/11 |
 | F5 | Cerrar el Apartado 4 con las evidencias y los atípicos decididos | 20/11 a 27/11 |
 | F6 | Tripletas y visualizaciones | 28/11 a 04/12 |
