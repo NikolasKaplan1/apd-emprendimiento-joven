@@ -534,6 +534,16 @@
     </hop>
     <hop>
       <from>T3 columnas territorio</from>
+      <to>T1 Paises Bajos id</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T1 Paises Bajos id</from>
+      <to>T1 Paises Bajos nombre</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T1 Paises Bajos nombre</from>
       <to>T5 añadir fila EU27</to>
       <enabled>Y</enabled>
     </hop>
@@ -852,6 +862,42 @@
       </field>
       <field>
         <name>nombre_es</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>nombre_en</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>id_wikidata</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>capital</name>
         <type>String</type>
         <format/>
         <currency/>
@@ -2014,6 +2060,16 @@
         <rename>nombre_es</rename>
       </field>
       <field>
+        <name>nombre_en</name>
+      </field>
+      <field>
+        <name>id_wikidata</name>
+      </field>
+      <field>
+        <name>capital_es</name>
+        <rename>capital</rename>
+      </field>
+      <field>
         <name>es_agregado</name>
       </field>
       <field>
@@ -2266,7 +2322,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <head_name>T3 columnas territorio</head_name>
+    <head_name>T1 Paises Bajos nombre</head_name>
     <tail_name>T5 fila EU27</tail_name>
     <attributes/>
     <cluster_schema/>
@@ -2343,6 +2399,42 @@
         <field_null_if/>
       </field>
       <field>
+        <name>nombre_en</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
+      <field>
+        <name>id_wikidata</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
+      <field>
+        <name>capital</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
+      <field>
         <name>es_agregado</name>
         <type>String</type>
         <format/>
@@ -2385,6 +2477,9 @@
         <item>EU27_2020</item>
         <item/>
         <item>Unión Europea</item>
+        <item>European Union</item>
+        <item>Q458</item>
+        <item/>
         <item>si</item>
         <item/>
         <item/>
@@ -2434,6 +2529,18 @@
         <use_regex>yes</use_regex>
         <replace_string>^Point\(([-0-9.]+) ([-0-9.]+)\)$</replace_string>
         <replace_by_string>$2</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <replace_field_by_string/>
+        <whole_word>no</whole_word>
+        <case_sensitive>no</case_sensitive>
+        <is_unicode>no</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>pais</in_stream_name>
+        <out_stream_name>id_wikidata</out_stream_name>
+        <use_regex>yes</use_regex>
+        <replace_string>^http://www\.wikidata\.org/entity/(Q[0-9]+)$</replace_string>
+        <replace_by_string>$1</replace_by_string>
         <set_empty_string>N</set_empty_string>
         <replace_field_by_string/>
         <whole_word>no</whole_word>
@@ -2833,6 +2940,74 @@
     <GUI>
       <xloc>992</xloc>
       <yloc>640</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>T1 Paises Bajos id</name>
+    <type>ValueMapper</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <field_to_use>id_wikidata</field_to_use>
+    <target_field/>
+    <non_match_default/>
+    <fields>
+      <field>
+        <source_value>Q29999</source_value>
+        <target_value>Q55</target_value>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>464</xloc>
+      <yloc>848</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>T1 Paises Bajos nombre</name>
+    <type>ValueMapper</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <field_to_use>nombre_en</field_to_use>
+    <target_field/>
+    <non_match_default/>
+    <fields>
+      <field>
+        <source_value>Kingdom of the Netherlands</source_value>
+        <target_value>Netherlands</target_value>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>464</xloc>
+      <yloc>992</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
