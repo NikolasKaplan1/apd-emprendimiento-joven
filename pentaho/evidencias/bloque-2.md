@@ -20,6 +20,14 @@ Una fila por tarea. Si una no aplica a estos datos, se apunta igual con la compr
 | T6 atípicos | Se mira la pobreza de los autónomos jóvenes con `sexo = total`, que es lo que estudia el trabajo. Son 110 valores (121 menos 11 vacíos). P25 = 14,225, P75 = 26,0, RIC = 11,775. Límites: 14,225 − 1,5 × 11,775 = −3,44 y 26,0 + 1,5 × 11,775 = 43,66. El máximo es 40,9 (Polonia, 2022) y el mínimo 2,5 (Eslovaquia, 2025), así que **no hay ningún atípico** | `T6-autonomos jovenes` (Filter rows), `T6-percentiles` (Univariate statistics), `T6-limites` (Calculator), `T6-unir limites` (Join rows), `T6-marcar atipicos` (User defined Java expression) | 110 miradas, 0 atípicos | Si hubiera alguno, se marcaría con `atipico` en `nota`, sin borrarlo. Los límites se calculan solo con `sexo = total`, la misma regla que los otros bloques (ver las decisiones del 13/11). Antes se mezclaban los tres sexos (269 valores) y tampoco salía ningún atípico. España (autónomos jóvenes, total) baja de 22,7 % en 2024 a 10,4 % en 2025. Es un cambio grande, pero está dentro de los límites y Eurostat no le pone bandera, así que se deja como está |
 | T7 validar | Todos los valores tienen que estar entre 0 y 100, porque son porcentajes. | `T7-validar` (Data validator), errores a `T7 fuera de rango` | 1.452 bien, 0 fuera | Todas las filas pasan. Comprobado al ejecutar el `.ktr` el 13/11/2026. |
 
+## Gráficos de atípicos (T6)
+
+Hechos con `scripts/grafico_caja.py`, que usa los mismos límites que `T6-limites` (−3,44 y 43,66). Ningún valor cruza las líneas rojas.
+
+![Pobreza de los autónomos jóvenes por país, caja](bloque-2_pobreza_autonomos_caja.png)
+
+![Pobreza de los autónomos jóvenes por año](bloque-2_pobreza_autonomos_lineas.png)
+
 ## Tiempo y Perfil
 
 Son dos tablas pequeñas que comparten todos los bloques. Se hacen a mano con Data grid (`Dimension Tiempo` y `Dimension Perfil`), porque no salen de ningún fichero.

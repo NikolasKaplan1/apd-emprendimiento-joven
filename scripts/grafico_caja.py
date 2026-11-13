@@ -2,7 +2,9 @@
 
 Dibuja dos imágenes de un indicador y un perfil:
   - caja por país, con los límites de 1,5 × RIC calculados con todos los países juntos
-    (los mismos que marca Pentaho en la nota como «atipico»);
+    (los mismos que marca Pentaho en la nota como «atipico»). Los bigotes de cada caja
+    llegan al mínimo y al máximo del país, así que no pinta atípicos por país. Un valor
+    solo es atípico si cruza las líneas rojas, igual que en la T6;
   - líneas por año, una por país.
 Pentaho no dibuja gráficos de caja, por eso este paso va en Python.
 
@@ -41,7 +43,9 @@ if not serie:
     raise SystemExit(f"No hay filas con indicador={args.indicador}, sexo={args.sexo} y grupo_edad={args.grupo}")
 
 todos = [v for p in serie.values() for v in p.values()]
-p25, _, p75 = statistics.quantiles(todos, n=4, method="inclusive")
+# «exclusive» es el percentil (n + 1) · p, el mismo que el paso Univariate statistics de Pentaho.
+# Comprobado en los cuatro bloques, da los mismos P25 y P75 que sus logs de la T6.
+p25, _, p75 = statistics.quantiles(todos, n=4, method="exclusive")
 ric = p75 - p25
 bajo, alto = p25 - 1.5 * ric, p75 + 1.5 * ric
 fuera = sorted((p, a, v) for p, s in serie.items() for a, v in s.items() if not bajo <= v <= alto)
@@ -53,11 +57,11 @@ salida.mkdir(parents=True, exist_ok=True)
 base = f"bloque-{args.bloque}_{args.indicador}"
 
 fig, ax = plt.subplots(figsize=(10, 5))
-ax.boxplot([list(serie[p].values()) for p in paises], tick_labels=paises)
+ax.boxplot([list(serie[p].values()) for p in paises], tick_labels=paises, whis=(0, 100))
 for y, txt in [(bajo, "límite bajo"), (alto, "límite alto")]:
     ax.axhline(y, color="firebrick", linestyle="--", linewidth=1)
     ax.text(len(paises) + 0.45, y, f"{txt} {y:.2f}", color="firebrick", va="bottom", ha="right", fontsize=8)
-ax.set_title(f"{titulo} · caja por país (cada punto es un año)")
+ax.set_title(f"{titulo} · caja por país, del mínimo al máximo de sus años")
 ax.set_ylabel(unidad)
 ax.grid(axis="y", alpha=0.3)
 fig.tight_layout()

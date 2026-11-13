@@ -21,21 +21,40 @@ Las decisiones de la exploración (F0) que tomó una sola persona se revisan en 
 
 ## Diseño del almacén y limpieza (propuesta del 06/11)
 
-Salen del diseño conceptual, que se hizo después de explorar los datos porque la profesora explicó que el almacén marca qué campos hacen falta. La explicación completa está en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf). **Pendientes de aprobar por el grupo** y de enseñar a la profesora el 13/11.
+Salen del diseño conceptual, que se hizo después de explorar los datos porque la profesora explicó que el almacén marca qué campos hacen falta. La explicación completa está en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf). Se aplicaron al hacer los cuatro bloques y se enseñaron a la profesora el 13/11. Lo que cambió después está en «Limpieza por bloques y unificación».
 
 | Fecha | Decisión | Por qué | Quién lo decidió |
 |---|---|---|---|
 | 06/11/2026 | Diseñar el almacén antes de seguir limpiando y sacar de él las columnas de cada fuente | La profesora dijo que el almacén marca los requisitos del CSV | Rares, tras hablar con la profesora |
 | 06/11/2026 | Preguntas de la v1 P1, P3, P4 y P5. P6, P7 y P2 pasan a la v2 | P3 es la pregunta del tema y `ilc_iw01` la cubre hasta 2025. El sector solo viene en el GEM de 2020 y P2 cuenta empresas, no personas | Propuesta de Rares |
 | 06/11/2026 | Una fila del hecho es un país × año × perfil (sexo y grupo de edad), con totales (`total`, `todos`) como perfiles | Eurostat solo da datos por país. Las tasas no se suman, así que los totales se guardan hechos | Propuesta de Rares |
-| 06/11/2026 | Joven = 20-29, adulto = 30-64 y todos = 18-64 | Es el único tramo joven común a todas las fuentes. En `ilc_iw01`, los autónomos de 20-24 están vacíos en 59 de 121 filas y los de 20-29 en 11 | Propuesta de Rares |
+| 06/11/2026 | Joven = 20-29, adulto = 30-64 y todos = 18-64 (el 13/11, todos pasa a 20-64 en `lfsa_egaps`, ver más abajo) | Es el único tramo joven común a todas las fuentes. En `ilc_iw01`, los autónomos de 20-24 están vacíos en 59 de 121 filas y los de 20-29 en 11 | Propuesta de Rares |
 | 06/11/2026 | Dimensiones Territorio, Tiempo y Perfil, y 8 medidas (TEA calculada y publicada, encuestados, autónomos, ocupados, tasa de autoempleo y riesgo de pobreza de autónomos y asalariados) | Lo más sencillo que responde las 4 preguntas y cubre las 7 tareas del Apartado 4 | Propuesta de Rares |
 | 06/11/2026 | Los autónomos jóvenes salen de `yth_empl_040` y no de sumar tramos de `lfsa_egaps` | Dan el mismo número (España 2024, 63,0 mil mujeres en las dos), pero `yth_empl_040` tiene 3 vacíos en vez de 43. Es la evidencia de la tarea de redundancia | Propuesta de Rares |
 | 06/11/2026 | Cuatro bloques de limpieza con 16 criterios comunes, y cada uno escribe un CSV en `datos/limpios/` con el mismo formato largo | La profesora pidió criterios comunes y un CSV unificado. Con el mismo formato el paso de unión junta los bloques sin errores | Propuesta de Rares |
-| 06/11/2026 | Germán hace el bloque 1 (GEM por persona), Rares el 3 (autoempleo), y Nikolas y Alejandro se reparten el 2 (riesgo de pobreza, Tiempo y Perfil) y el 4 (GEM por país y Territorio) | Germán ya hizo el `.ktr` del GEM y el bloque 3 es el más delicado | Germán y Rares, falta lo de Nikolas y Alejandro |
+| 06/11/2026 | Germán hace el bloque 1 (GEM por persona), Rares el 3 (autoempleo), y Nikolas y Alejandro se reparten el 2 (riesgo de pobreza, Tiempo y Perfil) y el 4 (GEM por país y Territorio) | Germán ya hizo el `.ktr` del GEM y el bloque 3 es el más delicado | Grupo (Nikolas hizo el 2 y Alejandro el 4) |
 | 06/11/2026 | Cada bloque apunta sus tareas y decisiones en `pentaho/evidencias/bloque-N.md`, y solo toca sus archivos. Las decisiones se pasan aquí al juntar los bloques | Si los cuatro escriben en el mismo archivo, las ramas chocan al juntarlas | Propuesta de Rares |
 | 06/11/2026 | Cada bloque mira sus atípicos con un gráfico de caja y uno de líneas por año, y escribe la decisión | La profesora pidió al menos un par de visualizaciones y la decisión escrita | Profesora |
 | 06/11/2026 | Orden de trabajo. Primero cada uno su `.ktr` hasta el 12/11, el 13/11 el CSV unificado entre todos y después el diseño lógico y físico | No se puede cargar el almacén sin el CSV unificado | Propuesta de Rares |
+
+## Limpieza por bloques y unificación (13/11)
+
+Lo que se decidió al juntar los cuatro bloques y al unificarlos en `f2_unificar`. Las decisiones propias de cada bloque, con su porqué, están en su `pentaho/evidencias/bloque-N.md`, y las de la unificación en [`pentaho/evidencias/f2.md`](pentaho/evidencias/f2.md).
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 13/11/2026 | En el bloque 3, `todos` es `Y20-64` y no `Y15-64`. `perfil.csv` lleva una columna `nota_edad` que dice que `todos` es 18-64 en el GEM e `ilc_iw01` y 20-64 en `lfsa_egaps` | Perfil es una dimensión común y no puede significar dos edades. `lfsa_egaps` no tiene 18-64, e `Y20-64` no tiene vacíos y es justo joven + adulto | Grupo (propuesto por Rares) |
+| 13/11/2026 | El bloque 3 valida que joven + adulto = todos, con una tolerancia de 0,5 miles | Es una comprobación de consistencia. La tolerancia sale del redondeo a un decimal de Eurostat (348 celdas cuadran, 15 sin dato y 0 que no cuadran) | Rares |
+| 13/11/2026 | La T6 de los cuatro bloques calcula los límites de 1,5 × RIC solo con `sexo = total` y marca `atipico` en `nota` sin borrar nada | Una regla de calidad se aplica igual en todo el flujo. Mezclando sexos, las diferencias reales entre hombres y mujeres parecen atípicos. Ningún bloque tiene atípicos con esta regla | Grupo (propuesto por Rares) |
+| 13/11/2026 | `grafico_caja.py` calcula los percentiles con el método de Pentaho y cada caja va del mínimo al máximo de su país | Antes pintaba atípicos por país y daba límites distintos de los de la T6. Una evidencia tiene que decir lo mismo que el proceso | Grupo (propuesto por Rares) |
+| 13/11/2026 | `territorio.csv` lleva `nombre_en`, `id_wikidata` y `capital`, y Países Bajos es `Q55` y no `Q29999` | El Apartado 5 necesita el identificador, y `Q29999` es el Reino, con las islas del Caribe, mientras que Eurostat y el GEM miden los Países Bajos europeos | Grupo (hecho por Rares en clase) |
+| 13/11/2026 | Luxemburgo solo tiene TEA calculada de 2015 a 2017 | Desde 2018 no trae la edad de nadie, y sin edad no se puede poner en joven, adulto ni en 18-64 | Grupo |
+| 13/11/2026 | `f2_unificar` se hizo entre los cuatro desde un solo equipo, en la rama `unificar` | Un `.ktr` es XML y dos versiones no se pueden mezclar a mano | Grupo |
+| 13/11/2026 | Unir con un *Dummy*, ordenar por la celda y pasar a columnas con *Row denormaliser*, sin agregar. Columnas `_fiable` solo para las 4 medidas de Eurostat | No hay nada que cruzar, solo apilar filas con la misma forma. No hay claves repetidas que agregar | Grupo |
+| 13/11/2026 | Después de pasar a columnas se quitan `tramo_edad`, `unidad`, `fuente` y `nota`. Los cuatro CSV largos se cargarán tal cual en `staging`, el hecho ancho en `almacen`, y un diccionario de medidas en `docs/` dirá la fuente, el tramo y la unidad de cada una | El *Row denormaliser* las deja pasar con el valor de una sola fila de la celda, y eran falsas. Así no se pierde de dónde sale cada dato (trazabilidad) | Grupo (propuesto por Rares) |
+| 13/11/2026 | La T7 de `f2` compara la TEA calculada con la publicada con un margen de una décima. Cuadran 67 de 75 | El GEM publica con un decimal, así que una diferencia menor es más pequeña que la precisión de la fuente | Rares |
+| 13/11/2026 | Las 8 TEA que no cuadran se explican y no se corrigen. En 7 el GEM cuenta a las personas sin edad y nosotros no (con su regla cuadran 74 de 75). Alemania 2019 queda como dato sin explicación | Contar a los que no tienen edad metería en «todos» a gente que quizá no tiene de 18 a 64 años. Comprobado con `scripts/explicar_tea.py` | Rares |
+| 13/11/2026 | La bajada de la pobreza de los autónomos jóvenes de España en 2025 (22,7 % a 10,4 %) no es un atípico | Está dentro de los límites de la T6 y Eurostat no le pone ninguna bandera | Nikolas |
 
 ## Exploración de fuentes (F0)
 
@@ -65,7 +84,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | 05/11/2026 | Los nombres de campo que empiezan por número llevan un prefijo (`edad_16_25`) | Un nombre que empieza por número da problemas en MySQL | Rares |
 | 05/11/2026 | Cada `.ktr` se valida contando filas con `validar_ktr.py`, que compara lo que lee Pentaho con lo que tiene el fichero | Pentaho puede perder filas sin avisar, como pasó con la Seguridad Social y el Ministerio | Rares |
 | 06/11/2026 | Un `.ktr` que junta los siete años del GEM por persona en una tabla, quedándose con 14 columnas y quitando el sufijo del año a sus nombres | Así se compara la misma pregunta año a año. En 2018 el sufijo es `18` y en el resto `yy` | Germán |
-| 06/11/2026 | En `GEM_unificar_anios.ktr`, la carpeta de los CSV (`DATA_DIR`) pasa a ser una ruta relativa por defecto | Antes apuntaba a `C:/RUTA/A/Datasets` y había que cambiarla en cada ordenador | Rares |
+| 06/11/2026 | En `GEM_unificar_anios.ktr` (hoy `f1_limpiar_gem_persona.ktr`), la carpeta de los CSV (`DATA_DIR`) pasa a ser una ruta relativa por defecto | Antes apuntaba a `C:/RUTA/A/Datasets` y había que cambiarla en cada ordenador | Rares |
 | 06/11/2026 | La salida de `GEM_unificar_anios.ktr` va a `datos/intermedios/`, que no se sube | Antes se escribía junto a los CSV originales. `datos/originales/` solo guarda las fuentes tal cual | Rares |
 | 06/11/2026 | En `GEM_unificar_anios.ktr`, `weight` se lee como texto | En 2021 hay 42 pesos en notación científica (`1.22e-15`). Con el formato `#.#` la salida se paraba a las 790.333 filas, de 1.201.481. Es la misma regla de leer todo como texto en la exploración | Rares |
 
@@ -79,7 +98,6 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 
 ## Pendiente de decidir en grupo
 
-- Aprobar la propuesta del 06/11 (fuentes, países, preguntas, diseño y bloques de limpieza), de la sección «Diseño del almacén y limpieza».
 - Si se añade la comunidad autónoma como dimensión, solo para España.
 - El reparto de los apartados.
 - La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
@@ -89,4 +107,5 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 - Germán confirma el enlace de descarga de los CSV del GEM mundial.
 - Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
 - Confirmar la escala de las notas del GEM NES en su metodología.
-- Revisar como posible atípico el dato de 2025 de `ilc_iw01` para autónomos jóvenes de España, que cae de 23,8 % a 11,1 % en 16-29 y de 22,7 % a 10,4 % en 20-29. Lo decide el bloque 2 en su tarea de atípicos.
+- El trabajo `.kjb` que lanza los cuatro `f1_` y `f2_unificar` (punto 3 del Apartado 4), y decidir si las rutas pasan a variables del *Set variables*.
+- El diseño lógico y físico, las bases `staging` y `almacen` en MySQL, la carga y el diccionario de medidas.
