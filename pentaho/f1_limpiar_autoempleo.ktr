@@ -3664,7 +3664,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1020</xloc>
+      <xloc>700</xloc>
       <yloc>1400</yloc>
       <draw>Y</draw>
     </GUI>
@@ -3705,7 +3705,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1260</xloc>
+      <xloc>940</xloc>
       <yloc>1400</yloc>
       <draw>Y</draw>
     </GUI>
@@ -3747,7 +3747,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1480</xloc>
+      <xloc>1180</xloc>
       <yloc>1400</yloc>
       <draw>Y</draw>
     </GUI>
@@ -3788,7 +3788,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1700</xloc>
+      <xloc>1420</xloc>
       <yloc>1400</yloc>
       <draw>Y</draw>
     </GUI>

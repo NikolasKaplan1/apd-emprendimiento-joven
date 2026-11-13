@@ -134,6 +134,36 @@ Pentaho no dibuja gráficos de caja, así que los hago con `scripts/grafico_caja
 
 En el gráfico los límites salen −2,73 y 15,88, un poco distintos de los de Pentaho, porque Python calcula los percentiles de otra manera. Con los dos cálculos sale lo mismo, ningún atípico.
 
+## Al juntarlo con los otros bloques (13/11)
+
+El bloque 3 estaba terminado y validado por separado el 11/11 (capturas `p3_…`). El 13/11, al cruzar `autoempleo.csv` con `pobreza.csv` (bloque 2) y `gem_pais.csv` (bloque 4) por la clave del hecho (país, año, sexo y grupo de edad), salió un problema que no se veía mirando cada bloque solo.
+
+**Antes.** El grupo `todos` no era la misma edad en todos los bloques.
+
+| Bloque | Fichero | `todos` es | Por qué |
+|---|---|---|---|
+| 2 | `pobreza.csv` | 18-64 | `ilc_iw01` trae `Y18-64` |
+| 3 | `autoempleo.csv` | **15-64** | `lfsa_egaps` no tiene 18-64, y usé `Y15-64` |
+| 4 | `gem_pais.csv` | 18-64 | Es el tramo oficial del GEM |
+| 2 | `perfil.csv` (dimensión) | 18-64 | Dice 18-64 para todas las medidas |
+
+Eran 363 celdas del hecho (11 territorios × 11 años × 3 sexos) con dos edades distintas bajo el mismo nombre. Perfil es una dimensión común a todas las medidas, así que si `todos` cambia de significado según la medida, comparar la tasa de autoempleo con la TEA o con la pobreza de `todos` deja de valer.
+
+**Qué decidimos y por qué.**
+
+| Opción | Por qué no o por qué sí |
+|---|---|
+| Dejar 15-64 y explicarlo | `perfil.csv` seguiría diciendo algo falso |
+| Hacer que la clave de Perfil sea el tramo de edad | `todos` se partiría en varias filas según la medida y el hecho dejaría de tener una fila por celda |
+| **`todos` = `Y20-64` (elegida)** | `lfsa_egaps` lo trae sin ningún vacío, igual que `Y15-64`. Es exactamente joven (20-29) + adulto (30-64), así que se puede **comprobar** que las partes dan el total. Solo se diferencia de 18-64 en las personas de 18 y 19 años |
+
+**Qué cambió en el `.ktr`.** Tres valores y una fila de pasos nueva.
+- `Filtrar edades` y `T4 grupo de edad` usan `Y20-64` en vez de `Y15-64`, y `T4 tramo de edad` escribe `20-64`.
+- Fila nueva abajo del lienzo, la T7 de la suma de edades (paso 6 bis).
+- Cambian solo las 1.089 filas de `todos`. Joven, adulto, los vacíos (40), los no fiables (205) y la T6 quedan igual. España 2024, tasa de `todos` de 14,04 % a 14,14 %.
+
+**Cómo se comprobó (después).** La T7 nueva da **348 celdas que cuadran en autónomos y ocupados, 15 sin dato de autónomos y 0 que no cuadren** (`p4_log_t7_suma.png`). El `.ktr` entero sigue dando TODO CUADRA, ahora con 50 pasos (`p4_lienzo.png` y `p4_step_metrics_…`). Además, en el bloque 2 se añadió a `perfil.csv` la columna `nota_edad`, que deja escrito que `todos` es 18-64 en el GEM e `ilc_iw01` y 20-64 aquí.
+
 ## Problemas que me encontré y cómo los resolví
 
 | Problema | Por qué pasaba | Cómo lo resolví |
@@ -166,7 +196,7 @@ Se pasan a `DECISIONES.md` cuando juntemos los bloques.
 
 Están en `bloque-3/`.
 
-> ⏳ Las capturas `p3_…` son del 11/11, con 46 pasos. Hay que rehacerlas en Spoon con los 50 pasos de ahora y el log de la T7 (suma de edades).
+Las `p1_…` a `p3_…` son del bloque terminado por separado (11/11, 46 pasos). Las `p4_…` son de después de juntarlo con los otros bloques (13/11, 50 pasos), y prueban la solución de la sección «Al juntarlo con los otros bloques».
 
 | Captura | Qué enseña |
 |---|---|
@@ -177,6 +207,9 @@ Están en `bloque-3/`.
 | `p3_lienzo.png` | El `.ktr` entero en Spoon, con todos los pasos acabados sin error |
 | `p3_step_metrics_1.png` y `p3_step_metrics_2.png` | Las filas que lee y escribe cada uno de los 46 pasos, con 0 errores |
 | `p3_log_t3.png` | El recuento de la comparación de fuentes en el log (305 coinciden, 53 solo en `yth` y 5 vacías en las dos) y el final de la ejecución, con 3.267 filas guardadas |
+| `p4_lienzo.png` | El `.ktr` después de integrar, con la fila nueva de la T7 (suma de edades) abajo y los 50 pasos acabados sin error |
+| `p4_step_metrics_1.png` y `p4_step_metrics_2.png` | Las filas de los 50 pasos, con 0 errores. Los 4 pasos `T7 … suma de edades` reciben 363 filas |
+| `p4_log_t7_suma.png` | El recuento de la T7 en el log, 348 celdas que cuadran en las dos medidas y 15 sin dato de autónomos |
 
 ## Cómo comprobarlo
 
