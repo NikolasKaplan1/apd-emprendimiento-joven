@@ -1,0 +1,10 @@
+sexo,grupo_edad,edad_min,edad_max,nota_edad
+hombre,joven,20,29,
+hombre,adulto,30,64,
+hombre,todos,18,64,18-64 en el GEM e ilc_iw01 y 20-64 en lfsa_egaps
+mujer,joven,20,29,
+mujer,adulto,30,64,
+mujer,todos,18,64,18-64 en el GEM e ilc_iw01 y 20-64 en lfsa_egaps
+total,joven,20,29,
+total,adulto,30,64,
+total,todos,18,64,18-64 en el GEM e ilc_iw01 y 20-64 en lfsa_egaps
