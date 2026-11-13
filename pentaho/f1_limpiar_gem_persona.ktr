@@ -418,7 +418,7 @@
       <offset>0.0</offset>
       <maxdiff>0.0</maxdiff>
     </maxdate>
-    <size_rowset>1000</size_rowset>
+    <size_rowset>10000</size_rowset>
     <sleep_time_empty>50</sleep_time_empty>
     <sleep_time_full>50</sleep_time_full>
     <unique_connections>N</unique_connections>
@@ -446,6 +446,114 @@
   </info>
   <notepads>
   </notepads>
+
+  <step>
+    <name>T7 tabla territorio</name>
+    <type>CsvInput</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<filename>${Internal.Entry.Current.Directory}/../datos/limpios/territorio.csv</filename><filename_field/><rownum_field/><include_filename>N</include_filename><separator>,</separator><enclosure>"</enclosure><header>Y</header><buffer_size>50000</buffer_size><lazy_conversion>N</lazy_conversion><add_filename_result>N</add_filename_result><parallel>N</parallel><newline_possible>N</newline_possible><encoding>UTF-8</encoding><fields><field><name>pais</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>codigo_eurostat</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>nombre_gem</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>nombre_es</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>nombre_en</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>id_wikidata</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>capital</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>es_agregado</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>latitud</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>longitud</name><type>String</type><format/><currency/><decimal/><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field></fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>3500</xloc><yloc>1000</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T7 reglas de validez</name>
+    <type>Validator</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<validate_all>Y</validate_all><concat_errors>Y</concat_errors><concat_separator>|</concat_separator><validator_field><name>tea_calculada</name><validation_name>tea_entre_0_y_100</validation_name><max_length/><min_length/><null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed><data_type>Number</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/><max_value>100</max_value><min_value>0</min_value><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/><regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>N</is_sourcing_values><sourcing_step/><sourcing_field/><allowed_value/></validator_field><validator_field><name>encuestados</name><validation_name>encuestados_al_menos_1</validation_name><max_length/><min_length/><null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed><data_type>Number</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/><max_value></max_value><min_value>1</min_value><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/><regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>N</is_sourcing_values><sourcing_step/><sourcing_field/><allowed_value/></validator_field><validator_field><name>ctryalp</name><validation_name>pais_en_territorio</validation_name><max_length/><min_length/><null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed><data_type>String</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/><max_value></max_value><min_value></min_value><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/><regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>Y</is_sourcing_values><sourcing_step>T7 tabla territorio</sourcing_step><sourcing_field>pais</sourcing_field><allowed_value/></validator_field>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>3750</xloc><yloc>800</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T7 filas no validas</name>
+    <type>Dummy</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>3750</xloc><yloc>1000</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 tea joven total</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<send_true_to/><send_false_to/><compare><condition><negated>N</negated><conditions><condition><negated>N</negated><leftvalue>indicador</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>tea_calculada</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>grupo_edad</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>joven</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>sexo</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>total</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>valor</leftvalue><function>IS NOT NULL</function><rightvalue/></condition></conditions></condition></compare>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4560</xloc><yloc>800</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 percentiles</name>
+    <type>UnivariateStats</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<univariate_stats><source_field_name>valor</source_field_name><N>N</N><mean>N</mean><stdDev>N</stdDev><min>N</min><max>N</max><median>N</median><percentile>0.25</percentile><interpolate>Y</interpolate></univariate_stats><univariate_stats><source_field_name>valor</source_field_name><N>N</N><mean>N</mean><stdDev>N</stdDev><min>N</min><max>N</max><median>N</median><percentile>0.75</percentile><interpolate>Y</interpolate></univariate_stats>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4740</xloc><yloc>800</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 limites</name>
+    <type>Calculator</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<failIfNoFile>N</failIfNoFile><calculation><field_name>uno_y_medio</field_name><calc_type>CONSTANT</calc_type><field_a>1.5</field_a><field_b></field_b><field_c/><value_type>Number</value_type><value_length>-1</value_length><value_precision>-1</value_precision><remove>Y</remove><conversion_mask/><decimal_symbol/><grouping_symbol/><currency_symbol/></calculation><calculation><field_name>ric</field_name><calc_type>SUBTRACT</calc_type><field_a>valor(75th percentile)</field_a><field_b>valor(25th percentile)</field_b><field_c/><value_type>Number</value_type><value_length>-1</value_length><value_precision>-1</value_precision><remove>N</remove><conversion_mask/><decimal_symbol/><grouping_symbol/><currency_symbol/></calculation><calculation><field_name>margen</field_name><calc_type>MULTIPLY</calc_type><field_a>ric</field_a><field_b>uno_y_medio</field_b><field_c/><value_type>Number</value_type><value_length>-1</value_length><value_precision>-1</value_precision><remove>Y</remove><conversion_mask/><decimal_symbol/><grouping_symbol/><currency_symbol/></calculation><calculation><field_name>limite_bajo</field_name><calc_type>SUBTRACT</calc_type><field_a>valor(25th percentile)</field_a><field_b>margen</field_b><field_c/><value_type>Number</value_type><value_length>-1</value_length><value_precision>-1</value_precision><remove>N</remove><conversion_mask/><decimal_symbol/><grouping_symbol/><currency_symbol/></calculation><calculation><field_name>limite_alto</field_name><calc_type>ADD</calc_type><field_a>valor(75th percentile)</field_a><field_b>margen</field_b><field_c/><value_type>Number</value_type><value_length>-1</value_length><value_precision>-1</value_precision><remove>N</remove><conversion_mask/><decimal_symbol/><grouping_symbol/><currency_symbol/></calculation>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4920</xloc><yloc>800</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 limites al log</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<loglevel>log_level_basic</loglevel><displayHeader>Y</displayHeader><limitRows>N</limitRows><limitRowsNumber>0</limitRowsNumber><logmessage>T6 limites de la TEA joven (sexo total)</logmessage><fields><field><name>valor(25th percentile)</name></field><field><name>valor(75th percentile)</name></field><field><name>ric</name></field><field><name>limite_bajo</name></field><field><name>limite_alto</name></field></fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>5100</xloc><yloc>800</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 unir limites</name>
+    <type>JoinRows</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<directory>%%java.io.tmpdir%%</directory><prefix>out</prefix><cache_size>500</cache_size><main>T3 columnas finales</main><compare><condition><negated>N</negated><leftvalue/><function>=</function><rightvalue/></condition></compare>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4560</xloc><yloc>990</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 marcar atipicos</name>
+    <type>Janino</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<formula><field_name>nota</field_name><formula_string>"tea_calculada".equals(indicador) &amp;&amp; "joven".equals(grupo_edad) &amp;&amp; "total".equals(sexo) &amp;&amp; valor != null &amp;&amp; (valor.doubleValue() &lt; limite_bajo.doubleValue() || valor.doubleValue() &gt; limite_alto.doubleValue()) ? "atipico" : nota</formula_string><value_type>String</value_type><value_length>-1</value_length><value_precision>-1</value_precision><replace_field>nota</replace_field></formula>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4740</xloc><yloc>990</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T6 quitar limites</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<fields><select_unspecified>N</select_unspecified><remove><name>valor(25th percentile)</name></remove><remove><name>valor(75th percentile)</name></remove><remove><name>ric</name></remove><remove><name>limite_bajo</name></remove><remove><name>limite_alto</name></remove></fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4920</xloc><yloc>990</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T7 TEA de Espana</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<send_true_to/><send_false_to/><compare><condition><negated>N</negated><conditions><condition><negated>N</negated><leftvalue>pais</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>ES</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>sexo</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>total</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>grupo_edad</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>todos</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>indicador</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>tea_calculada</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition></conditions></condition></compare>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4740</xloc><yloc>400</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>T7 TEA de Espana al log</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+<loglevel>log_level_basic</loglevel><displayHeader>Y</displayHeader><limitRows>N</limitRows><limitRowsNumber>0</limitRowsNumber><logmessage>T7 TEA de Espana (total, 18-64). Control 2019-2022 = 6,15 5,19 5,52 5,96</logmessage><fields><field><name>anio</name></field><field><name>valor</name></field><field><name>nota</name></field></fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>4920</xloc><yloc>400</yloc><draw>Y</draw></GUI>
+  </step>
   <order>
     <hop>
       <from>Leer CSV 2015</from>
@@ -643,11 +751,6 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>T4 tea_calculada</from>
-      <to>T4 formato largo</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>T4 formato largo</from>
       <to>T4 unidad por indicador</to>
       <enabled>Y</enabled>
@@ -665,11 +768,6 @@
     <hop>
       <from>T4 fuente fiable y nota</from>
       <to>T3 columnas finales</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>T3 columnas finales</from>
-      <to>T4 ordenar filas</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -695,6 +793,81 @@
     <hop>
       <from>T2 quitar sexo vacio</from>
       <to>T1 columnas a numero</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T4 tea_calculada</from>
+      <to>T7 reglas de validez</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T7 tabla territorio</from>
+      <to>T7 reglas de validez</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T7 reglas de validez</from>
+      <to>T7 filas no validas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T7 reglas de validez</from>
+      <to>T4 formato largo</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T3 columnas finales</from>
+      <to>T6 tea joven total</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 tea joven total</from>
+      <to>T6 percentiles</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 percentiles</from>
+      <to>T6 limites</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 limites</from>
+      <to>T6 limites al log</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 limites al log</from>
+      <to>T6 unir limites</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T3 columnas finales</from>
+      <to>T6 unir limites</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 unir limites</from>
+      <to>T6 marcar atipicos</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 marcar atipicos</from>
+      <to>T6 quitar limites</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T6 quitar limites</from>
+      <to>T4 ordenar filas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T4 ordenar filas</from>
+      <to>T7 TEA de Espana</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>T7 TEA de Espana</from>
+      <to>T7 TEA de Espana al log</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -34118,7 +34291,7 @@
     <name>T3 columnas finales</name>
     <type>SelectValues</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
@@ -35389,7 +35562,7 @@
     <name>T4 ordenar filas</name>
     <type>SortRows</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
@@ -35734,6 +35907,18 @@
     </GUI>
   </step>
   <step_error_handling>
+    <error>
+      <source_step>T7 reglas de validez</source_step>
+      <target_step>T7 filas no validas</target_step>
+      <is_enabled>Y</is_enabled>
+      <nr_valuename>n_errores</nr_valuename>
+      <descriptions_valuename>error</descriptions_valuename>
+      <fields_valuename>campo</fields_valuename>
+      <codes_valuename/>
+      <max_errors/>
+      <max_pct_errors/>
+      <min_pct_rows/>
+    </error>
   </step_error_handling>
   <slave-step-copy-partition-distribution>
   </slave-step-copy-partition-distribution>
