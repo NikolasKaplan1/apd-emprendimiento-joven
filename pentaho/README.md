@@ -22,20 +22,13 @@ Un `.ktr` por fuente, con un paso de lectura por fichero, para abrir cualquier d
 | `f0_explorar_ministerio_aut9` | 2 (lectura y quitar columnas vacías) | 107 |
 | `f0_explorar_wikidata` | 1 | 60 |
 
-## Integración
-
-| `.ktr` | Qué hace | Autor |
-|---|---|---|
-| `GEM_unificar_anios` | Lee los siete años de `gem_aps_persona_mundo/`, se queda con 14 columnas, les quita el sufijo del año (`TEAyy`, `TEA18` → `TEA`) y escribe `datos/intermedios/GEM_unificado.csv` (1.201.481 filas) | Germán |
-
-El parámetro `DATA_DIR` es la carpeta de los CSV y por defecto apunta a `datos/originales/gem_aps_persona_mundo/`. Pentaho busca cada columna **por su nombre en la cabecera**, no por su posición, y eso importa porque `gender` es la columna 148 en 2015 y la 10 en 2019.
-
 ## Limpieza (F1)
 
 Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un CSV en `datos/limpios/` con el formato largo común. Lo que hace cada paso, las filas antes y después y las decisiones están en [`evidencias/`](EVIDENCIAS.md).
 
 | `.ktr` | Qué hace | Salida | Autor |
 |---|---|---|---|
+| `f1_limpiar_gem_persona` | Bloque 1. TEA calculada y encuestados de 2015 a 2022, de los ocho CSV del GEM por persona (`gem_aps_persona_mundo/`). Lee cada año en su propia rama, filtra los 10 países y las edades de 18 a 64, calcula la TEA ponderada con cuatro agrupaciones, marca los atípicos y valida con un *Data validator* contra `territorio.csv`. El parámetro `DATA_DIR` apunta a la carpeta de los CSV | `gem_persona.csv` (1.350 filas) | Germán |
 | `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) | Rares |
 
 ## Comprobación

@@ -7,7 +7,7 @@ El Global Entrepreneurship Monitor pregunta cada año a miles de adultos de cada
 | Carpeta en `datos/originales/` | Qué trae | Periodo | La encontró |
 |---|---|---|---|
 | `gem_aps_persona_ue/` | **Una fila por encuestado** de la UE, con 18 columnas (edad, tramo de edad, sexo, estudios, renta, si emprende, sector, motivación, miedo a fracasar, peso muestral) y `diccionario_columnas.csv` con el significado de cada código | 2019-2022 | Rares |
-| `gem_aps_persona_mundo/` | **Una fila por encuestado** de todos los países, tal cual lo da el GEM, con entre 258 y 500 columnas según el año | 2015-2019, 2021 y 2022 | Germán |
+| `gem_aps_persona_mundo/` | **Una fila por encuestado** de todos los países, tal cual lo da el GEM, con entre 258 y 500 columnas según el año | 2015-2022 | Germán |
 | `gem_aps_pais/` | Un CSV por año con los indicadores por país | 2019-2022 | Rares |
 | `gem_indicadores_pais/` | Indicadores clave por país (TEA, miedo a fracasar, oportunidades…) del export de [key-aps](https://www.gemconsortium.org/data/key-aps) y su diccionario | 2001-2025 | Rares |
 
@@ -21,7 +21,7 @@ Vienen en `.sav` (SPSS), que Pentaho no lee. `scripts/gem_sav_a_csv.py` los pasa
 
 ### Por persona, mundo (`gem_aps_persona_mundo/`)
 
-Germán los descargó a mano en CSV el 30/10/2026. Pesan entre 118 y 179 MB, así que **no están en GitHub** y se guardan en la carpeta sin cambiarles el nombre, porque `pentaho/GEM_unificar_anios.ktr` los busca así.
+Germán los descargó a mano en CSV el 30/10/2026, y el de 2020 más tarde. Pesan entre 118 y 179 MB, así que **no están en GitHub** (`.gitignore`) y se guardan en la carpeta sin cambiarles el nombre, porque `pentaho/f1_limpiar_gem_persona.ktr` los busca así (parámetro `DATA_DIR`).
 
 > ⚠️ **Germán, confirma el enlace exacto** de donde bajaste los CSV y si hace falta registrarse, para que cualquiera pueda reproducirlo.
 
@@ -32,13 +32,14 @@ Germán los descargó a mano en CSV el 30/10/2026. Pesan entre 118 y 179 MB, as�
 | 2017 | `GEM 2017 APS Global Individual Level Data_1April2021.csv` | 174.128 | 23.400 | 54 |
 | 2018 | `GEM 2018 APS Global Individual Level Data.csv` | 162.077 | 23.100 | 49 |
 | 2019 | `GEM 2019 APS Global Individual Level Data_30Jan2021.csv` | 163.006 | 23.300 | 50 |
+| 2020 | `GEM 2020 APS Global Individual Level Data_Jan2022.csv` | 141.403 | 26.075 | 43 |
 | 2021 | `GEM 2021 APS Global Individual Level Data_8Dec2025.csv` | 154.397 | 31.785 | 47 |
 | 2022 | `2022 GEM APS Global Individual Level_9Feb2023.csv` | 171.768 | 36.235 | 48 |
-| | **Total** | **1.201.481** | | |
+| | **Total** | **1.342.884** | | |
 
-Falta 2020, que sí está en `gem_aps_persona_ue/`, aunque solo con la UE.
+El de 2020 tiene 469 columnas y los nombres en minúsculas (`knowenyy`, `teayy`). Para los 10 países da la misma TEA ponderada que `gem_aps_persona_ue_2020.csv` (diferencia máxima 0,0000), así que la serie 2015-2022 sale entera de la versión mundial.
 
-`GEM_unificar_anios.ktr` se queda con estas 14 columnas y les quita el sufijo del año.
+`f1_limpiar_gem_persona.ktr` (antes `GEM_unificar_anios.ktr`) se queda con estas 14 columnas y les quita el sufijo del año.
 
 | Columna | Qué es |
 |---|---|
@@ -57,18 +58,18 @@ Falta 2020, que sí está en `gem_aps_persona_ue/`, aunque solo con la UE.
 
 | | `gem_aps_persona_ue/` | `gem_aps_persona_mundo/` |
 |---|---|---|
-| Años | 2019-2022 | 2015-2019, 2021 y 2022 |
+| Años | 2019-2022 | 2015-2022 |
 | Países | Solo la UE | Todo el mundo |
 | Columnas | Sector (`TEAISIC4_1D`), motivación, empleo creado, tramo de edad (`age9c`) y 14 más | `KNOWEN`, `OPPORT`, `GEMOCCU` y 11 más |
 
-Se pueden juntar. La mundial da la serie larga desde 2015 y la de la UE da 2020 y el sector. **Pendiente de decidir en grupo.**
+**Decidido (13/11).** El bloque 1 usa solo la mundial, que ya da los 8 años con las mismas columnas. La de la UE se queda para el sector (`TEAISIC4_1D`) de la versión 2 del almacén.
 
 ## Problemas ya vistos (para el Apartado 4)
 
 | Problema | Dónde | Tarea |
 |---|---|---|
 | El `.sav` de 2020 trae los nombres de columna en minúsculas y los demás no | UE | Errores e integración |
-| En 2018 las columnas acaban en `18` (`TEA18`) y en el resto en `yy` (`TEAyy`). `GEM_unificar_anios.ktr` ya las renombra | Mundo | Integración |
+| En 2018 las columnas acaban en `18` (`TEA18`) y en el resto en `yy` (`TEAyy`). `f1_limpiar_gem_persona.ktr` ya las renombra | Mundo | Integración |
 | En `gem_aps_pais` las columnas cambian de nombre cada año (`Bstart22`, `Bstart21`…) | País | Integración |
 | Falta la renta (`GEMHHINC`) en cerca del 24 % de las filas (UE) y en un 16-21 % (mundo). `OPPORT` falta en un 15-22 % | Persona | Faltantes |
 | `weight` vacío en 5 filas de 2015, 75 de 2016 y 178 de 2017 | Mundo | Faltantes |
