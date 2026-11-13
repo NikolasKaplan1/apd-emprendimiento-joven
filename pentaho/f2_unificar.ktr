@@ -2013,7 +2013,7 @@ Alejandro Parraga Sanchez</extended_description>
         <value>
           <name>constant</name>
           <type>Integer</type>
-          <text>15</text>
+          <text>10</text>
           <length>-1</length>
           <precision>0</precision>
           <isnull>N</isnull>

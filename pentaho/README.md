@@ -35,7 +35,7 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 
 | `.ktr` | Qué hace | Salida | Autor |
 |---|---|---|---|
-| `f2_unificar` | Lee los cuatro CSV limpios, los une, ordena por celda (`pais`, `anio`, `sexo`, `grupo_edad`) y pasa los indicadores a columnas con *Row denormaliser*, con una columna `_fiable` para cada medida de Eurostat. Quita las columnas que solo tienen sentido por valor (`tramo_edad`, `unidad`, `fuente`, `nota`), que se guardan en `staging`. La T7 cuenta las celdas con dato de cada medida y compara la TEA calculada con la publicada (70 de 75 a menos de 0,15 puntos) | `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas) | Los cuatro, en clase el 13/11 |
+| `f2_unificar` | Lee los cuatro CSV limpios, los une, ordena por celda (`pais`, `anio`, `sexo`, `grupo_edad`) y pasa los indicadores a columnas con *Row denormaliser*, con una columna `_fiable` para cada medida de Eurostat. Quita las columnas que solo tienen sentido por valor (`tramo_edad`, `unidad`, `fuente`, `nota`), que se guardan en `staging`. La T7 cuenta las celdas con dato de cada medida y compara la TEA calculada con la publicada (67 de 75 a menos de una décima) | `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas) | Los cuatro, en clase el 13/11 |
 
 ## Comprobación
 
