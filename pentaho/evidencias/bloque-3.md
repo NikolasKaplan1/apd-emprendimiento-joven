@@ -130,7 +130,7 @@ Pentaho no dibuja gráficos de caja, así que los hago con `scripts/grafico_caja
 | `bloque-3_tasa_autoempleo_caja.png` | Una caja por país con la tasa de los jóvenes en los once años. Ningún punto cruza las líneas rojas de los límites. Alemania y Suecia tienen las tasas más bajas, y Polonia, Eslovaquia y Grecia las más altas |
 | `bloque-3_tasa_autoempleo_lineas.png` | La tasa de cada país año a año. España baja de 8,1 % en 2015 a 5,6 % en 2025 y queda un poco por debajo de la UE-27, que se mantiene cerca del 6,5 %. Eslovaquia sube hasta el 14,4 % |
 
-> ⏳ **Se rehacen cuando estén los cuatro bloques.** El script pasará a dibujar los límites que calcula Pentaho y dejará de pintar los atípicos de cada país, para que el gráfico diga lo mismo que la T6 (problema I02 de la integración).
+Desde el 13/11 el script calcula los percentiles con el mismo método que Pentaho (el percentil (n + 1) · p) y cada caja va del mínimo al máximo de su país, así que el gráfico dice exactamente lo mismo que la T6 (D42).
 
 En el gráfico los límites salen −2,73 y 15,88, un poco distintos de los de Pentaho, porque Python calcula los percentiles de otra manera. Con los dos cálculos sale lo mismo, ningún atípico.
 

@@ -29,7 +29,9 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 | `.ktr` | Qué hace | Salida | Autor |
 |---|---|---|---|
 | `f1_limpiar_gem_persona` | Bloque 1. TEA calculada y encuestados de 2015 a 2022, de los ocho CSV del GEM por persona (`gem_aps_persona_mundo/`). Lee cada año en su propia rama, filtra los 10 países y las edades de 18 a 64, calcula la TEA ponderada con cuatro agrupaciones, marca los atípicos y valida con un *Data validator* contra `territorio.csv`. El parámetro `DATA_DIR` apunta a la carpeta de los CSV | `gem_persona.csv` (1.350 filas) | Germán |
+| `f1_limpiar_pobreza` | Bloque 2. Riesgo de pobreza de asalariados y autónomos de 2015 a 2025, de `ilc_iw01`, con los grupos joven (20-29) y todos (18-64). Crea también las dimensiones Tiempo y Perfil con *Data grid* | `pobreza.csv` (1.452 filas), `tiempo.csv` (11) y `perfil.csv` (9) | Nikolas |
 | `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) | Rares |
+| `f1_limpiar_gem_pais_territorio` | Bloque 4. TEA publicada por el GEM de 2015 a 2025 y dimensión Territorio, enriquecida con Wikidata (coordenadas, nombre en inglés, capital e identificador) | `gem_pais.csv` (108 filas) y `territorio.csv` (11) | Alejandro |
 
 ## Unificación (F3)
 
@@ -39,6 +41,8 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 
 ## Comprobación
 
-`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 06/11/2026 son **14 `.ktr` y 73 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
+`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 13/11/2026 son **18 `.ktr` (13 de exploración, 4 de limpieza y `f2_unificar`) y 241 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
 
-Los dos gráficos de atípicos de cada bloque (tarea T6) se dibujan con `scripts/grafico_caja.py`, porque Pentaho no hace gráficos de caja. Por ejemplo, `python3 scripts/grafico_caja.py datos/limpios/autoempleo.csv tasa_autoempleo --bloque 3`. Usa los mismos límites de 1,5 × RIC que el paso de atípicos de Pentaho y guarda las imágenes en `evidencias/`.
+Los dos gráficos de atípicos de cada bloque (tarea T6) se dibujan con `scripts/grafico_caja.py`, porque Pentaho no hace gráficos de caja. Por ejemplo, `python3 scripts/grafico_caja.py datos/limpios/autoempleo.csv tasa_autoempleo --bloque 3`. Calcula los percentiles con el mismo método que *Univariate statistics* de Pentaho, así que sus límites de 1,5 × RIC son los de la T6 de cada bloque, y guarda las imágenes en `evidencias/`.
+
+`python3 scripts/explicar_tea.py` explica las 8 TEA que no cuadran en la T7 de `f2_unificar` (ver [`evidencias/f2.md`](evidencias/f2.md), apartado 4).

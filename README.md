@@ -3,7 +3,7 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F3%20CSV%20unificado-yellow)
+![Estado](https://img.shields.io/badge/estado-F4%20almac%C3%A9n%20y%20job-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -41,7 +41,7 @@ flowchart LR
     A --> V["2 visualizaciones"]
 ```
 
-El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf).
+El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf), y todo lo hecho hasta el 13/11, con el porqué y el plan siguiente, en [`docs/guia_del_grupo_13-11.pdf`](docs/guia_del_grupo_13-11.pdf).
 
 ## Fuentes de datos
 
@@ -94,7 +94,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
-├── docs/                      Guía del grupo (diseño, criterios y pasos de cada bloque)
+├── docs/                      Guías del grupo (diseño y criterios del 06/11, y estado y plan del 13/11)
 ├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
@@ -133,6 +133,7 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 | 30/10 | Integrar el GEM por persona y por país. Periodo común 2019-2022, salvo fuentes con datos reales más recientes |
 | 30/10 | Todas las tareas del Apartado 4 son obligatorias. Si una no aplica, se justifica que se ha comprobado |
 | 06/11 | Pentaho también para orquestar. Un dato que falta se consigue o se renuncia a él. Quitar lo que no aporta al problema cuenta como redundancia. Basta con una técnica de características (un *split* ya cumple). Enriquecer es añadir variables valiosas, como la latitud y la longitud. Los atípicos se miran con al menos dos gráficos y la decisión se escribe. Validar rangos, formatos y dominios |
+| 13/11 | El trabajo `.kjb` es el punto 3 del Apartado 4 y es obligatorio. Se hace después de unificar, con un inicio, un *Set variables*, las transformaciones en orden y un fin. Los atípicos ya están cubiertos con la caja y el RIC, y mirar varias variables a la vez es opcional. Hay que explicar por qué la TEA calculada no cuadra con la publicada. Cerrar hasta el Apartado 4 antes de la memoria |
 
 ## Calendario
 
@@ -141,8 +142,8 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 | F0 | Explorar las fuentes y ponerlas en común | 06/11 |
 | F1 | Apartados 1 y 2, diseño conceptual y criterios comunes de limpieza | 06/11 |
 | F2 | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
-| **F3** | CSV unificado y trabajo `.kjb`, entre todos | 13/11 |
-| F4 | Diseño lógico y físico, SQL y carga en MySQL | 13/11 a 19/11 |
+| F3 | CSV unificado, entre todos ✅ | 13/11 |
+| **F4** | Trabajo `.kjb`, diseño lógico y físico, SQL y carga en MySQL | 13/11 a 19/11 |
 | F5 | Cerrar el Apartado 4 con las evidencias y los atípicos decididos | 20/11 a 27/11 |
 | F6 | Tripletas y visualizaciones | 28/11 a 04/12 |
 | F7 | Memoria y repositorio | 05/12 a 11/12 |
