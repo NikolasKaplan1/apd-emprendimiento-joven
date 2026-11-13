@@ -1,6 +1,6 @@
-# Bloque 1 · GEM por persona
+# Bloque 1 · Persona Individual
 
-**Quién lo hace.** Germán
+GEM APS Global, nivel individual, **2019-2022** (4 ficheros: 163.006 + 141.403 + 154.397 + 171.768 = 630.574 filas leídas). Salida: `gem_persona.csv`, 648 filas y 11 columnas, con 9 países (Luxemburgo no tiene edad en estos años y desaparece).
 
 ## Tareas
 
@@ -8,13 +8,19 @@ Una fila por tarea. Si una no aplica a estos datos, se apunta igual con la compr
 
 | Tarea | Qué se encontró | Paso de Pentaho | Filas antes → después | Decisión y por qué |
 |---|---|---|---|---|
-| T1 errores | | | | |
-| T2 faltantes | | | | |
-| T3 redundancia | | | | |
-| T4 características | | | | |
-| T5 enriquecer | | | | |
-| T6 atípicos | | | | |
-| T7 validar | | | | |
+| T1 errores | El año llega como `2019.0` y el sexo como `1.0` / `2.0`. Cada año tiene una estructura distinta (419, 469, 500 y 436 columnas) y las variables cambian de nombre (`KNOWENyy`, y en 2020 todo en minúsculas: `knowenyy`, `teayy`). En 2021 hay 42 pesos en notación científica (`1.22e-15`) que Pentaho no convierte a número. | `Leer CSV AAAA` (todo como texto, una rama por año), `T3 solo 14 columnas AAAA` (renombra al nombre estándar), `T1 genero a hombre y mujer`, `T1 columnas a numero`, `T1 peso a numero` | 630.574 → 630.574 (no se pierde ninguna fila; solo se corrigen formatos) | Leer todo como texto y pasar a número después del filtro de edad, porque los pesos científicos ya han caído y así no hay error de conversión. Para 2020 se usa el CSV mundial y no el de la UE: la TEA ponderada sale idéntica (diferencia máxima 0,0000). |
+| T2 faltantes | **Sexo:** 9 filas sin sexo (8 en 2021 y 1 en 2022). **Peso:** ninguna sin peso en estos años. **Edad:** 8.684 filas sin edad, de las cuales 8.192 son Luxemburgo (el 100 % de sus filas: 2.100, 2.011, 2.059 y 2.022); el resto son de Croacia 2022 (302) y otros países con huecos pequeños. Además hay 8.932 personas de más de 64 años, fuera del rango del estudio. **Columnas con huecos** (se guardan como nulo, nunca como 0): ingresos `GEMHHINC` 23-26 %, `OPPORT` 16-24 %, `SUSKIL` 10-14 %. | `T1 solo 10 paises`, `T2 quitar peso vacio`, `T2 quitar sexo vacio`, `T2 edad de 18 a 64` | 630.574 → 232.663 (10 países) → 232.654 (sexo) → 223.970 (sin edad) → **215.038** (≤ 64 años) | Quitar las filas sin edad, porque la edad es obligatoria para el grupo 18-64. Los huecos de `GEMHHINC`, `OPPORT` y `SUSKIL` no afectan al fichero final (no se llevan al agrupar). **Luxemburgo queda fuera de 2019-2022** (opción A); la alternativa B (conservar sus filas solo en «todos») se decide en grupo. |
+| T3 redundancia | De 419-500 columnas por fichero solo hacen falta 14: `ctryalp`, `country`, `yrsurv`, `gender`, `age`, `GEMEDUC`, `GEMHHINC`, `GEMOCCU`, `KNOWEN`, `OPPORT`, `SUSKIL`, `FRFAIL`, `TEA`, `weight`. `country` (código numérico) repite a `ctryalp`. Cada fichero trae además tres columnas de peso (`weight`, `WEIGHT_L`, `WEIGHT_A`). | `T3 solo 14 columnas AAAA` y, al final, el `Select values` que deja las 11 columnas de la guía | 419-500 columnas → 14 columnas (215.038 filas) → 11 columnas (648 filas) | Usar `weight`, que es el que pide la guía. Se ha quitado la salida del CSV individual (`gem_persona_individual.csv`) del `.ktr`, para que el script genere un único CSV. |
+| T4 características | Se crean `grupo_edad` (joven 20-29, adulto 30-64 y `fuera` para 18-19), `peso_tea = weight × TEA`, las cuatro agrupaciones (país-año-sexo-grupo, país-año-grupo, país-año-sexo y país-año), `tea_calculada = Σ(peso_tea) ÷ Σ(weight) × 100` y `encuestados`. Reparto de las 215.038 personas: 5.898 de 18-19 años (solo cuentan en «todos»), 37.168 jóvenes y 171.972 adultos. | `T4 edad a grupo`, `T4 peso_tea`, `T2 solo joven y adulto`, `T4 agrupar pais-anio-sexo-grupo`, `T4 agrupar pais-anio-grupo`, `T4 agrupar pais-anio-sexo`, `T4 agrupar pais-anio`, `T4 juntar agrupaciones`, `T4 tea_calculada`, `T4 formato largo` | 215.038 personas → 324 combinaciones (9 países × 4 años × 9 perfiles) × 2 indicadores = **648 filas** | Las tasas no se suman, por eso se agrupa cuatro veces y el total se calcula aparte. Los de 18-19 años quedan fuera de joven y adulto, así que `joven + adulto` no suma «todos» (la diferencia es exactamente 5.898). |
+| T5 enriquecer | No aplica: no se añaden datos de fuera. Solo se rellenan campos constantes de la estructura de la guía: `unidad` (`%` o `personas`), `fuente = gem_aps_persona`, `fiable = si` y `nota` vacía. Comprobación: las 648 filas salen del GEM. | `T4 formato largo` y el paso que completa las 11 columnas | 648 → 648 | `fiable = si` en todas las filas porque la guía no dice cómo marcarlo para el GEM por persona y la celda más pequeña tiene 104 encuestados (Croacia 2022, mujeres jóvenes). Si el grupo fija un mínimo, hay que cambiarlo aquí. |
+| T6 atípicos | Se miran los **pesos** (`weight`) de las 215.038 personas con la regla 1,5 × IQR dentro de cada país (ver gráficos). 28.135 pesos quedan fuera de los bigotes (13,1 %), todos explicables: **España** 12.789 (10,9 %), todos altos, máximo 6,30; **Alemania** 998 (7,2 %), con los más extremos: 17 pesos mayores de 10 (7 en 2019, 9 en 2020 y 1 en 2022) y un máximo de 16,56 en 2022; **Suecia** 2.821 (18,8 %); **Eslovaquia** 698; **Grecia** 506; **Países Bajos** 334; **Croacia** 93; **Eslovenia** 0. **Polonia** sale con 9.896 (30,9 %) solo porque casi todos pesan ≈ 1 y sus cuartiles están casi juntos (Q1 = 0,989 y Q3 = 1,002), así que los bigotes se quedan en 0,97-1,02. En el gráfico de líneas, Alemania tiene un máximo de 15 en 2019 y 2020, de 1,59 en 2021 y de 16,56 en 2022, lo que sugiere que cambió el esquema de pesos en 2021. | Ninguno por ahora: los gráficos se han hecho fuera de Pentaho (script de Python sobre los CSV originales de 2019-2022, con los mismos filtros del `.ktr`), porque el CSV final ya no lleva pesos. | 215.038 → 215.038 (no se elimina ninguna fila) | **No se borra ningún atípico.** Un peso alto es una persona de un grupo poco representado en la muestra, y quitarlo cambiaría la TEA. Se deja anotado y se pregunta a la profesora si los gráficos pueden hacerse fuera de Pentaho. La columna `nota` queda vacía (no se marca `atipico`). |
+| T7 validar | **España, total, todos:** la `tea_calculada` es 6,149 (2019), 5,190 (2020), 5,523 (2021) y 5,958 (2022). Redondeado, 6,15 · 5,19 · 5,52 · 5,96, que son los valores de control de la guía. Además, se han recalculado desde los CSV originales las 324 combinaciones y coinciden todas (diferencia máxima de TEA 0,0000005 y los mismos `encuestados`). Otras comprobaciones: 648 filas = 9 × 4 × 9 × 2 (18 por país y año); `encuestados` de «total, todos» = hombre + mujer en los 36 casos; `joven + adulto + 18-19 años = todos`; ninguna TEA fuera de 0-100 (de 1,33 a 28,81); sin duplicados; ordenado por `pais`, `anio`, `sexo` y `grupo_edad`; sin Luxemburgo. | `T4 ordenar filas` y salida `gem_persona.csv` | 648 → 648 | Se da por válido el bloque 1 para 2019-2022. |
+
+### Gráficos de atípicos (T6)
+
+![Peso de cada encuestado por país, 2019-2022](bloque-1_peso_caja.png)
+
+![Evolución del peso por año, 2019-2022](bloque-1_peso_lineas.png)
 
 ## Decisiones del bloque
 
@@ -22,4 +28,11 @@ Se pasan a `DECISIONES.md` al juntar los bloques.
 
 | Fecha | Decisión | Por qué | Quién |
 |---|---|---|---|
-| | | | |
+| 07/11/2026 | Leer los CSV como texto y pasar a número después del filtro de edad | Los pesos en notación científica de 2021 hacen fallar la conversión | Germán |
+| 07/11/2026 | Usar el CSV mundial de 2020 en vez del de la UE | La TEA ponderada sale idéntica en los 10 países | Germán |
+| 10/11/2026 | Las personas de 18-19 años van al grupo `fuera`: solo cuentan en «todos» | La guía fija joven = 20-29 y adulto = 30-64, y así los grupos no se solapan | Germán |
+| 10/11/2026 | `fuente = gem_aps_persona`, `fiable = si` y `nota` vacía | La guía no concreta cómo rellenarlos para el GEM por persona; la celda más pequeña tiene 104 encuestados | Germán |
+| 12/11/2026 | Este fichero cubre solo 2019-2022 | Son los años con valores de control en la guía | Germán |
+| 12/11/2026 | Luxemburgo queda fuera de 2019-2022 (opción A). Pendiente de confirmar en grupo | No tiene edad desde 2018 (100 % de sus 8.192 filas) y el filtro 18-64 la exige | Germán y grupo |
+| 12/11/2026 | No eliminar los atípicos de peso | Son personas de grupos poco representados; quitarlos cambiaría la TEA | Germán |
+| 12/11/2026 | Gráficos de atípicos hechos con Python y no con Pentaho (a confirmar con la profesora) | El CSV final no lleva pesos, así que se usan los CSV originales con los mismos filtros | Germán |
