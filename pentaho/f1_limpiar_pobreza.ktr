@@ -623,6 +623,18 @@
         <set_empty_string>N</set_empty_string>
         <field_null_if/>
       </field>
+      <field>
+        <name>nota_edad</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
     </fields>
     <data>
       <line>
@@ -630,54 +642,63 @@
         <item>joven</item>
         <item>20</item>
         <item>29</item>
+        <item/>
       </line>
       <line>
         <item>hombre</item>
         <item>adulto</item>
         <item>30</item>
         <item>64</item>
+        <item/>
       </line>
       <line>
         <item>hombre</item>
         <item>todos</item>
         <item>18</item>
         <item>64</item>
+        <item>18-64 en el GEM e ilc_iw01 y 20-64 en lfsa_egaps</item>
       </line>
       <line>
         <item>mujer</item>
         <item>joven</item>
         <item>20</item>
         <item>29</item>
+        <item/>
       </line>
       <line>
         <item>mujer</item>
         <item>adulto</item>
         <item>30</item>
         <item>64</item>
+        <item/>
       </line>
       <line>
         <item>mujer</item>
         <item>todos</item>
         <item>18</item>
         <item>64</item>
+        <item>18-64 en el GEM e ilc_iw01 y 20-64 en lfsa_egaps</item>
       </line>
       <line>
         <item>total</item>
         <item>joven</item>
         <item>20</item>
         <item>29</item>
+        <item/>
       </line>
       <line>
         <item>total</item>
         <item>adulto</item>
         <item>30</item>
         <item>64</item>
+        <item/>
       </line>
       <line>
         <item>total</item>
         <item>todos</item>
         <item>18</item>
         <item>64</item>
+        <item>18-64 en el GEM e ilc_iw01 y 20-64 en lfsa_egaps</item>
       </line>
     </data>
     <attributes/>
@@ -872,6 +893,18 @@
       <field>
         <name>edad_max</name>
         <type>Integer</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>nota_edad</name>
+        <type>String</type>
         <format/>
         <currency/>
         <decimal/>
@@ -2065,6 +2098,22 @@
               <name>constant</name>
               <type>String</type>
               <text>joven</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+              <mask/>
+            </value>
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>sex</leftvalue>
+            <function>=</function>
+            <rightvalue/>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>total</text>
               <length>-1</length>
               <precision>-1</precision>
               <isnull>N</isnull>
