@@ -55,6 +55,7 @@ Lo que se decidió al juntar los cuatro bloques y al unificarlos en `f2_unificar
 | 13/11/2026 | La T7 de `f2` compara la TEA calculada con la publicada con un margen de una décima. Cuadran 67 de 75 | El GEM publica con un decimal, así que una diferencia menor es más pequeña que la precisión de la fuente | Rares |
 | 13/11/2026 | Las 8 TEA que no cuadran se explican y no se corrigen. En 7 el GEM cuenta a las personas sin edad y nosotros no (con su regla cuadran 74 de 75). Alemania 2019 queda como dato sin explicación | Contar a los que no tienen edad metería en «todos» a gente que quizá no tiene de 18 a 64 años. Comprobado con `scripts/explicar_tea.py` | Rares |
 | 13/11/2026 | La bajada de la pobreza de los autónomos jóvenes de España en 2025 (22,7 % a 10,4 %) no es un atípico | Está dentro de los límites de la T6 y Eurostat no le pone ninguna bandera | Nikolas |
+| 19/11/2026 | El *Set variables* del job guarda solo la carpeta del job (`DIR_PENTAHO`) y las rutas de los CSV se quedan dentro de cada `.ktr` | Así se cumple lo que enseñó la profesora (la ruta se escribe una vez) sin tocar los cinco `.ktr`, que ya estaban validados y son de cada uno. Pasar todas las rutas a variables obligaba a cambiarlos y validarlos de nuevo | Rares |
 
 ## Exploración de fuentes (F0)
 
@@ -107,5 +108,5 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 - Germán confirma el enlace de descarga de los CSV del GEM mundial.
 - Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
 - Confirmar la escala de las notas del GEM NES en su metodología.
-- El trabajo `.kjb` que lanza los cuatro `f1_` y `f2_unificar` (punto 3 del Apartado 4), y decidir si las rutas pasan a variables del *Set variables*.
-- El diseño lógico y físico, las bases `staging` y `almacen` en MySQL, la carga y el diccionario de medidas.
+- El diseño lógico y físico, las bases `staging` y `almacen` en MySQL y el diccionario de medidas.
+- La carga en MySQL (`f3_cargar.ktr`), que se añade al trabajo `cargar_todo.kjb` entre `f2 Unificar` y *Success*.

@@ -3,7 +3,7 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F4%20almac%C3%A9n%20y%20job-yellow)
+![Estado](https://img.shields.io/badge/estado-F4%20almac%C3%A9n%20y%20carga-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -12,6 +12,21 @@ Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en 
 Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eurostat y Wikidata) en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho. Después publicamos parte de los datos como tripletas con schema.org y respondemos a las preguntas con dos visualizaciones.
 
 ---
+
+## Dónde estamos (19/11)
+
+**Hecho.** Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv`, con 1.089 filas y 16 columnas, validado. El job `pentaho/cargar_todo.kjb` lo lanza todo en orden y lo rehace en unos 15 segundos, y saca exactamente los mismos CSV que ya teníamos validados.
+
+**Lo siguiente, con un reparto orientativo** (detalle en la [guía del 19/11](docs/guia_del_grupo_19-11.pdf)).
+
+| Quién | Qué | Entregable |
+|---|---|---|
+| Nikolas | Diseño lógico y físico en MySQL Workbench | Modelo `.mwb`, `sql/crear_staging.sql` y `sql/crear_almacen.sql` |
+| Alejandro | Carga en MySQL con Pentaho, que después se añade al job, y diccionario de medidas | `pentaho/f3_cargar.ktr` y `docs/diccionario_medidas.md` |
+| Germán | Tabla de atípicos por tipo y, si da tiempo, los algoritmos de clase (opcional) | `scripts/atipicos_varias_variables.py` y la tabla para la memoria |
+| Todos | Un borrador de media página de lo suyo para la memoria y decidir la licencia | `memoria/` y `LICENSE` |
+
+Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
 
 ## Preguntas
 
@@ -41,7 +56,7 @@ flowchart LR
     A --> V["2 visualizaciones"]
 ```
 
-El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf), y todo lo hecho hasta el 13/11, con el porqué y el plan siguiente, en [`docs/guia_del_grupo_13-11.pdf`](docs/guia_del_grupo_13-11.pdf).
+El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf), y todo lo hecho hasta el 19/11, con el porqué y el plan siguiente, en [`docs/guia_del_grupo_19-11.pdf`](docs/guia_del_grupo_19-11.pdf).
 
 ## Fuentes de datos
 
@@ -66,7 +81,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/`](docs/guia_del_grupo_06-11.pdf), `sql/` | 🟡 Diseño conceptual propuesto |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Cuatro bloques limpios y unificados en `emprendimiento.csv`. Falta el `.kjb` |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Cuatro bloques limpios, unificados en `emprendimiento.csv` y lanzados en orden por `cargar_todo.kjb`. Falta añadirle la carga en MySQL |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
@@ -94,7 +109,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
-├── docs/                      Guías del grupo (diseño y criterios del 06/11, y estado y plan del 13/11)
+├── docs/                      Guías del grupo (diseño y criterios del 06/11, y estado y plan del 19/11)
 ├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
@@ -111,8 +126,8 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
    cd apd-emprendimiento-joven
    ```
 2. Descargar los ficheros que no se suben por tamaño. La lista y el comando de cada uno están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
-3. Crear las bases de datos con los scripts de `sql/`.
-4. Ejecutar en Spoon el trabajo de `pentaho/`, que limpia y carga todo.
+3. Crear las bases de datos con los scripts de `sql/` (todavía no están).
+4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia y unifica todo. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). La carga en MySQL se le añadirá cuando esté hecha.
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 
@@ -143,7 +158,7 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 | F1 | Apartados 1 y 2, diseño conceptual y criterios comunes de limpieza | 06/11 |
 | F2 | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
 | F3 | CSV unificado, entre todos ✅ | 13/11 |
-| **F4** | Trabajo `.kjb`, diseño lógico y físico, SQL y carga en MySQL | 13/11 a 19/11 |
+| **F4** | Trabajo `.kjb` ✅ (19/11), diseño lógico y físico, SQL y carga en MySQL | 13/11 a 20/11 |
 | F5 | Cerrar el Apartado 4 con las evidencias y los atípicos decididos | 20/11 a 27/11 |
 | F6 | Tripletas y visualizaciones | 28/11 a 04/12 |
 | F7 | Memoria y repositorio | 05/12 a 11/12 |
