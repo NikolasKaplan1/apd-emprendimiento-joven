@@ -39,6 +39,12 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 |---|---|---|---|
 | `f2_unificar` | Lee los cuatro CSV limpios, los une, ordena por celda (`pais`, `anio`, `sexo`, `grupo_edad`) y pasa los indicadores a columnas con *Row denormaliser*, con una columna `_fiable` para cada medida de Eurostat. Quita las columnas que solo tienen sentido por valor (`tramo_edad`, `unidad`, `fuente`, `nota`), que se guardan en `staging`. La T7 cuenta las celdas con dato de cada medida y compara la TEA calculada con la publicada (67 de 75 a menos de una décima) | `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas) | Los cuatro, en clase el 13/11 |
 
+## Trabajo (`.kjb`)
+
+| `.kjb` | Qué hace | Autor |
+|---|---|---|
+| `cargar_todo` | Lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
+
 ## Comprobación
 
 `python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 13/11/2026 son **18 `.ktr` (13 de exploración, 4 de limpieza y `f2_unificar`) y 241 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
