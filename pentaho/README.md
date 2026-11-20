@@ -45,6 +45,12 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 |---|---|---|
 | `cargar_todo` | Lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
 
+## Carga en MySQL (F4)
+
+| `.ktr` | Qué hace | Salida | Autor |
+|---|---|---|---|
+| `f3_cargar` | Lee los cuatro CSV limpios y los copia tal cual en `staging`, carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Cómo prepararlo y lo que falta en [`evidencias/f3.md`](evidencias/f3.md) | `staging` (4 tablas) y `almacen` (3 dimensiones y el hecho, 1.089 filas) | Alejandro, probada entre los cuatro el 20/11 |
+
 ## Comprobación
 
 `python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 13/11/2026 son **18 `.ktr` (13 de exploración, 4 de limpieza y `f2_unificar`) y 241 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.

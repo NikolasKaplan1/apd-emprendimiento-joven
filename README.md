@@ -3,7 +3,7 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F4%20almac%C3%A9n%20y%20carga-yellow)
+![Estado](https://img.shields.io/badge/estado-F4%20carga%20en%20MySQL-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -13,18 +13,22 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 
 ---
 
-## Dónde estamos (19/11)
+## Dónde estamos (20/11)
 
-**Hecho.** Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv`, con 1.089 filas y 16 columnas, validado. El job `pentaho/cargar_todo.kjb` lo lanza todo en orden y lo rehace en unos 15 segundos, y saca exactamente los mismos CSV que ya teníamos validados.
+**Hecho.**
+- Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado. El job `pentaho/cargar_todo.kjb` lo rehace todo en unos 15 segundos.
+- Diseño lógico y físico en MySQL Workbench (`sql/`), con `staging` y `almacen` y el diccionario de medidas (`docs/diccionario_medidas.md`).
+- **Primera carga en MySQL hecha** con `pentaho/f3_cargar.ktr`. Las 8 tablas tienen las filas esperadas y los huecos llegan como `NULL`. Cómo prepararlo en tu ordenador, lo que pasó y lo que falta en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md).
+- Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
 
-**Lo siguiente, con un reparto orientativo** (detalle en la [guía del 19/11](docs/guia_del_grupo_19-11.pdf)).
+**Lo siguiente.**
 
-| Quién | Qué | Entregable |
+| # | Qué | Quién |
 |---|---|---|
-| Nikolas | Diseño lógico y físico en MySQL Workbench | Modelo `.mwb`, `sql/crear_staging.sql` y `sql/crear_almacen.sql` |
-| Alejandro | Carga en MySQL con Pentaho, que después se añade al job, y diccionario de medidas | `pentaho/f3_cargar.ktr` y `docs/diccionario_medidas.md` |
-| Germán | Tabla de atípicos por tipo y los algoritmos de clase (opcional) ✅ | `scripts/atipicos_varias_variables.py` y [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md) con la tabla para la memoria |
-| Todos | Un borrador de media página de lo suyo para la memoria y decidir la licencia | `memoria/` y `LICENSE` |
+| 1 | Decidir cómo se relanza la carga sin duplicar las dimensiones (opciones en `f3.md`, paso 7) | Grupo |
+| 2 | Meter `f3_cargar` en `cargar_todo.kjb` entre `f2 Unificar` y *Success*, y probarlo con `kitchen.sh` | Rares y Alejandro |
+| 3 | Un borrador de media página de lo suyo para la memoria, y decidir la licencia | Todos |
+| 4 | Apartados 5 y 6 (tripletas y visualizaciones), con el profesor Gustavo | Por repartir |
 
 Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
 
@@ -105,7 +109,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 │   ├── evidencias/            Lo que hizo cada bloque en las tareas del Apartado 4 y sus gráficos de caja
 │   ├── EVIDENCIAS.md          Índice de las evidencias por bloque
 │   └── *.ktr, *.kjb           Integración, limpieza y carga, con rutas relativas
-├── sql/                       Creación de las bases de datos staging y almacen
+├── sql/                       Modelo de Workbench y creación de las bases staging y almacen y del usuario apd
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
@@ -126,8 +130,8 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
    cd apd-emprendimiento-joven
    ```
 2. Descargar los ficheros que no se suben por tamaño. La lista y el comando de cada uno están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
-3. Crear las bases de datos con los scripts de `sql/` (todavía no están).
-4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia y unifica todo. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). La carga en MySQL se le añadirá cuando esté hecha.
+3. Crear las bases y el usuario de MySQL con los scripts de `sql/` y poner la contraseña en `~/.kettle/kettle.properties`. Los pasos están en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md#prepararlo-en-tu-ordenador).
+4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia y unifica todo. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). La carga en MySQL (`pentaho/f3_cargar.ktr`) por ahora se lanza aparte, después del job, y se le añadirá en el paso 8.
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 

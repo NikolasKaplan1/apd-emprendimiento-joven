@@ -57,6 +57,19 @@ Lo que se decidió al juntar los cuatro bloques y al unificarlos en `f2_unificar
 | 13/11/2026 | La bajada de la pobreza de los autónomos jóvenes de España en 2025 (22,7 % a 10,4 %) no es un atípico | Está dentro de los límites de la T6 y Eurostat no le pone ninguna bandera | Nikolas |
 | 19/11/2026 | El *Set variables* del job guarda solo la carpeta del job (`DIR_PENTAHO`) y las rutas de los CSV se quedan dentro de cada `.ktr` | Así se cumple lo que enseñó la profesora (la ruta se escribe una vez) sin tocar los cinco `.ktr`, que ya estaban validados y son de cada uno. Pasar todas las rutas a variables obligaba a cambiarlos y validarlos de nuevo | Rares |
 
+## Almacén y carga en MySQL (19/11 y 20/11)
+
+Lo que se decidió al crear las bases y probar la carga. El detalle, con los problemas y cómo se resolvieron, está en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md).
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 19/11/2026 | Dos bases, `staging` (los cuatro CSV largos tal cual) y `almacen` (la estrella), con claves naturales en el hecho | Se conserva de dónde sale cada número, y el hecho se carga sin buscar identificadores | Nikolas |
+| 19/11/2026 | Los nombres de tabla y los datos de la conexión son variables de `f3_cargar.ktr`, y el hecho espera a las dimensiones con *Block this step until steps finish* | Un nombre se cambia en un solo sitio, y en una transformación los pasos van en paralelo | Alejandro |
+| 20/11/2026 | La carga se monta y se prueba en el portátil de Rares, con MySQL 8.4 | Tiene Pentaho y el job funcionando, y se prueba una vez en el mismo sitio | Grupo |
+| 20/11/2026 | Las tablas mantienen los prefijos `stg_`, `dim_` y `hecho_` | Es la convención de clase (Taller 2) y deja ver el papel de cada tabla | Grupo |
+| 20/11/2026 | Pentaho entra con un usuario `apd` que solo tiene permisos sobre `staging` y `almacen` (`sql/crear_usuario.sql`) | Mínimo privilegio. Si la contraseña se filtra, solo se exponen las dos bases del trabajo | Grupo |
+| 20/11/2026 | La contraseña va en `~/.kettle/kettle.properties` de cada ordenador y `DB_PASS` deja de ser un parámetro del `.ktr` | No llega al repositorio, vale para Spoon, el job y `kitchen.sh`, y un parámetro vacío tapaba la variable de `kettle.properties` | Grupo |
+
 ## Atípicos con varias variables (20/11)
 
 Análisis opcional de Germán con los algoritmos del Tema 6. El detalle, con la sensibilidad a los parámetros y la tabla por tipo, está en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
@@ -112,6 +125,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 
 - Si se añade la comunidad autónoma como dimensión, solo para España.
 - El reparto de los apartados.
+- Cómo se relanza la carga sin duplicar las dimensiones (vaciar en orden o recrear las bases, ver `pentaho/evidencias/f3.md`, paso 7).
 - La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
 
 ## Pendiente de hacer
@@ -119,5 +133,4 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 - Germán confirma el enlace de descarga de los CSV del GEM mundial.
 - Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
 - Confirmar la escala de las notas del GEM NES en su metodología.
-- El diseño lógico y físico, las bases `staging` y `almacen` en MySQL y el diccionario de medidas.
-- La carga en MySQL (`f3_cargar.ktr`), que se añade al trabajo `cargar_todo.kjb` entre `f2 Unificar` y *Success*.
+- Añadir `f3_cargar.ktr` al trabajo `cargar_todo.kjb` entre `f2 Unificar` y *Success*, y probarlo con `kitchen.sh`.
