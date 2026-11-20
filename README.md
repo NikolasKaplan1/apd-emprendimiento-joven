@@ -23,7 +23,7 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 |---|---|---|
 | Nikolas | Diseño lógico y físico en MySQL Workbench | Modelo `.mwb`, `sql/crear_staging.sql` y `sql/crear_almacen.sql` |
 | Alejandro | Carga en MySQL con Pentaho, que después se añade al job, y diccionario de medidas | `pentaho/f3_cargar.ktr` y `docs/diccionario_medidas.md` |
-| Germán | Tabla de atípicos por tipo y, si da tiempo, los algoritmos de clase (opcional) | `scripts/atipicos_varias_variables.py` y la tabla para la memoria |
+| Germán | Tabla de atípicos por tipo y los algoritmos de clase (opcional) ✅ | `scripts/atipicos_varias_variables.py` y [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md) con la tabla para la memoria |
 | Todos | Un borrador de media página de lo suyo para la memoria y decidir la licencia | `memoria/` y `LICENSE` |
 
 Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
@@ -118,7 +118,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 ## Reproducir el trabajo
 
-**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 para descargar las fuentes, comprobar los `.ktr` y dibujar los gráficos de atípicos (este último con matplotlib 3.10, `pip install matplotlib`).
+**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 para descargar las fuentes, comprobar los `.ktr` y dibujar los gráficos de atípicos (con matplotlib 3.10, `pip install matplotlib`). Los atípicos con varias variables necesitan además pandas y scikit-learn (`pip install pandas scikit-learn`).
 
 1. Clonar el repositorio.
    ```bash

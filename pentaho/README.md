@@ -52,3 +52,5 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 Los dos gráficos de atípicos de cada bloque (tarea T6) se dibujan con `scripts/grafico_caja.py`, porque Pentaho no hace gráficos de caja. Por ejemplo, `python3 scripts/grafico_caja.py datos/limpios/autoempleo.csv tasa_autoempleo --bloque 3`. Calcula los percentiles con el mismo método que *Univariate statistics* de Pentaho, así que sus límites de 1,5 × RIC son los de la T6 de cada bloque, y guarda las imágenes en `evidencias/`.
 
 `python3 scripts/explicar_tea.py` explica las 8 TEA que no cuadran en la T7 de `f2_unificar` (ver [`evidencias/f2.md`](evidencias/f2.md), apartado 4).
+
+`python3 scripts/atipicos_varias_variables.py` busca atípicos en varias variables a la vez con los tres algoritmos del Tema 6 (Isolation Forest, LOF y DBSCAN), porque Pentaho no los tiene. Usa una fila por país y año de los jóvenes y guarda los gráficos, las tablas y la sensibilidad a los parámetros en `evidencias/atipicos/` (ver [`evidencias/atipicos.md`](evidencias/atipicos.md)).
