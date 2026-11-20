@@ -1,0 +1,9 @@
+etiqueta,tea_calculada,tasa_autoempleo,pobreza_autonomos,if_score,lof_score,dbscan_cluster,n_metodos,if_atipico,lof_atipico,dbscan_atipico,encuestados,pobreza_autonomos_fiable,tipo,explicacion
+PL 2022,2.37,10.69,40.9,0.61,1.25,-1,3,True,True,True,1579.0,si,,
+SK 2020,21.72,11.94,6.5,0.63,1.32,0,2,True,True,False,374.0,si,,
+PL 2016,19.57,9.07,30.6,0.57,1.36,0,2,True,True,False,327.0,si,,
+PL 2015,12.59,8.92,38.1,0.56,1.33,-1,2,False,True,True,338.0,si,,
+SK 2019,19.91,10.64,3.5,0.59,1.18,0,1,True,False,False,284.0,si,,
+SK 2017,5.03,10.43,8.4,0.53,1.17,-1,1,False,False,True,398.0,si,,
+SK 2016,3.35,10.88,12.8,0.53,1.06,-1,1,False,False,True,418.0,si,,
+GR 2020,13.09,12.83,25.4,0.53,1.14,-1,1,False,False,True,462.0,si,,
