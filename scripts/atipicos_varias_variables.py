@@ -1,20 +1,24 @@
 """
-atipicos_varias_variables.py  (Germán · puntos 7 y 8)
+atipicos_varias_variables.py  (Germán · puntos 7 y 8 de la guía del grupo)
 
-Detección de atípicos multivariantes con Isolation Forest, LOF y DBSCAN.
+Detección de atípicos con varias variables a la vez, con los tres algoritmos
+del Tema 6 (Isolation Forest, LOF y DBSCAN).
 
 Unidad de análisis: una fila por país y año.
 Variables: tea_calculada, tasa_autoempleo, pobreza_autonomos
 Filtro:    sexo = total, grupo_edad = joven, años 2015-2022
 Escalado:  Z-score (StandardScaler)
 
-Uso (desde la raíz del proyecto):
-    python scripts/atipicos_varias_variables.py
+Uso, desde cualquier carpeta:
+    python3 scripts/atipicos_varias_variables.py
 
-Salidas:
-    graficos/atipicos_*.png
-    resultados/atipicos_varias_variables.csv   (todas las filas + marcas de cada método)
-    resultados/atipicos_para_clasificar.csv    (solo los marcados, para la tabla por tipo)
+Requiere pandas, numpy, matplotlib y scikit-learn.
+
+Salidas en pentaho/evidencias/atipicos/:
+    atipicos_*.png                    los cinco gráficos
+    atipicos_varias_variables.csv     las filas analizadas con las marcas de cada método
+    atipicos_marcados.csv             solo las marcadas, para la tabla por tipo
+    sensibilidad_parametros.csv       qué marca LOF con cada k y DBSCAN con cada eps
 """
 
 from pathlib import Path
@@ -29,34 +33,41 @@ from sklearn.neighbors import LocalOutlierFactor, NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
 # ----------------------------------------------------------------------------
-# 1. PARÁMETROS  (cámbialos aquí por los de clase si son distintos)
+# 1. PARÁMETROS
+# Se parte de los de clase (Tema 6, D16-D19). Solo se cambia eps de DBSCAN,
+# porque con 0.5 casi todas las filas salen como ruido (ver la sensibilidad).
 # ----------------------------------------------------------------------------
-RUTA_CSV = Path("emprendimiento.csv")
-DIR_GRAFICOS = Path("graficos")
-DIR_RESULTADOS = Path("resultados")
+RAIZ = Path(__file__).resolve().parents[1]
+RUTA_CSV = RAIZ / "datos" / "unificado" / "emprendimiento.csv"
+DIR_SALIDA = RAIZ / "pentaho" / "evidencias" / "atipicos"
+DIR_GRAFICOS = DIR_RESULTADOS = DIR_SALIDA
 
 VARIABLES = ["tea_calculada", "tasa_autoempleo", "pobreza_autonomos"]
 ANIO_MIN, ANIO_MAX = 2015, 2022
 
-SEMILLA = 42
+SEMILLA = 42                  # clase
 
 # Isolation Forest
-IF_N_ESTIMATORS = 100
-IF_CONTAMINATION = 0.05
+IF_N_ESTIMATORS = 100         # el de scikit-learn por defecto, clase no lo cambia
+IF_CONTAMINATION = 0.05       # clase
 
 # LOF
-LOF_N_NEIGHBORS = 10
-LOF_CONTAMINATION = 0.05
+LOF_N_NEIGHBORS = 20          # clase
+LOF_CONTAMINATION = 0.05      # clase
 
 # DBSCAN (ruido = etiqueta -1)
-DBSCAN_EPS = 1.15
-DBSCAN_MIN_SAMPLES = 5
+DBSCAN_EPS_CLASE = 0.5        # clase, se prueba en la sensibilidad
+DBSCAN_EPS = 1.15             # ajustado con el gráfico k-distancia
+DBSCAN_MIN_SAMPLES = 5        # clase
+
+# Valores que se prueban para ver si el resultado depende de los parámetros
+LOF_K_PRUEBA = [5, 10, 15, 20]
+DBSCAN_EPS_PRUEBA = [0.5, 0.75, 1.0, 1.1, 1.15, 1.2, 1.4]
 
 # ----------------------------------------------------------------------------
 # 2. CARGA Y FILTRADO
 # ----------------------------------------------------------------------------
-DIR_GRAFICOS.mkdir(parents=True, exist_ok=True)
-DIR_RESULTADOS.mkdir(parents=True, exist_ok=True)
+DIR_SALIDA.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(RUTA_CSV)
 
@@ -143,11 +154,37 @@ print(marcados[cols_tabla].round(2).to_string(index=False))
 
 sub.to_csv(DIR_RESULTADOS / "atipicos_varias_variables.csv", index=False)
 
-# Plantilla para rellenar la tabla de la memoria (columnas tipo/explicación vacías)
-plantilla = marcados[cols_tabla].round(2).copy()
-plantilla["tipo"] = ""
-plantilla["explicacion"] = ""
-plantilla.to_csv(DIR_RESULTADOS / "atipicos_para_clasificar.csv", index=False)
+# Solo las marcadas. El tipo de cada una se decide y se escribe en atipicos.md
+marcados[cols_tabla].round(2).to_csv(DIR_RESULTADOS / "atipicos_marcados.csv", index=False)
+
+# ----------------------------------------------------------------------------
+# 7 bis. SENSIBILIDAD A LOS PARÁMETROS
+# Con 70 filas, LOF y DBSCAN pueden cambiar mucho según k y eps. Se prueban
+# varios valores para saber qué marcas son estables y cuáles dependen del ajuste.
+# ----------------------------------------------------------------------------
+filas_sens = []
+for k_prueba in LOF_K_PRUEBA:
+    pred = LocalOutlierFactor(n_neighbors=k_prueba,
+                              contamination=LOF_CONTAMINATION).fit_predict(X)
+    marcas = sorted(sub.loc[pred == -1, "etiqueta"])
+    filas_sens.append({"metodo": "LOF", "parametro": f"n_neighbors={k_prueba}",
+                       "n_marcadas": len(marcas), "marcadas": ", ".join(marcas)})
+for eps_prueba in DBSCAN_EPS_PRUEBA:
+    pred = DBSCAN(eps=eps_prueba, min_samples=DBSCAN_MIN_SAMPLES).fit_predict(X)
+    marcas = sorted(sub.loc[pred == -1, "etiqueta"])
+    filas_sens.append({"metodo": "DBSCAN", "parametro": f"eps={eps_prueba}",
+                       "n_marcadas": len(marcas),
+                       "marcadas": ", ".join(marcas) if len(marcas) <= 12 else "(demasiadas para listarlas)"})
+sens = pd.DataFrame(filas_sens)
+sens.to_csv(DIR_RESULTADOS / "sensibilidad_parametros.csv", index=False)
+print("\n=== Sensibilidad a los parámetros ===")
+print(sens.to_string(index=False))
+
+# Filas cuya pobreza de autónomos lleva la bandera u de Eurostat (poco fiable)
+no_fiables = sub[sub["pobreza_autonomos_fiable"] == "no"]
+print(f"\nFilas con pobreza_autonomos poco fiable: {len(no_fiables)} de {len(sub)}")
+print("   de ellas marcadas por algún método:",
+      ", ".join(no_fiables.loc[no_fiables["n_metodos"] > 0, "etiqueta"]) or "ninguna")
 
 # ----------------------------------------------------------------------------
 # 8. GRÁFICOS
@@ -219,7 +256,8 @@ dist, _ = nn.kneighbors(X)
 kdist = np.sort(dist[:, -1])
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.plot(kdist, marker=".")
-ax.axhline(DBSCAN_EPS, color="r", ls="--", label=f"eps = {DBSCAN_EPS}")
+ax.axhline(DBSCAN_EPS, color="r", ls="--", label=f"eps = {DBSCAN_EPS} (elegido)")
+ax.axhline(DBSCAN_EPS_CLASE, color="grey", ls=":", label=f"eps = {DBSCAN_EPS_CLASE} (clase)")
 ax.set_xlabel("Observaciones ordenadas")
 ax.set_ylabel(f"Distancia al vecino nº {k}")
 ax.set_title("Gráfico k-distancia (DBSCAN)")
@@ -260,4 +298,4 @@ fig.tight_layout()
 fig.savefig(DIR_GRAFICOS / "atipicos_mapa_pais_anio.png")
 plt.close(fig)
 
-print(f"\nGráficos guardados en {DIR_GRAFICOS}/ y tablas en {DIR_RESULTADOS}/")
+print(f"\nGráficos y tablas guardados en {DIR_SALIDA.relative_to(RAIZ)}/")

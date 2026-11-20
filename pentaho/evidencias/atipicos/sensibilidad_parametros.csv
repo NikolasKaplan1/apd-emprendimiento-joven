@@ -1,0 +1,12 @@
+metodo,parametro,n_marcadas,marcadas
+LOF,n_neighbors=5,4,"DE 2015, PL 2015, PL 2022, SE 2022"
+LOF,n_neighbors=10,4,"PL 2015, PL 2016, PL 2022, SK 2020"
+LOF,n_neighbors=15,4,"DE 2015, PL 2016, SE 2017, SK 2020"
+LOF,n_neighbors=20,4,"DE 2015, PL 2016, PL 2022, SK 2020"
+DBSCAN,eps=0.5,65,(demasiadas para listarlas)
+DBSCAN,eps=0.75,42,(demasiadas para listarlas)
+DBSCAN,eps=1.0,12,"DE 2015, GR 2018, GR 2019, GR 2020, PL 2015, PL 2022, SE 2015, SE 2017, SK 2016, SK 2017, SK 2019, SK 2020"
+DBSCAN,eps=1.1,7,"DE 2015, GR 2020, PL 2015, PL 2022, SE 2017, SK 2016, SK 2017"
+DBSCAN,eps=1.15,5,"GR 2020, PL 2015, PL 2022, SK 2016, SK 2017"
+DBSCAN,eps=1.2,1,PL 2015
+DBSCAN,eps=1.4,0,

@@ -57,6 +57,17 @@ Lo que se decidió al juntar los cuatro bloques y al unificarlos en `f2_unificar
 | 13/11/2026 | La bajada de la pobreza de los autónomos jóvenes de España en 2025 (22,7 % a 10,4 %) no es un atípico | Está dentro de los límites de la T6 y Eurostat no le pone ninguna bandera | Nikolas |
 | 19/11/2026 | El *Set variables* del job guarda solo la carpeta del job (`DIR_PENTAHO`) y las rutas de los CSV se quedan dentro de cada `.ktr` | Así se cumple lo que enseñó la profesora (la ruta se escribe una vez) sin tocar los cinco `.ktr`, que ya estaban validados y son de cada uno. Pasar todas las rutas a variables obligaba a cambiarlos y validarlos de nuevo | Rares |
 
+## Atípicos con varias variables (20/11)
+
+Análisis opcional de Germán con los algoritmos del Tema 6. El detalle, con la sensibilidad a los parámetros y la tabla por tipo, está en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 19/11/2026 | Una fila por país y año de los jóvenes (`sexo = total`), 2015-2022, con TEA calculada, tasa de autoempleo y pobreza de autónomos escaladas con Z-score. Las filas con vacíos se quitan y no se rellenan (quedan 70 de 88) | Responde a la pregunta del trabajo con una medida de cada fuente. Un valor inventado podría crear o tapar un atípico | Germán |
+| 19/11/2026 | DBSCAN con `eps=1.15` en vez del 0,5 de clase, elegido con el gráfico k-distancia | Con 0,5 sale como ruido el 93 % de las filas | Germán |
+| 20/11/2026 | Isolation Forest y LOF con los parámetros de clase (LOF con `n_neighbors=20` y no 10) | El 10 no tenía un motivo escrito. El núcleo de atípicos no cambia | Grupo |
+| 20/11/2026 | Solo se dan por firmes las marcas de dos o tres métodos (PL 2022, PL 2016 y SK 2020), y cada una se clasifica con los tipos de clase sin borrar ni corregir nada del hecho | Con 70 filas, las marcas de un solo método cambian con los parámetros | Germán, revisado en grupo |
+
 ## Exploración de fuentes (F0)
 
 Cómo hemos buscado, guardado y documentado las fuentes.
