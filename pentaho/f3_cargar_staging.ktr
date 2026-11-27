@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>f3_cargar</name>
-    <description>carga en MySQL: los 4 CSV largos a staging, y las dimensiones y el hecho EMPRENDIMIENTO a almacen</description>
-    <extended_description>Alejandro Parraga Sanchez (esqueleto del 19/11/2026). Los nombres de las tablas son provisionales hasta que Nikolas cierre el diseño fisico (sql/crear_staging.sql y sql/crear_almacen.sql)</extended_description>
+    <name>f3_cargar_staging</name>
+    <description>Copia los 8 CSV (4 largos, 3 dimensiones y el hecho ancho) tal cual en la base staging</description>
+    <extended_description>Esqueleto de Alejandro Parraga Sanchez (19/11/2026). El 27/11 se parte en dos. Esta solo escribe en staging, y f4_cargar_almacen pasa de staging al almacen</extended_description>
     <trans_version/>
     <trans_type>Normal</trans_type>
     <trans_status>0</trans_status>
@@ -25,26 +25,6 @@
         <description>Usuario de MySQL</description>
       </parameter>
       <parameter>
-        <name>TBL_DIM_PERFIL</name>
-        <default_value>dim_perfil</default_value>
-        <description>almacen: dimension Perfil</description>
-      </parameter>
-      <parameter>
-        <name>TBL_DIM_TERRITORIO</name>
-        <default_value>dim_territorio</default_value>
-        <description>almacen: dimension Territorio</description>
-      </parameter>
-      <parameter>
-        <name>TBL_DIM_TIEMPO</name>
-        <default_value>dim_tiempo</default_value>
-        <description>almacen: dimension Tiempo</description>
-      </parameter>
-      <parameter>
-        <name>TBL_HECHO</name>
-        <default_value>hecho_emprendimiento</default_value>
-        <description>almacen: hecho EMPRENDIMIENTO</description>
-      </parameter>
-      <parameter>
         <name>TBL_STG_AUTOEMPLEO</name>
         <default_value>stg_autoempleo</default_value>
         <description>staging: copia de autoempleo.csv</description>
@@ -63,6 +43,26 @@
         <name>TBL_STG_POBREZA</name>
         <default_value>stg_pobreza</default_value>
         <description>staging: copia de pobreza.csv</description>
+      </parameter>
+      <parameter>
+        <name>TBL_STG_TERRITORIO</name>
+        <default_value>stg_territorio</default_value>
+        <description>staging: copia de territorio.csv</description>
+      </parameter>
+      <parameter>
+        <name>TBL_STG_TIEMPO</name>
+        <default_value>stg_tiempo</default_value>
+        <description>staging: copia de tiempo.csv</description>
+      </parameter>
+      <parameter>
+        <name>TBL_STG_PERFIL</name>
+        <default_value>stg_perfil</default_value>
+        <description>staging: copia de perfil.csv</description>
+      </parameter>
+      <parameter>
+        <name>TBL_STG_EMPRENDIMIENTO</name>
+        <default_value>stg_emprendimiento</default_value>
+        <description>staging: copia de emprendimiento.csv</description>
       </parameter>
     </parameters>
     <log>
@@ -492,65 +492,6 @@
   <notepads>
   </notepads>
   <connection>
-    <name>mysql_almacen</name>
-    <server>${DB_HOST}</server>
-    <type>MYSQL</type>
-    <access>Native</access>
-    <database>almacen</database>
-    <port>${DB_PORT}</port>
-    <username>${DB_USER}</username>
-    <password>${DB_PASS}</password>
-    <servername/>
-    <data_tablespace/>
-    <index_tablespace/>
-    <attributes>
-      <attribute>
-        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
-        <attribute>N</attribute>
-      </attribute>
-      <attribute>
-        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
-        <attribute>N</attribute>
-      </attribute>
-      <attribute>
-        <code>IS_CLUSTERED</code>
-        <attribute>N</attribute>
-      </attribute>
-      <attribute>
-        <code>MSSQL_DOUBLE_DECIMAL_SEPARATOR</code>
-        <attribute>N</attribute>
-      </attribute>
-      <attribute>
-        <code>PORT_NUMBER</code>
-        <attribute>${DB_PORT}</attribute>
-      </attribute>
-      <attribute>
-        <code>PRESERVE_RESERVED_WORD_CASE</code>
-        <attribute>Y</attribute>
-      </attribute>
-      <attribute>
-        <code>QUOTE_ALL_FIELDS</code>
-        <attribute>N</attribute>
-      </attribute>
-      <attribute>
-        <code>STREAM_RESULTS</code>
-        <attribute>Y</attribute>
-      </attribute>
-      <attribute>
-        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
-        <attribute>Y</attribute>
-      </attribute>
-      <attribute>
-        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
-        <attribute>Y</attribute>
-      </attribute>
-      <attribute>
-        <code>USE_POOLING</code>
-        <attribute>N</attribute>
-      </attribute>
-    </attributes>
-  </connection>
-  <connection>
     <name>mysql_staging</name>
     <server>${DB_HOST}</server>
     <type>MYSQL</type>
@@ -636,32 +577,27 @@
     </hop>
     <hop>
       <from>Leer territorio</from>
-      <to>Cargar dim territorio</to>
+      <to>Cargar staging territorio</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Leer tiempo</from>
-      <to>Cargar dim tiempo</to>
+      <to>Cargar staging tiempo</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Leer perfil</from>
-      <to>Cargar dim perfil</to>
+      <to>Cargar staging perfil</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Leer emprendimiento</from>
-      <to>Esperar a las dimensiones</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Esperar a las dimensiones</from>
-      <to>Cargar hecho emprendimiento</to>
+      <to>Cargar staging emprendimiento</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>Cargar dim perfil</name>
+    <name>Cargar staging perfil</name>
     <type>TableOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -671,11 +607,11 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>mysql_almacen</connection>
+    <connection>mysql_staging</connection>
     <schema/>
-    <table>${TBL_DIM_PERFIL}</table>
+    <table>${TBL_STG_PERFIL}</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
+    <truncate>Y</truncate>
     <ignore_errors>N</ignore_errors>
     <use_batch>Y</use_batch>
     <specify_fields>N</specify_fields>
@@ -705,7 +641,7 @@
     </GUI>
   </step>
   <step>
-    <name>Cargar dim territorio</name>
+    <name>Cargar staging territorio</name>
     <type>TableOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -715,11 +651,11 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>mysql_almacen</connection>
+    <connection>mysql_staging</connection>
     <schema/>
-    <table>${TBL_DIM_TERRITORIO}</table>
+    <table>${TBL_STG_TERRITORIO}</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
+    <truncate>Y</truncate>
     <ignore_errors>N</ignore_errors>
     <use_batch>Y</use_batch>
     <specify_fields>N</specify_fields>
@@ -749,7 +685,7 @@
     </GUI>
   </step>
   <step>
-    <name>Cargar dim tiempo</name>
+    <name>Cargar staging tiempo</name>
     <type>TableOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -759,11 +695,11 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>mysql_almacen</connection>
+    <connection>mysql_staging</connection>
     <schema/>
-    <table>${TBL_DIM_TIEMPO}</table>
+    <table>${TBL_STG_TIEMPO}</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
+    <truncate>Y</truncate>
     <ignore_errors>N</ignore_errors>
     <use_batch>Y</use_batch>
     <specify_fields>N</specify_fields>
@@ -793,7 +729,7 @@
     </GUI>
   </step>
   <step>
-    <name>Cargar hecho emprendimiento</name>
+    <name>Cargar staging emprendimiento</name>
     <type>TableOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -803,9 +739,9 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>mysql_almacen</connection>
+    <connection>mysql_staging</connection>
     <schema/>
-    <table>${TBL_HECHO}</table>
+    <table>${TBL_STG_EMPRENDIMIENTO}</table>
     <commit>1000</commit>
     <truncate>Y</truncate>
     <ignore_errors>N</ignore_errors>
@@ -1009,45 +945,6 @@
     <GUI>
       <xloc>480</xloc>
       <yloc>350</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Esperar a las dimensiones</name>
-    <type>BlockUntilStepsFinish</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <steps>
-      <step>
-        <name>Cargar dim territorio</name>
-        <CopyNr>0</CopyNr>
-      </step>
-      <step>
-        <name>Cargar dim tiempo</name>
-        <CopyNr>0</CopyNr>
-      </step>
-      <step>
-        <name>Cargar dim perfil</name>
-        <CopyNr>0</CopyNr>
-      </step>
-    </steps>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>480</xloc>
-      <yloc>760</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

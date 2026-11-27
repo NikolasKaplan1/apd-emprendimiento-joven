@@ -3,7 +3,7 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F4%20carga%20en%20MySQL-yellow)
+![Estado](https://img.shields.io/badge/estado-F5%20cerrar%20apartados%201%20a%204-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -18,19 +18,17 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 **Hecho.**
 - Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado.
 - Diseño lógico y físico en MySQL Workbench (`sql/`), con `staging` y `almacen` y el diccionario de medidas (`docs/diccionario_medidas.md`).
-- **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic**: limpia, unifica, vacía el almacén y carga MySQL en unos 18 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
+- **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
 
 **Lo siguiente, para cerrar los Apartados 1 a 4 antes de las tripletas.**
 
 | # | Qué | Apartado |
 |---|---|---|
-| 1 | Leer Wikidata desde Pentaho con un paso de servicio web, en vez del CSV que baja el script (el enunciado pide conectar con BD, ficheros y servicios web) | A4 |
-| 2 | Escribir las 4W, los objetivos, los casos de uso y las métricas | A1 |
-| 3 | Ordenar las necesidades de datos (tipo y formato, requisitos de calidad, fuentes elegidas y descartadas) | A2 |
-| 4 | El esquema conceptual como imagen en `docs/` | A3 |
-| 5 | Decidir la licencia y si entra la comunidad autónoma | Grupo |
-| 6 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo | Grupo |
+| 1 | Escribir las 4W, los objetivos, los casos de uso y las métricas | A1 |
+| 2 | Ordenar las necesidades de datos (tipo y formato, requisitos de calidad, fuentes elegidas y descartadas) | A2 |
+| 3 | Decidir la licencia y si entra la comunidad autónoma | Grupo |
+| 4 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo | Grupo |
 
 Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
 
@@ -38,7 +36,7 @@ Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y en
 
 | # | Pregunta | Versión | Datos hasta |
 |---|---|---|---|
-| P1 | ¿Se emprende más o menos en España que en la UE? | v1 | 2025 |
+| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | v1 | 2025 |
 | P3 | ¿Le compensa a un joven ser autónomo? (riesgo de pobreza de autónomos frente a asalariados) | v1 | 2025 |
 | P4 | ¿Cuánto autoempleo joven hay y dónde? | v1 | 2025 |
 | P5 | ¿Emprenden más los hombres o las mujeres? | v1 | 2025 |
@@ -49,20 +47,23 @@ Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y en
 
 La **v1** es lo mínimo que tiene que funcionar. La v2 y la v3 se añaden si los datos y el tiempo lo permiten.
 
+**P1 compara España con 9 países, no con la UE entera.** El GEM no publica una media europea, así que la TEA solo existe país a país. Elegimos los 9 países de la UE que tienen el GEM por persona los 8 años, de 2015 a 2022. La UE-27 entera sí sale en autoempleo y pobreza (P3 y P4), porque Eurostat la publica.
+
 ## Flujo de datos
 
 ```mermaid
 flowchart LR
-    F["Fuentes abiertas<br/>GEM · Eurostat · Wikidata"] -->|scripts de descarga| O["datos/originales"]
+    F["Fuentes abiertas<br/>GEM · Eurostat"] -->|scripts de descarga| O["datos/originales"]
+    W["Wikidata<br/>(SPARQL)"] -->|"Pentaho, entrada HTTP del job"| O
     O -->|"Pentaho, 4 f1_limpiar<br/>(uno por bloque)"| L["datos/limpios<br/>formato largo"]
     L -->|"Pentaho, f2_unificar"| U["datos/unificado<br/>emprendimiento.csv"]
-    U -->|Pentaho| S[("MySQL<br/>staging")]
-    S --> A[("MySQL<br/>almacen")]
+    U -->|"Pentaho, f3_cargar_staging"| S[("MySQL<br/>staging")]
+    S -->|"Pentaho, f4_cargar_almacen"| A[("MySQL<br/>almacen")]
     A --> T["Tripletas<br/>schema.org"]
     A --> V["2 visualizaciones"]
 ```
 
-El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), la explicación completa con los pasos de cada bloque en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf), y todo lo hecho hasta el 19/11, con el porqué y el plan siguiente, en [`docs/guia_del_grupo_19-11.pdf`](docs/guia_del_grupo_19-11.pdf).
+El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
 
 ## Fuentes de datos
 
@@ -86,8 +87,8 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 |---|---|---|---|
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
-| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | `docs/`, [`sql/`](sql/) | ✅ Conceptual, lógico y físico, bases creadas y cargadas. Falta el esquema conceptual como imagen |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados en MySQL por `cargar_todo.kjb`, que se puede relanzar sin duplicar. Falta leer Wikidata como servicio web |
+| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
@@ -105,7 +106,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 │   ├── limpios/               Un CSV por bloque de limpieza, todos con el mismo formato
 │   └── unificado/             El CSV unificado que se carga en MySQL
 ├── fichas/                    Una ficha por fuente y un índice (README.md)
-├── scripts/                   Descarga de cada fuente, paso del .sav a CSV y validación de los .ktr
+├── scripts/                   Descarga de cada fuente, paso del .sav a CSV y validación de los .ktr, y el dibujo del esquema conceptual
 ├── pentaho/
 │   ├── exploracion/           Un .ktr por fuente para ver los datos (F0)
 │   ├── evidencias/            Lo que hizo cada bloque en las tareas del Apartado 4 y sus gráficos de caja
@@ -115,7 +116,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
-├── docs/                      Guías del grupo (diseño y criterios del 06/11, y estado y plan del 19/11)
+├── docs/                      Esquema conceptual, diccionario de medidas, y las guías del grupo del 06/11 y del 19/11 como foto de esas fechas
 ├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
@@ -133,7 +134,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
    ```
 2. Descargar los ficheros que no se suben por tamaño. La lista y el comando de cada uno están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
 3. Crear las bases y el usuario de MySQL con los scripts de `sql/` y poner la contraseña en `~/.kettle/kettle.properties`. Los pasos están en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md#prepararlo-en-tu-ordenador).
-4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia, unifica y carga todo en MySQL. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). Se puede lanzar las veces que haga falta, porque antes de cargar vacía el almacén.
+4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia, unifica y carga todo en MySQL. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). Se puede lanzar las veces que haga falta, porque antes de cargar vacía el almacén. Si hay internet, el job vuelve a consultar Wikidata. Si no, sigue con la copia guardada en `datos/originales/wikidata/`.
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 

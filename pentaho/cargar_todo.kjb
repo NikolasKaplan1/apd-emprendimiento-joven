@@ -13,7 +13,7 @@
     <parameter>
       <name>DB_HOST</name>
       <default_value>localhost</default_value>
-      <description>Servidor de MySQL (el mismo que en f3_cargar.ktr)</description>
+      <description>Servidor de MySQL (el mismo que en f3_cargar_staging.ktr y f4_cargar_almacen.ktr)</description>
     </parameter>
     <parameter>
       <name>DB_PORT</name>
@@ -400,7 +400,7 @@
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>224</xloc>
+      <xloc>192</xloc>
       <yloc>144</yloc>
       <attributes_kjc/>
     </entry>
@@ -616,18 +616,57 @@ DELETE FROM dim_territorio;</sql>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>688</xloc>
-      <yloc>448</yloc>
+      <xloc>560</xloc>
+      <yloc>544</yloc>
       <attributes_kjc/>
     </entry>
     <entry>
-      <name>f3 Cargar</name>
+      <name>f3 Cargar staging</name>
       <description/>
       <type>TRANS</type>
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${DIR_PENTAHO}/f3_cargar.ktr</filename>
+      <filename>${DIR_PENTAHO}/f3_cargar_staging.ktr</filename>
+      <transname/>
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name/>
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>688</xloc>
+      <yloc>544</yloc>
+      <attributes_kjc/>
+    </entry>
+    <entry>
+      <name>f4 Cargar almacén</name>
+      <description/>
+      <type>TRANS</type>
+      <attributes/>
+      <specification_method>filename</specification_method>
+      <trans_object_id/>
+      <filename>${DIR_PENTAHO}/f4_cargar_almacen.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -656,7 +695,7 @@ DELETE FROM dim_territorio;</sql>
       <draw>Y</draw>
       <nr>0</nr>
       <xloc>560</xloc>
-      <yloc>544</yloc>
+      <yloc>640</yloc>
       <attributes_kjc/>
     </entry>
     <entry>
@@ -669,6 +708,102 @@ DELETE FROM dim_territorio;</sql>
       <nr>0</nr>
       <xloc>432</xloc>
       <yloc>640</yloc>
+      <attributes_kjc/>
+    </entry>
+    <entry>
+      <name>Carpeta intermedios</name>
+      <description/>
+      <type>CREATE_FOLDER</type>
+      <attributes/>
+      <foldername>${DIR_PENTAHO}/../datos/intermedios</foldername>
+      <fail_of_folder_exists>N</fail_of_folder_exists>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>336</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc/>
+    </entry>
+    <entry>
+      <name>Consultar Wikidata</name>
+      <description/>
+      <type>HTTP</type>
+      <attributes/>
+      <url>https://query.wikidata.org/sparql?query=SELECT%20DISTINCT%20%3Fpais%20%3Fnombre_es%20%3Fnombre_en%20%3Fiso2%20%3Fiso3%20%3Fue%20%3Feuro%20%3Fcapital_es%20%3Fpoblacion%20%3Fsuperficie_km2%20%3Fcoord%20WHERE%20%7B%0A%20%20%23%20%C2%ABEstado%20soberano%C2%BB%20o%20%C2%ABpa%C3%ADs%C2%BB.%20Con%20solo%20el%20primero%20faltan%20Dinamarca%20y%20Pa%C3%ADses%20Bajos%0A%20%20VALUES%20%3Ftipo%20%7B%20wd%3AQ3624078%20wd%3AQ6256%20%7D%0A%20%20%3Fpais%20wdt%3AP31%20%3Ftipo%3B%20wdt%3AP30%20wd%3AQ46%3B%20wdt%3AP297%20%3Fiso2%3B%20wdt%3AP298%20%3Fiso3.%0A%20%20FILTER%20NOT%20EXISTS%20%7B%20%3Fpais%20wdt%3AP576%20%3Fdisuelto%20%7D%0A%20%20%23%20Solo%20pertenencias%20a%20la%20UE%20sin%20fecha%20de%20fin.%20Si%20no%2C%20Reino%20Unido%20sale%20como%20miembro%0A%20%20%23%20%28con%20BIND%28EXISTS%7B%E2%80%A6%7D%29%20el%20motor%20de%20Wikidata%20devuelve%20siempre%20false%2C%20por%20eso%20va%20con%20OPTIONAL%29%0A%20%20OPTIONAL%20%7B%20%3Fpais%20p%3AP463%20%3Fm.%20%3Fm%20ps%3AP463%20wd%3AQ458.%20FILTER%20NOT%20EXISTS%20%7B%20%3Fm%20pq%3AP582%20%3Ffin%20%7D%20BIND%28true%20AS%20%3Fue0%29%20%7D%0A%20%20BIND%28COALESCE%28%3Fue0%2C%20false%29%20AS%20%3Fue%29%0A%20%20BIND%28EXISTS%20%7B%20%3Fpais%20wdt%3AP38%20wd%3AQ4916%20%7D%20AS%20%3Feuro%29%0A%20%20OPTIONAL%20%7B%20%3Fpais%20wdt%3AP36%20%3Fcapital.%20%3Fcapital%20rdfs%3Alabel%20%3Fcapital_es.%20FILTER%28LANG%28%3Fcapital_es%29%20%3D%20%22es%22%29%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fpais%20wdt%3AP1082%20%3Fpoblacion%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fpais%20wdt%3AP2046%20%3Fsuperficie_km2%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fpais%20wdt%3AP625%20%3Fcoord%20%7D%0A%20%20%3Fpais%20rdfs%3Alabel%20%3Fnombre_es.%20FILTER%28LANG%28%3Fnombre_es%29%20%3D%20%22es%22%29%0A%20%20%3Fpais%20rdfs%3Alabel%20%3Fnombre_en.%20FILTER%28LANG%28%3Fnombre_en%29%20%3D%20%22en%22%29%0A%7D%0AORDER%20BY%20%3Fiso2</url>
+      <targetfilename>${DIR_PENTAHO}/../datos/intermedios/wikidata_paises_europa.csv</targetfilename>
+      <file_appended>N</file_appended>
+      <date_time_added>N</date_time_added>
+      <targetfilename_extension/>
+      <uploadfilename/>
+      <run_every_row>N</run_every_row>
+      <url_fieldname/>
+      <upload_fieldname/>
+      <dest_fieldname/>
+      <username/>
+      <password/>
+      <proxy_host/>
+      <proxy_port/>
+      <non_proxy_hosts/>
+      <addfilenameresult>N</addfilenameresult>
+      <headers>
+        <header>
+          <header_name>Accept</header_name>
+          <header_value>text/csv</header_value>
+        </header>
+        <header>
+          <header_name>User-Agent</header_name>
+          <header_value>apd-emprendimiento-joven/1.0 (proyecto universitario)</header_value>
+        </header>
+      </headers>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>480</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc/>
+    </entry>
+    <entry>
+      <name>Guardar consulta</name>
+      <description/>
+      <type>COPY_FILES</type>
+      <attributes/>
+      <copy_empty_folders>N</copy_empty_folders>
+      <arg_from_previous>N</arg_from_previous>
+      <overwrite_files>Y</overwrite_files>
+      <include_subfolders>N</include_subfolders>
+      <remove_source_files>N</remove_source_files>
+      <add_result_filesname>N</add_result_filesname>
+      <destination_is_a_file>Y</destination_is_a_file>
+      <create_destination_folder>N</create_destination_folder>
+      <fields>
+        <field>
+          <source_filefolder>${DIR_PENTAHO}/../datos/intermedios/wikidata_paises_europa.csv</source_filefolder>
+          <source_configuration_name>LOCAL-SOURCE-FILE-0</source_configuration_name>
+          <destination_filefolder>${DIR_PENTAHO}/../datos/originales/wikidata/paises_europa.csv</destination_filefolder>
+          <destination_configuration_name>LOCAL-DEST-FILE-0</destination_configuration_name>
+          <wildcard/>
+        </field>
+      </fields>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>624</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc/>
+    </entry>
+    <entry>
+      <name>Sin Wikidata</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <logmessage>No se pudo consultar Wikidata. Sigo con la copia guardada en datos/originales/wikidata/paises_europa.csv</logmessage>
+      <loglevel>Basic</loglevel>
+      <logsubject>Wikidata</logsubject>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>480</xloc>
+      <yloc>240</yloc>
       <attributes_kjc/>
     </entry>
   </entries>
@@ -684,12 +819,57 @@ DELETE FROM dim_territorio;</sql>
     </hop>
     <hop>
       <from>Rutas del proyecto</from>
+      <to>Carpeta intermedios</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Carpeta intermedios</from>
+      <to>Consultar Wikidata</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Consultar Wikidata</from>
+      <to>Guardar consulta</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Consultar Wikidata</from>
+      <to>Sin Wikidata</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Guardar consulta</from>
       <to>f1 GEM país y territorio</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Sin Wikidata</from>
+      <to>f1 GEM país y territorio</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
     </hop>
     <hop>
       <from>f1 GEM país y territorio</from>
@@ -729,6 +909,15 @@ DELETE FROM dim_territorio;</sql>
     </hop>
     <hop>
       <from>f2 Unificar</from>
+      <to>f3 Cargar staging</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>f3 Cargar staging</from>
       <to>Vaciar almacén</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
@@ -738,7 +927,7 @@ DELETE FROM dim_territorio;</sql>
     </hop>
     <hop>
       <from>Vaciar almacén</from>
-      <to>f3 Cargar</to>
+      <to>f4 Cargar almacén</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -746,7 +935,7 @@ DELETE FROM dim_territorio;</sql>
       <unconditional>N</unconditional>
     </hop>
     <hop>
-      <from>f3 Cargar</from>
+      <from>f4 Cargar almacén</from>
       <to>Success</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>

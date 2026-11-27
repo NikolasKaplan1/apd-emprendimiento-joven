@@ -194,22 +194,51 @@ Se pasan a `DECISIONES.md` cuando juntemos los bloques.
 
 ## Capturas
 
-Están en `bloque-3/`.
-
 Las `p1_…` a `p3_…` son del bloque terminado por separado (11/11, 46 pasos). Las `p4_…` son de después de juntarlo con los otros bloques (13/11, 50 pasos), y prueban la solución de la sección «Al juntarlo con los otros bloques».
 
-| Captura | Qué enseña |
-|---|---|
-| `p1_preview_lfsa_en_bruto.png` | `lfsa_egaps` tal cual viene, con países de fuera de la lista y valores vacíos con bandera `u` |
-| `p1_lecturas_step_metrics.png` | Las filas que leen las dos lecturas, que coinciden con las del fichero |
-| `p2_preview_tras_filtros.png` | `lfsa_egaps` después de los filtros |
-| `p2_filtros_step_metrics.png` | Cuántas filas quita cada filtro |
-| `p3_lienzo.png` | El `.ktr` entero en Spoon, con todos los pasos acabados sin error |
-| `p3_step_metrics_1.png` y `p3_step_metrics_2.png` | Las filas que lee y escribe cada uno de los 46 pasos, con 0 errores |
-| `p3_log_t3.png` | El recuento de la comparación de fuentes en el log (305 coinciden, 53 solo en `yth` y 5 vacías en las dos) y el final de la ejecución, con 3.267 filas guardadas |
-| `p4_lienzo.png` | El `.ktr` después de integrar, con la fila nueva de la T7 (suma de edades) abajo y los 50 pasos acabados sin error |
-| `p4_step_metrics_1.png` y `p4_step_metrics_2.png` | Las filas de los 50 pasos, con 0 errores. Los 4 pasos `T7 … suma de edades` reciben 363 filas |
-| `p4_log_t7_suma.png` | El recuento de la T7 en el log, 348 celdas que cuadran en las dos medidas y 15 sin dato de autónomos |
+**`lfsa_egaps` tal cual viene, con países de fuera de la lista y valores vacíos con bandera `u`**
+
+![`lfsa_egaps` tal cual viene, con países de fuera de la lista y valores vacíos con bandera `u`](bloque-3/p1_preview_lfsa_en_bruto.png)
+
+**Las filas que leen las dos lecturas, que coinciden con las del fichero**
+
+![Las filas que leen las dos lecturas, que coinciden con las del fichero](bloque-3/p1_lecturas_step_metrics.png)
+
+**`lfsa_egaps` después de los filtros**
+
+![`lfsa_egaps` después de los filtros](bloque-3/p2_preview_tras_filtros.png)
+
+**Cuántas filas quita cada filtro**
+
+![Cuántas filas quita cada filtro](bloque-3/p2_filtros_step_metrics.png)
+
+**El `.ktr` entero en Spoon, con todos los pasos acabados sin error**
+
+![El `.ktr` entero en Spoon, con todos los pasos acabados sin error](bloque-3/p3_lienzo.png)
+
+**Las filas que lee y escribe cada uno de los 46 pasos, con 0 errores**
+
+![Las filas que lee y escribe cada uno de los 46 pasos, con 0 errores](bloque-3/p3_step_metrics_1.png)
+
+![Las filas que lee y escribe cada uno de los 46 pasos, con 0 errores (continuación)](bloque-3/p3_step_metrics_2.png)
+
+**El recuento de la comparación de fuentes en el log (305 coinciden, 53 solo en `yth` y 5 vacías en las dos) y el final de la ejecución, con 3.267 filas guardadas**
+
+![El recuento de la comparación de fuentes en el log (305 coinciden, 53 solo en `yth` y 5 vacías en las dos) y el final de la ejecución, con 3.267 filas guardadas](bloque-3/p3_log_t3.png)
+
+**El `.ktr` después de integrar, con la fila nueva de la T7 (suma de edades) abajo y los 50 pasos acabados sin error**
+
+![El `.ktr` después de integrar, con la fila nueva de la T7 (suma de edades) abajo y los 50 pasos acabados sin error](bloque-3/p4_lienzo.png)
+
+**Las filas de los 50 pasos, con 0 errores. Los 4 pasos `T7 … suma de edades` reciben 363 filas**
+
+![Las filas de los 50 pasos, con 0 errores. Los 4 pasos `T7 … suma de edades` reciben 363 filas](bloque-3/p4_step_metrics_1.png)
+
+![Las filas de los 50 pasos, con 0 errores. Los 4 pasos `T7 … suma de edades` reciben 363 filas (continuación)](bloque-3/p4_step_metrics_2.png)
+
+**El recuento de la T7 en el log, 348 celdas que cuadran en las dos medidas y 15 sin dato de autónomos**
+
+![El recuento de la T7 en el log, 348 celdas que cuadran en las dos medidas y 15 sin dato de autónomos](bloque-3/p4_log_t7_suma.png)
 
 ## Cómo comprobarlo
 
