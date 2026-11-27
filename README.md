@@ -13,22 +13,24 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 
 ---
 
-## Dónde estamos (20/11)
+## Dónde estamos (27/11)
 
 **Hecho.**
-- Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado. El job `pentaho/cargar_todo.kjb` lo rehace todo en unos 15 segundos.
+- Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado.
 - Diseño lógico y físico en MySQL Workbench (`sql/`), con `staging` y `almacen` y el diccionario de medidas (`docs/diccionario_medidas.md`).
-- **Primera carga en MySQL hecha** con `pentaho/f3_cargar.ktr`. Las 8 tablas tienen las filas esperadas y los huecos llegan como `NULL`. Cómo prepararlo en tu ordenador, lo que pasó y lo que falta en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md).
+- **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic**: limpia, unifica, vacía el almacén y carga MySQL en unos 18 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
 
-**Lo siguiente.**
+**Lo siguiente, para cerrar los Apartados 1 a 4 antes de las tripletas.**
 
-| # | Qué | Quién |
+| # | Qué | Apartado |
 |---|---|---|
-| 1 | Decidir cómo se relanza la carga sin duplicar las dimensiones (opciones en `f3.md`, paso 7) | Grupo |
-| 2 | Meter `f3_cargar` en `cargar_todo.kjb` entre `f2 Unificar` y *Success*, y probarlo con `kitchen.sh` | Rares y Alejandro |
-| 3 | Un borrador de media página de lo suyo para la memoria, y decidir la licencia | Todos |
-| 4 | Apartados 5 y 6 (tripletas y visualizaciones), con el profesor Gustavo | Por repartir |
+| 1 | Leer Wikidata desde Pentaho con un paso de servicio web, en vez del CSV que baja el script (el enunciado pide conectar con BD, ficheros y servicios web) | A4 |
+| 2 | Escribir las 4W, los objetivos, los casos de uso y las métricas | A1 |
+| 3 | Ordenar las necesidades de datos (tipo y formato, requisitos de calidad, fuentes elegidas y descartadas) | A2 |
+| 4 | El esquema conceptual como imagen en `docs/` | A3 |
+| 5 | Decidir la licencia y si entra la comunidad autónoma | Grupo |
+| 6 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo | Grupo |
 
 Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
 
@@ -84,8 +86,8 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 |---|---|---|---|
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | `memoria/` | 🟡 En curso |
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
-| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/`](docs/guia_del_grupo_06-11.pdf), `sql/` | 🟡 Diseño conceptual propuesto |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | 🟡 Cuatro bloques limpios, unificados en `emprendimiento.csv` y lanzados en orden por `cargar_todo.kjb`. Falta añadirle la carga en MySQL |
+| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | `docs/`, [`sql/`](sql/) | ✅ Conceptual, lógico y físico, bases creadas y cargadas. Falta el esquema conceptual como imagen |
+| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados en MySQL por `cargar_todo.kjb`, que se puede relanzar sin duplicar. Falta leer Wikidata como servicio web |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
@@ -131,7 +133,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
    ```
 2. Descargar los ficheros que no se suben por tamaño. La lista y el comando de cada uno están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
 3. Crear las bases y el usuario de MySQL con los scripts de `sql/` y poner la contraseña en `~/.kettle/kettle.properties`. Los pasos están en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md#prepararlo-en-tu-ordenador).
-4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia y unifica todo. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). La carga en MySQL (`pentaho/f3_cargar.ktr`) por ahora se lanza aparte, después del job, y se le añadirá en el paso 8.
+4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia, unifica y carga todo en MySQL. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). Se puede lanzar las veces que haga falta, porque antes de cargar vacía el almacén.
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 
@@ -163,11 +165,11 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 | F2 | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
 | F3 | CSV unificado, entre todos ✅ | 13/11 |
 | **F4** | Trabajo `.kjb` ✅ (19/11), diseño lógico y físico, SQL y carga en MySQL | 13/11 a 20/11 |
-| F5 | Cerrar el Apartado 4 con las evidencias y los atípicos decididos | 20/11 a 27/11 |
-| F6 | Tripletas y visualizaciones | 28/11 a 04/12 |
+| F5 | Carga dentro del job ✅ (27/11) y cerrar los Apartados 1 a 4 | 20/11 a 01/12 |
+| F6 | Tripletas y visualizaciones | 01/12 a 06/12 |
 | F7 | Memoria y repositorio | 05/12 a 11/12 |
 | | **Entrega** | **11/12** |
-| | Defensa (provisional) | 18/12 |
+| | Defensa, 30 minutos y hablamos los cuatro (hay que apuntarse con Gustavo) | 11/12 o 18/12 |
 
 ## Licencia
 

@@ -69,6 +69,7 @@ Lo que se decidió al crear las bases y probar la carga. El detalle, con los pro
 | 20/11/2026 | Las tablas mantienen los prefijos `stg_`, `dim_` y `hecho_` | Es la convención de clase (Taller 2) y deja ver el papel de cada tabla | Grupo |
 | 20/11/2026 | Pentaho entra con un usuario `apd` que solo tiene permisos sobre `staging` y `almacen` (`sql/crear_usuario.sql`) | Mínimo privilegio. Si la contraseña se filtra, solo se exponen las dos bases del trabajo | Grupo |
 | 20/11/2026 | La contraseña va en `~/.kettle/kettle.properties` de cada ordenador y `DB_PASS` deja de ser un parámetro del `.ktr` | No llega al repositorio, vale para Spoon, el job y `kitchen.sh`, y un parámetro vacío tapaba la variable de `kettle.properties` | Grupo |
+| 27/11/2026 | Para relanzar la carga sin duplicar, el job ejecuta antes de `f3` una entrada SQL que borra con `DELETE` el hecho y después las tres dimensiones. Probado con dos ejecuciones seguidas de `kitchen.sh` | Solo borra datos, no toca la estructura y todo queda dentro de Pentaho. Es el orden de las claves foráneas al revés. La otra opción, recrear las bases con los scripts de `sql/`, rehacía la estructura en cada carga | Rares |
 
 ## Atípicos con varias variables (20/11)
 
@@ -125,7 +126,6 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 
 - Si se añade la comunidad autónoma como dimensión, solo para España.
 - El reparto de los apartados.
-- Cómo se relanza la carga sin duplicar las dimensiones (vaciar en orden o recrear las bases, ver `pentaho/evidencias/f3.md`, paso 7).
 - La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
 
 ## Pendiente de hacer
@@ -133,4 +133,3 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 - Germán confirma el enlace de descarga de los CSV del GEM mundial.
 - Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
 - Confirmar la escala de las notas del GEM NES en su metodología.
-- Añadir `f3_cargar.ktr` al trabajo `cargar_todo.kjb` entre `f2 Unificar` y *Success*, y probarlo con `kitchen.sh`.

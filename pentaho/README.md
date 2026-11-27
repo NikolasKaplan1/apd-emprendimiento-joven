@@ -43,13 +43,13 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 
 | `.kjb` | Qué hace | Autor |
 |---|---|---|
-| `cargar_todo` | Lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
+| `cargar_todo` | Lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lanza `f3_cargar`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
 
 ## Carga en MySQL (F4)
 
 | `.ktr` | Qué hace | Salida | Autor |
 |---|---|---|---|
-| `f3_cargar` | Lee los cuatro CSV limpios y los copia tal cual en `staging`, carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Cómo prepararlo y lo que falta en [`evidencias/f3.md`](evidencias/f3.md) | `staging` (4 tablas) y `almacen` (3 dimensiones y el hecho, 1.089 filas) | Alejandro, probada entre los cuatro el 20/11 |
+| `f3_cargar` | Lee los cuatro CSV limpios y los copia tal cual en `staging`, carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Se lanza desde el job, que vacía antes el almacén. Cómo prepararlo en [`evidencias/f3.md`](evidencias/f3.md) | `staging` (4 tablas) y `almacen` (3 dimensiones y el hecho, 1.089 filas) | Alejandro, probada entre los cuatro el 20/11 |
 
 ## Comprobación
 

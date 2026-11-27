@@ -44,7 +44,10 @@ def esperado_de(paso, ktr, parametros):
         return filas_reales(fichero, paso.findtext("separator"), enc, saltar)
     return None  # Excel y pasos intermedios: solo se comprueba que no haya errores
 
-todos = sorted(P.rglob("*.ktr"))
+# f3_cargar escribe en MySQL. No es una lectura que se pueda comprobar aquí, y
+# lanzarla otra vez duplicaría las dimensiones. Se comprueba con SELECT COUNT(*)
+# (ver pentaho/evidencias/f3.md)
+todos = sorted(k for k in P.rglob("*.ktr") if not k.name.startswith("f3_"))
 elegidos = [k for k in todos if not sys.argv[1:] or k.name in sys.argv[1:]]
 todo_bien = True
 for ktr in elegidos:
