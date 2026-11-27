@@ -1,6 +1,9 @@
 # Sistema
 .DS_Store
 
+# Entorno virtual de Python (rdflib para el A5)
+.venv/
+
 # Credenciales
 .env
 *.properties
