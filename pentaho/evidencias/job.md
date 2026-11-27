@@ -109,4 +109,7 @@ Hasta ahora la tabla de países de Wikidata se bajaba con un script de bash, fue
 **Prueba.**
 - La respuesta que baja Pentaho es **idéntica, byte a byte**, a la que baja el script (60 países, 7.546 bytes).
 - Con una consulta mal escrita, el job sigue por la flecha roja, escribe el aviso y la copia guardada no cambia.
+- **Si falla, el log enseña líneas `ERROR`** de «Consultar Wikidata» (por ejemplo `StatusCode: 400`), aunque el job acaba bien. Es lo esperado. Pentaho apunta el fallo de esa entrada, el job sigue por la flecha roja y al final dice *Success*. Lo que importa es la línea del aviso, «No se pudo consultar Wikidata. Sigo con la copia guardada…».
 - El job entero, con la consulta, termina con **código 0 en 23 segundos**. Ningún CSV de `datos/` cambia (`git status` limpio), así que la limpieza, el almacén y las cifras siguen siendo las mismas.
+
+**Si Wikidata cambia algo.** Cada ejecución vuelve a escribir `datos/originales/wikidata/paises_europa.csv`, que está en GitHub, con lo que devuelve Wikidata ese día. Hasta ahora sale idéntico. Pero si alguien edita en Wikidata una capital o unas coordenadas, el fichero saldrá modificado en `git status` y puede cambiar `territorio.csv`. La regla es no subir ese cambio sin mirarlo. Se revisa con `git diff`, se decide en grupo si nos lo quedamos y, si no, se deja como estaba con `git checkout -- datos/`. Así el dato cambia solo cuando lo decidimos, y queda en el historial cuándo y por qué.
