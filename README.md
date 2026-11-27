@@ -89,7 +89,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 Borrador, a revisar por el grupo |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
 | 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
-| 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
+| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf) | 🟡 Modelo y comprobación definidos, falta el programa |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 En curso |
@@ -116,7 +116,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
-├── docs/                      Esquema conceptual, diccionario de medidas, y las guías del grupo del 06/11 y del 19/11 como foto de esas fechas
+├── docs/                      Esquema conceptual, diccionario de medidas, las guías del grupo del 06/11 y del 19/11 como foto de esas fechas y la guía del A5
 ├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
 └── README.md
 ```
