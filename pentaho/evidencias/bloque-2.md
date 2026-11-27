@@ -61,3 +61,31 @@ Se pasan a `DECISIONES.md` al juntar los bloques.
 | 13/11/2026 | El `.ktr` lee y escribe con `${Internal.Entry.Current.Directory}` | Así funciona en el ordenador de cualquiera del grupo | Nikolas |
 | 13/11/2026 | Los límites de la T6 se calculan solo con `sexo = total` | Es la regla común de los cuatro bloques. Si se mezclan los tres sexos, la caja junta tres poblaciones distintas, y las diferencias reales entre hombres y mujeres pueden parecer atípicos. `total` es además el dato que se compara entre países. El resultado no cambia, 0 atípicos | Grupo (propuesto por Rares) |
 | 13/11/2026 | `perfil.csv` lleva la columna `nota_edad` en las filas de `todos` | Perfil es una dimensión común a todas las medidas. Si una fuente usa otra edad, la dimensión tiene que decirlo y no esconderlo | Grupo (propuesto por Rares) |
+
+## Capturas
+
+Del bloque ejecutado en Spoon el 27/11/2026, con el `.ktr` tal como está en `main`.
+
+**El `.ktr` entero en Spoon, con todos los pasos acabados sin error**
+
+![El .ktr entero en Spoon](bloque-2/b2_01_lienzo.png)
+
+**Filas de cada paso: 47.304 leídas, 1.452 al final, 0 errores y 0 filas en `T7 fuera de rango`**
+
+![Step Metrics](bloque-2/b2_02_step_metrics.png)
+
+**`ilc_iw01` tal cual viene, con países de fuera de la lista, huecos y bandera `u` (T1, T2)**
+
+![ilc_iw01 en bruto](bloque-2/b2_03_preview_leer_ilc_iw01.png)
+
+**Después de la T1 y la T2: códigos del grupo (`GR`, `mujer`), indicador y columna `fiable`**
+
+![Datos tras T2-fiable](bloque-2/b2_04_preview_t2_fiable.png)
+
+**Límites de la T6: −3,44 y 43,66**
+
+![Límites de la T6](bloque-2/b2_05_preview_t6_limites.png)
+
+**La dimensión Perfil, con sus 9 combinaciones de sexo y grupo de edad**
+
+![Dimension Perfil](bloque-2/b2_06_preview_dimension_perfil.png)
