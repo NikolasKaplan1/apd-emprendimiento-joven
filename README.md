@@ -85,8 +85,8 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 | Apartado | Peso | Dónde está | Estado |
 |---|---|---|---|
-| 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | [`memoria/apartado-1.md`](memoria/apartado-1.md) | 🟡 Borrador, a revisar por el grupo |
-| 2. Necesidades de datos y selección de fuentes | 10 % | [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 En curso |
+| 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | [`memoria/apartado-1.md`](memoria/apartado-1.md) | ✅ Revisado por el grupo (PR #18) |
+| 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 Borrador, a revisar por el grupo |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
 | 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
 | 5. Tripletas con schema.org | 15 % | `tripletas/` | ⏳ |
