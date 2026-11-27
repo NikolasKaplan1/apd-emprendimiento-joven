@@ -18,10 +18,11 @@ Las decisiones de la exploración (F0) que tomó una sola persona se revisan en 
 | 30/10/2026 | En la limpieza se filtra Europa y se quita el resto de países | La pregunta compara España con Europa | Grupo |
 | 05/11/2026 | Alargar el análisis hasta 2025-2026 con fuentes que tengan datos reales, sin interpolar | Lo sugirió la profesora el 30/10 | Rares |
 | 05/11/2026 | No usar los indicadores *Doing Business* del Banco Mundial (días y coste de abrir una empresa) | El Banco Mundial cerró ese informe en 2021 | Rares |
+| 27/11/2026 | P1 pasa de «¿…que en la UE?» a «¿…que en otros países de la UE?». España se compara con los 9 países, y la UE-27 entera solo se usa en las medidas de Eurostat (autoempleo y pobreza) | Al revisar el A1 vimos que la pregunta prometía algo que el almacén no tiene. El GEM no publica una media europea, así que la TEA de `EU27` está vacía. Hacer nosotros la media de los 9 no sería la UE, porque faltan 18 países y habría que ponderar por población | Rares |
 
 ## Diseño del almacén y limpieza (propuesta del 06/11)
 
-Salen del diseño conceptual, que se hizo después de explorar los datos porque la profesora explicó que el almacén marca qué campos hacen falta. La explicación completa está en [`docs/guia_del_grupo_06-11.pdf`](docs/guia_del_grupo_06-11.pdf). Se aplicaron al hacer los cuatro bloques y se enseñaron a la profesora el 13/11. Lo que cambió después está en «Limpieza por bloques y unificación».
+Salen del diseño conceptual, que se hizo después de explorar los datos porque la profesora explicó que el almacén marca qué campos hacen falta. El detalle de cada bloque está en su `pentaho/evidencias/bloque-N.md`. Se aplicaron al hacer los cuatro bloques y se enseñaron a la profesora el 13/11. Lo que cambió después está en «Limpieza por bloques y unificación».
 
 | Fecha | Decisión | Por qué | Quién lo decidió |
 |---|---|---|---|
@@ -64,12 +65,15 @@ Lo que se decidió al crear las bases y probar la carga. El detalle, con los pro
 | Fecha | Decisión | Por qué | Quién lo decidió |
 |---|---|---|---|
 | 19/11/2026 | Dos bases, `staging` (los cuatro CSV largos tal cual) y `almacen` (la estrella), con claves naturales en el hecho | Se conserva de dónde sale cada número, y el hecho se carga sin buscar identificadores | Nikolas |
-| 19/11/2026 | Los nombres de tabla y los datos de la conexión son variables de `f3_cargar.ktr`, y el hecho espera a las dimensiones con *Block this step until steps finish* | Un nombre se cambia en un solo sitio, y en una transformación los pasos van en paralelo | Alejandro |
+| 19/11/2026 | Los nombres de tabla y los datos de la conexión son variables de `f3_cargar.ktr` (hoy `f3_cargar_staging.ktr` y `f4_cargar_almacen.ktr`), y el hecho espera a las dimensiones con *Block this step until steps finish* | Un nombre se cambia en un solo sitio, y en una transformación los pasos van en paralelo | Alejandro |
 | 20/11/2026 | La carga se monta y se prueba en el portátil de Rares, con MySQL 8.4 | Tiene Pentaho y el job funcionando, y se prueba una vez en el mismo sitio | Grupo |
 | 20/11/2026 | Las tablas mantienen los prefijos `stg_`, `dim_` y `hecho_` | Es la convención de clase (Taller 2) y deja ver el papel de cada tabla | Grupo |
 | 20/11/2026 | Pentaho entra con un usuario `apd` que solo tiene permisos sobre `staging` y `almacen` (`sql/crear_usuario.sql`) | Mínimo privilegio. Si la contraseña se filtra, solo se exponen las dos bases del trabajo | Grupo |
 | 20/11/2026 | La contraseña va en `~/.kettle/kettle.properties` de cada ordenador y `DB_PASS` deja de ser un parámetro del `.ktr` | No llega al repositorio, vale para Spoon, el job y `kitchen.sh`, y un parámetro vacío tapaba la variable de `kettle.properties` | Grupo |
 | 27/11/2026 | Para relanzar la carga sin duplicar, el job ejecuta antes de `f3` una entrada SQL que borra con `DELETE` el hecho y después las tres dimensiones. Probado con dos ejecuciones seguidas de `kitchen.sh` | Solo borra datos, no toca la estructura y todo queda dentro de Pentaho. Es el orden de las claves foráneas al revés. La otra opción, recrear las bases con los scripts de `sql/`, rehacía la estructura en cada carga | Rares |
+| 27/11/2026 | El almacén se carga leyendo de `staging` con *Table input*, y no de los CSV. La carga se parte en `f3_cargar_staging` (CSV → `staging`) y `f4_cargar_almacen` (`staging` → `almacen`), y el vaciado del almacén pasa a ir entre las dos. `staging` gana cuatro tablas (las tres dimensiones y el hecho ancho) | Antes `f3` escribía en las dos bases a la vez, así que `staging` era una copia al lado y no el paso previo que pidió la profesora. Además ningún paso leía de una BD, y el enunciado lo pide. Son dos transformaciones porque dentro de una los pasos arrancan a la vez y la lectura podría adelantarse. Descartamos montar el hecho con SQL desde las tablas largas, porque repetía lo que ya hace `f2_unificar`. Probado con dos ejecuciones seguidas, y el hecho sale idéntico al CSV | Rares |
+| 27/11/2026 | Las cuatro tablas nuevas de `staging` entran también en el modelo de Workbench (`sql/modelo_almacen.mwb`), sin claves, igual que las otras cuatro | El modelo y el script tienen que contar lo mismo. Comprobamos tabla a tabla que coinciden columnas, tipos y nulos | Rares |
+| 27/11/2026 | Territorio no tiene jerarquía. UE-27 es un territorio agregado (`es_agregado` = `si`), no un nivel por encima de los países | En el conceptual del 06/11 pusimos País → UE-27, pero los 10 países no suman la UE (968,4 mil autónomos jóvenes en 2024 frente a 2.084,7 mil de la UE). Un nivel de jerarquía tiene que poder salir de agregar el de abajo | Rares |
 
 ## Atípicos con varias variables (20/11)
 
@@ -113,6 +117,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | 06/11/2026 | En `GEM_unificar_anios.ktr` (hoy `f1_limpiar_gem_persona.ktr`), la carpeta de los CSV (`DATA_DIR`) pasa a ser una ruta relativa por defecto | Antes apuntaba a `C:/RUTA/A/Datasets` y había que cambiarla en cada ordenador | Rares |
 | 06/11/2026 | La salida de `GEM_unificar_anios.ktr` va a `datos/intermedios/`, que no se sube | Antes se escribía junto a los CSV originales. `datos/originales/` solo guarda las fuentes tal cual | Rares |
 | 06/11/2026 | En `GEM_unificar_anios.ktr`, `weight` se lee como texto | En 2021 hay 42 pesos en notación científica (`1.22e-15`). Con el formato `#.#` la salida se paraba a las 790.333 filas, de 1.201.481. Es la misma regla de leer todo como texto en la exploración | Rares |
+| 27/11/2026 | El job consulta Wikidata por SPARQL con una entrada *HTTP*, guarda la respuesta en `datos/intermedios/` y solo la copia a `datos/originales/wikidata/` si ha ido bien. Si no hay red, avisa en el log y sigue con la copia guardada | El enunciado pide conectar con servicios web y solo leíamos ficheros. La entrada *HTTP* deja el fichero vacío cuando falla, y escribiendo directamente en `originales` una caída de Wikidata nos habría borrado la copia buena. Va en el job para no tocar el `.ktr` del bloque 4, que ya estaba validado | Rares |
 
 ## Repositorio
 
@@ -121,6 +126,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | 05/11/2026 | README centrado en lo que pide el enunciado (resumen, fuentes con licencia, apartados, reproducción, licencia y referencias) | El Apartado 8 puntúa justo eso y da contexto común al grupo | Rares |
 | 06/11/2026 | Acabada la puesta en común, se quitan las carpetas con nombre de `datasets_raw/` y todo se ordena por fuente. Los datos van a `datos/originales/<fuente>/`, las fichas a `fichas/`, los scripts a `scripts/` y los `.ktr` a `pentaho/`. Quién encontró cada fuente queda en `fichas/README.md` | Es la estructura del README desde el principio. Con todo por fuente se encuentra cualquier dato sin saber quién lo subió. Después de mover se validaron otra vez los 14 `.ktr` (73 pasos, sin errores) | Rares |
 | 06/11/2026 | El `.gitignore` deja fuera solo los ficheros de más de 45 MB, uno a uno, en vez de todos los CSV de `datos/originales/` | Con la regla anterior no se habría subido ninguna fuente, y la decisión del 05/11 es subir las de menos de 45 MB | Rares |
+| 27/11/2026 | El README y estas decisiones dejan de mandar a las guías del grupo en PDF. Se quedan en `docs/` como foto de su fecha | Estaban desfasadas. Lo que vale está aquí, en las evidencias de `pentaho/` y en el diccionario de medidas, que se mantienen al día | Rares |
 
 ## Pendiente de decidir en grupo
 

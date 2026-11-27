@@ -43,13 +43,14 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 
 | `.kjb` | Qué hace | Autor |
 |---|---|---|
-| `cargar_todo` | Lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lanza `f3_cargar`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
+| `cargar_todo` | Consulta Wikidata con una entrada *HTTP* (SPARQL) y guarda la respuesta como fuente original. Si no hay red, sigue con la copia guardada. Después lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, copia todo en `staging` con `f3_cargar_staging`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lo carga desde `staging` con `f4_cargar_almacen`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
 
 ## Carga en MySQL (F4)
 
 | `.ktr` | Qué hace | Salida | Autor |
 |---|---|---|---|
-| `f3_cargar` | Lee los cuatro CSV limpios y los copia tal cual en `staging`, carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Se lanza desde el job, que vacía antes el almacén. Cómo prepararlo en [`evidencias/f3.md`](evidencias/f3.md) | `staging` (4 tablas) y `almacen` (3 dimensiones y el hecho, 1.089 filas) | Alejandro, probada entre los cuatro el 20/11 |
+| `f3_cargar_staging` | Lee los 8 CSV (los cuatro limpios en largo, las tres dimensiones y `emprendimiento.csv`) y los copia tal cual en `staging`, vaciando antes cada tabla. Hasta el 27/11 se llamaba `f3_cargar` y también cargaba el almacén | `staging` (8 tablas) | Alejandro, probada entre los cuatro el 20/11 y partida por Rares el 27/11 |
+| `f4_cargar_almacen` | Lee `staging` con cuatro *Table input* y carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Va aparte de `f3` porque dentro de una transformación los pasos arrancan a la vez y podría leer `staging` antes de que esté escrita. Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Cómo prepararlo en [`evidencias/f3.md`](evidencias/f3.md) | `almacen` (3 dimensiones y el hecho, 1.089 filas) | Rares, 27/11 |
 
 ## Comprobación
 
