@@ -13,21 +13,23 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 
 ---
 
-## Dónde estamos (27/11)
+## Dónde estamos (28/11)
 
 **Hecho.**
 - Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado.
 - Diseño lógico y físico en MySQL Workbench (`sql/`), con `staging` y `almacen` y el diccionario de medidas (`docs/diccionario_medidas.md`).
 - **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
+- Apartados 1 y 2 escritos y revisados ([`memoria/`](memoria/)).
+- Guía del Apartado 5 con el modelo de schema.org, la comprobación y el método ([`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf)).
 
-**Lo siguiente, para cerrar los Apartados 1 a 4 antes de las tripletas.**
+**Lo siguiente.**
 
 | # | Qué | Apartado |
 |---|---|---|
-| 1 | Escribir las 4W, los objetivos, los casos de uso y las métricas | A1 |
-| 2 | Ordenar las necesidades de datos (tipo y formato, requisitos de calidad, fuentes elegidas y descartadas) | A2 |
-| 3 | Decidir la licencia y si entra la comunidad autónoma | Grupo |
+| 1 | Rondas 0 y 1 de la guía del A5 (cada uno en su rama `a5-<nombre>`) y llamada el 30/11 para cerrar el contrato | A5 |
+| 2 | Capturas de Spoon del bloque 4 y meter en su evidencia las del bloque 1 | A4 |
+| 3 | Decidir la licencia | Grupo |
 | 4 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo | Grupo |
 
 Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
@@ -86,7 +88,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | Apartado | Peso | Dónde está | Estado |
 |---|---|---|---|
 | 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | [`memoria/apartado-1.md`](memoria/apartado-1.md) | ✅ Revisado por el grupo (PR #18) |
-| 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | 🟡 Borrador, a revisar por el grupo |
+| 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | ✅ Revisado por el grupo (PR #20) |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
 | 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
 | 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf) | 🟡 Modelo y comprobación definidos, falta el programa |
@@ -167,7 +169,7 @@ Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scrip
 | F3 | CSV unificado, entre todos ✅ | 13/11 |
 | **F4** | Trabajo `.kjb` ✅ (19/11), diseño lógico y físico, SQL y carga en MySQL | 13/11 a 20/11 |
 | F5 | Carga dentro del job ✅ (27/11) y cerrar los Apartados 1 a 4 | 20/11 a 01/12 |
-| F6 | Tripletas y visualizaciones | 01/12 a 06/12 |
+| F6 | Tripletas y visualizaciones, por rondas según la guía del A5 | 28/11 a 07/12 |
 | F7 | Memoria y repositorio | 05/12 a 11/12 |
 | | **Entrega** | **11/12** |
 | | Defensa, 30 minutos y hablamos los cuatro (hay que apuntarse con Gustavo) | 11/12 o 18/12 |
