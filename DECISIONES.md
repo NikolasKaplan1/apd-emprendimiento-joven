@@ -129,9 +129,20 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | 06/11/2026 | El `.gitignore` deja fuera solo los ficheros de más de 45 MB, uno a uno, en vez de todos los CSV de `datos/originales/` | Con la regla anterior no se habría subido ninguna fuente, y la decisión del 05/11 es subir las de menos de 45 MB | Rares |
 | 27/11/2026 | El README y estas decisiones dejan de mandar a las guías del grupo en PDF. Se quedan en `docs/` como foto de su fecha | Estaban desfasadas. Lo que vale está aquí, en las evidencias de `pentaho/` y en el diccionario de medidas, que se mantienen al día | Rares |
 
+## Alcance y tripletas con schema.org (27/11)
+
+Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que dijo Gustavo al ver nuestra propuesta. El detalle está en la [guía del A5](docs/guia_a5_27-11.pdf).
+
+| Fecha | Decisión | Por qué | Quién lo decidió |
+|---|---|---|---|
+| 27/11/2026 | La P4 se responde por países, con los 10 y la UE-27. No entra la comunidad autónoma | Las fuentes con comunidades solo traen España y no se pueden comparar con Europa. Pedirían otra dimensión, otra limpieza y otra carga a dos semanas de la entrega | Rares |
+| 27/11/2026 | En el A5 pasamos a tripletas solo el perfil joven (20-29) y 4 medidas (`tasa_autoempleo`, `tea_calculada`, `pobreza_asalariados`, `pobreza_autonomos`) con 3 clases de schema.org, `Country`, `StatisticalVariable` y `Observation`. Salen 1.215 observaciones | Gustavo dijo que no hacía falta pasarlo todo y que bastaban dos o tres clases. Así responden P3, P4 y P5 y la P1 para los jóvenes, y salen las dos visualizaciones del A6. La comparación de P1 con toda la población se queda en el almacén | Rares, con el visto bueno de Gustavo |
+| 27/11/2026 | Las tripletas se generan con Python y `rdflib` leyendo los CSV del repositorio, con la URI base `https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/` | Es lo que usa el profesor en su ejemplo, no necesita claves y se repite con un comando. La URI es un identificador, no una página que se pueda abrir | Rares |
+| 27/11/2026 | Los valores que Eurostat marca como poco fiables pasan a las tripletas con una marca «fiable: false» | Así no se pierde lo que dice la fuente y queda trazable | Rares |
+| 28/11/2026 | Los cuatro hacemos el A5 por separado con la misma comprobación y nos quedamos con la mejor solución, o con lo mejor de cada una | Así todos entendemos el A5 para la defensa y la decisión se toma comparando resultados | Rares, propuesto al grupo en la guía del A5 |
+
 ## Pendiente de decidir en grupo
 
-- Si se añade la comunidad autónoma como dimensión, solo para España.
 - El reparto de los apartados.
 - La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
 
