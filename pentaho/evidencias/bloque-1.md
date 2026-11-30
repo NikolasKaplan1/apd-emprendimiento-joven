@@ -37,6 +37,46 @@ Las líneas rojas son los límites de la T6 (−5,41 y 25,16), los mismos que ca
 
 ![Peso de cada encuestado por año](bloque-1_peso_lineas.png)
 
+## Capturas
+
+Germán ejecutó el `.ktr` entero en Spoon el 27/11. La captura del log de la T6 es de Rares (30/11).
+
+**El `.ktr` entero en Spoon, en tres partes, con todos los pasos acabados sin error.** La primera parte tiene una lectura por año (cada fichero tiene sus columnas en otro orden) y los filtros de la T1 y la T2. La segunda tiene los grupos de edad y las cuatro agrupaciones de la T4, y la validación de la T7. La tercera tiene la T6 y la salida.
+
+![El `.ktr` en Spoon, parte 1](bloque-1/b1_01_lienzo_parte1.png)
+
+![El `.ktr` en Spoon, parte 2](bloque-1/b1_01_lienzo_parte2.png)
+
+![El `.ktr` en Spoon, parte 3](bloque-1/b1_01_lienzo_parte3.png)
+
+**Las filas de cada paso, con 0 errores.** Los 8 ficheros suman 1.342.884 filas y `T1 solo 10 paises` deja 431.300. Después se ve lo que quita cada filtro: 3 filas sin peso (431.297), 13 sin sexo (431.284) y 29.773 fuera de 18-64 (401.511). `T2 peso mayor que 0` no quita ninguna.
+
+![Las filas de cada paso, con 0 errores](bloque-1/b1_02_step_metrics.png)
+
+**El fichero de 2015 tal cual viene.** Los códigos llegan con decimales (`2015.0`, `1.0`) y hay tres columnas de peso (`weight`, `WEIGHT_L` y `WEIGHT_A`), con huecos en `WEIGHT_L`. Por eso se lee todo como texto y solo se queda `weight`.
+
+![El fichero de 2015 tal cual viene](bloque-1/b1_03_preview_csv_2015.png)
+
+**Cómo se reparten las edades (T4).** De 20 a 29 años es `joven` y de 30 a 64 es `adulto`. Las personas de 18 y 19 años quedan como `fuera` y solo cuentan en `todos`.
+
+![Cómo se reparten las edades](bloque-1/b1_04_preview_edad_a_grupo.png)
+
+**Los límites de la T6 en el log.** Con las 75 TEA de los jóvenes, P25 = 6,056 y P75 = 13,699, así que los límites son −5,41 y 25,16 y no hay ningún atípico.
+
+![Los límites de la T6 en el log](bloque-1/b1_05_log_t6_limites.png)
+
+**La TEA de España en el log (T7).** De 2019 a 2022 da 6,149, 5,190, 5,523 y 5,958, que redondeados son los valores de control 6,15, 5,19, 5,52 y 5,96. De 2015 a 2018 da 5,697, 5,234, 6,194 y 6,393.
+
+![La TEA de España en el log, de 2015 a 2018](bloque-1/b1_06_log_t7_tea_espana_parte1.png)
+
+![La TEA de España en el log, de 2019 a 2022](bloque-1/b1_06_log_t7_tea_espana_parte2.png)
+
+![El final del paso de la TEA de España, con 8 filas y 0 errores](bloque-1/b1_06_log_t7_tea_espana_parte3.png)
+
+**El paso a formato largo (T4).** `tea_calculada` y `encuestados` pasan a ser dos filas con la columna `indicador` y su número en `valor`, como piden los criterios comunes.
+
+![El paso a formato largo](bloque-1/b1_07_preview_formato_largo.png)
+
 ## Decisiones del bloque
 
 Se pasan a `DECISIONES.md` al juntar los bloques.
