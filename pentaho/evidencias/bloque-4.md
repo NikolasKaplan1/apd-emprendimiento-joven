@@ -33,3 +33,35 @@ Se pasan a `DECISIONES.md` al juntar los bloques.
 | 12/11/2026 | Límites de atípicos con el percentil de Pentaho (6,25 y 10,20); el script usa el método inclusivo y da 0,575 y 15,975 | Dos métodos de cálculo; con ambos hay 0 atípicos | Alex |
 | 13/11/2026 | `territorio.csv` lleva `nombre_en`, `id_wikidata` y `capital`, sacados de Wikidata en el mismo `.ktr` | Lo pide el diseño (dimensión Territorio) y el A5 necesita el identificador | Grupo (hecho por Rares en la clase del 13/11) |
 | 13/11/2026 | Países Bajos es `Q55` y no `Q29999` | La tabla de referencia sabe que la fuente se equivoca para nuestro caso, y se corrige con un paso visible y no a mano en el CSV | Grupo (hecho por Rares en la clase del 13/11) |
+
+## Capturas
+
+Las hizo Alejandro el 30/11 con el `.ktr` que está en `main`, ejecutado entero en Spoon.
+
+**El `.ktr` entero en Spoon, con todos los pasos acabados sin error.** Arriba va la rama del GEM (T1 a T4 y la T6 a la derecha) y abajo la de Wikidata (T5 y T7), que acaba en `territorio.csv`.
+
+![El `.ktr` entero en Spoon, con todos los pasos acabados sin error](bloque-4/b4_01_lienzo.png)
+
+**Las filas de cada paso, con 0 errores.** El GEM entra con 1.227 filas y `T2 solo 10 paises 2015-2025` deja 108. Wikidata entra con 60 y `T2 solo mis 10 paises` deja 10. `T5 añadir fila EU27` suma la fila 11. `T6 atipicos` escribe 0 filas, porque no hay ningún atípico. `T7 abortar si latitud fuera de rango` no recibe ninguna fila.
+
+![Las filas de cada paso, con 0 errores](bloque-4/b4_02_step_metrics.png)
+
+**El fichero del GEM tal cual viene.** Trae los países en inglés (`Spain`, `Netherlands`), países de fuera de Europa y 18 columnas, de las que solo usamos `economy`, `year` y la TEA. Es lo que arreglan la T1 y la T3.
+
+![El fichero del GEM tal cual viene](bloque-4/b4_03_preview_gem_indicadores.png)
+
+**El fichero de Wikidata tal cual viene.** Se ven los países repetidos (Bosnia y Herzegovina y Letonia salen dos veces), las coordenadas como `Point(longitud latitud)` y los Países Bajos como `Q29999`, «Reino de los Países Bajos». Por eso existen `T3 quitar repetidos`, `T5 sacar longitud y latitud` y los dos pasos `T1 Paises Bajos`.
+
+![El fichero de Wikidata tal cual viene](bloque-4/b4_04_preview_paises_europa.png)
+
+**Los 10 países después de sacar la longitud y la latitud.** Cada `Point(…)` ya está partido en dos números y el código de Eurostat de Grecia es `EL`. Países Bajos sigue siendo `Q29999`, porque aún no ha pasado por la corrección.
+
+![Los 10 países después de sacar la longitud y la latitud](bloque-4/b4_05_preview_latitud_longitud.png)
+
+**Los límites de la T6.** Con los 108 valores, P25 = 6,25 y P75 = 10,2, el RIC es 3,95 y los límites son 0,325 y 16,125. El mínimo (1,6) y el máximo (14,2) quedan dentro, así que no hay atípicos.
+
+![Los límites de la T6](bloque-4/b4_06_preview_t6_limites.png)
+
+**`territorio.csv` antes de guardarse.** Salen las 11 filas. Países Bajos ya es `Q55` y «Netherlands». La fila de la UE-27 va sin coordenadas ni capital y con `es_agregado` = `si`.
+
+![`territorio.csv` antes de guardarse](bloque-4/b4_07_preview_territorio.png)
