@@ -1,6 +1,6 @@
 # Job · `cargar_todo.kjb`, el trabajo que lanza todo el Apartado 4
 
-**Quién lo hace.** Rares, el 19/11/2026 en la rama `job-a4` (limpiezas y unificación), y el 27/11/2026 en la rama `cerrar-a4` (vaciar el almacén, la carga, el paso por `staging` y la consulta a Wikidata).
+**Cuándo.** El 19/11/2026 en la rama `job-a4` (limpiezas y unificación), y el 27/11/2026 en la rama `cerrar-a4` (vaciar el almacén, la carga, el paso por `staging` y la consulta a Wikidata).
 
 ## Qué hace
 
@@ -97,7 +97,7 @@ Las capturas `job_01` y `job_02` son las del 19/11, antes de añadir la carga, y
 
 Hasta ahora la tabla de países de Wikidata se bajaba con un script de bash, fuera de Pentaho. El enunciado pide que Pentaho se conecte con BD, ficheros y servicios web, y solo leíamos ficheros. Ahora la consulta la hace el job.
 
-**Por qué en el job y no dentro de `f1_limpiar_gem_pais_territorio`.** Así no tocamos una transformación ya validada, que es de Alejandro, y la consulta se hace una vez al principio, antes de que nadie lea el fichero.
+**Por qué en el job y no dentro de `f1_limpiar_gem_pais_territorio`.** Así no tocamos una transformación ya validada, y la consulta se hace una vez al principio, antes de que nadie lea el fichero.
 
 **Problemas que encontramos al probarlo.**
 

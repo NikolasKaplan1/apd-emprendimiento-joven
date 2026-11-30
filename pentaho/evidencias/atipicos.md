@@ -1,6 +1,6 @@
 # Atípicos con varias variables · Isolation Forest, LOF y DBSCAN
 
-**Quién lo hace.** Germán, del 19/11 al 20/11/2026, en la rama `atipicos`. Revisado en grupo el 20/11.
+**Cuándo.** Del 19/11 al 20/11/2026, en la rama `atipicos`, y revisado en grupo el 20/11.
 **Parte de.** Apartado 4, puntos 7 y 8 de la guía del grupo. Completa la T6 de los cuatro bloques.
 **Script.** [`scripts/atipicos_varias_variables.py`](../../scripts/atipicos_varias_variables.py). Todas las salidas están en [`atipicos/`](atipicos/).
 
@@ -8,7 +8,7 @@
 
 La T6 de cada bloque busca atípicos con la regla de 1,5 × RIC, que mira **una variable cada vez**, y con ella ningún bloque tiene atípicos. Un país-año puede ser normal en cada medida por separado y raro en la combinación (por ejemplo, mucha gente emprendiendo y a la vez muy poca pobreza entre los autónomos). Para eso están los algoritmos del Tema 6 (D11, D16-D19), que miran **varias variables a la vez**.
 
-La profesora lo dejó como **opcional** el 13/11 («con lo que habéis hecho ya cumplís»). Se hace en Python porque Pentaho no tiene estos algoritmos.
+Después de comentarlo con la profesora Pilar el 13/11, quedó como **opcional**, porque con lo que ya teníamos se cumplía. Se hace en Python porque Pentaho no tiene estos algoritmos.
 
 ## 2. Datos
 
@@ -108,7 +108,7 @@ Los tipos son los de clase (Tema 6, D8). Ningún dato del hecho se borra ni se c
 | PL 2022 | 3 | **Extraordinario sin explicación** | Muestra grande y dato fiable. No es error. La inflación de 2022 podría explicar la subida de la pobreza, pero es una hipótesis sin fuente | Se mantiene. Lo que se concluya de la pobreza de autónomos se comprueba **con y sin** PL 2022, como pide clase para este tipo |
 | SK 2019, SK 2020 | 1 y 2 | **Grupo con un patrón distinto** | Eslovaquia 2018-2020, TEA alta con pobreza baja. Cada valor por separado está dentro de los límites de la T6 | Se mantienen. Se analiza Eslovaquia como grupo y se avisa de que sus muestras son pequeñas |
 | SK 2016, SK 2017 | 1 (solo DBSCAN) | **Grupo con un patrón distinto** | La misma serie de Eslovaquia, ahora con TEA baja. Desaparecen con `eps=1.2` | Se mantienen. Van con el grupo de Eslovaquia |
-| PL 2015, PL 2016 | 1 y 2 | **Extraordinario sin explicación** | Unos 330 encuestados, frente a más de 1.100 desde 2017. Germán lo planteó como posible error por la muestra, pero un error no se puede demostrar con estos datos | Se mantienen. Se avisa de la muestra pequeña y se comprueba con y sin estos dos años |
+| PL 2015, PL 2016 | 1 y 2 | **Extraordinario sin explicación** | Unos 330 encuestados, frente a más de 1.100 desde 2017. Lo planteamos como posible error por la muestra, pero un error no se puede demostrar con estos datos | Se mantienen. Se avisa de la muestra pequeña y se comprueba con y sin estos dos años |
 | DE 2015 | 1 (solo LOF) | **Error** (dato poco fiable de la fuente) | Su pobreza de autónomos lleva la bandera `u` de Eurostat y casi duplica la del año siguiente | Ya está marcado con `pobreza_autonomos_fiable = no` en el hecho. No se usa para sacar conclusiones |
 | GR 2020 | 1 (solo DBSCAN) | **Acontecimiento extraordinario real** | Pico de un año que vuelve a su nivel en 2021. Coincide con 2020, pero que sea por la covid es una hipótesis sin fuente | Se mantiene, porque es relevante para la pregunta del trabajo |
 
@@ -134,12 +134,12 @@ Escribe en `pentaho/evidencias/atipicos/` los cinco gráficos, `atipicos_varias_
 
 ## 8. Decisiones
 
-| Fecha | Decisión | Alternativas | Por qué | Quién |
-|---|---|---|---|---|
-| 19/11/2026 | Una fila por país y año de los jóvenes (`sexo = total`), 2015-2022, con TEA calculada, tasa de autoempleo y pobreza de autónomos escaladas con Z-score | Analizar a las personas del bloque 1 | Responde a la pregunta del trabajo y usa una medida de cada fuente | Germán |
-| 19/11/2026 | Las filas con algún vacío se quitan y no se rellenan (quedan 70 de 88) | Rellenar con la media | Es la regla de todo el trabajo. Un valor inventado podría crear o tapar un atípico | Germán |
-| 19/11/2026 | DBSCAN con `eps=1.15` en vez del 0,5 de clase, elegido con el gráfico k-distancia | `eps=0.5` | Con 0,5 sale como ruido el 93 % de las filas | Germán |
-| 20/11/2026 | LOF con el `n_neighbors=20` de clase en vez de 10 | `n_neighbors=10` | 10 no tenía un motivo escrito y 20 es el de clase. El núcleo (PL 2022, PL 2016 y SK 2020) no cambia, PL 2015 pasa de dos métodos a uno y aparece DE 2015 | Grupo |
-| 20/11/2026 | Solo se dan por firmes las marcas de dos o tres métodos, y el script guarda la sensibilidad a los parámetros | Dar por buena cualquier marca | Con 70 filas, las marcas de un solo método cambian con el ajuste | Grupo |
-| 20/11/2026 | Cada marca se clasifica con los cuatro tipos de clase (D8) y ningún dato del hecho se borra ni se corrige | Quitar los atípicos | Es lo que pide clase. Primero se investiga el origen y después se decide | Germán, revisado en grupo |
-| 20/11/2026 | Script en `scripts/` y salidas en `pentaho/evidencias/atipicos/`, que el script encuentra desde la raíz del repositorio | Carpeta `atipicos/` en la raíz | Es el orden del repositorio desde el 06/11, y el script funciona desde cualquier carpeta | Grupo |
+| Fecha | Decisión | Alternativas | Por qué |
+|---|---|---|---|
+| 19/11/2026 | Una fila por país y año de los jóvenes (`sexo = total`), 2015-2022, con TEA calculada, tasa de autoempleo y pobreza de autónomos escaladas con Z-score | Analizar a las personas del bloque 1 | Responde a la pregunta del trabajo y usa una medida de cada fuente |
+| 19/11/2026 | Las filas con algún vacío se quitan y no se rellenan (quedan 70 de 88) | Rellenar con la media | Es la regla de todo el trabajo. Un valor inventado podría crear o tapar un atípico |
+| 19/11/2026 | DBSCAN con `eps=1.15` en vez del 0,5 de clase, elegido con el gráfico k-distancia | `eps=0.5` | Con 0,5 sale como ruido el 93 % de las filas |
+| 20/11/2026 | LOF con el `n_neighbors=20` de clase en vez de 10 | `n_neighbors=10` | 10 no tenía un motivo escrito y 20 es el de clase. El núcleo (PL 2022, PL 2016 y SK 2020) no cambia, PL 2015 pasa de dos métodos a uno y aparece DE 2015 |
+| 20/11/2026 | Solo se dan por firmes las marcas de dos o tres métodos, y el script guarda la sensibilidad a los parámetros | Dar por buena cualquier marca | Con 70 filas, las marcas de un solo método cambian con el ajuste |
+| 20/11/2026 | Cada marca se clasifica con los cuatro tipos de clase (D8) y ningún dato del hecho se borra ni se corrige | Quitar los atípicos | Es lo que pide clase. Primero se investiga el origen y después se decide |
+| 20/11/2026 | Script en `scripts/` y salidas en `pentaho/evidencias/atipicos/`, que el script encuentra desde la raíz del repositorio | Carpeta `atipicos/` en la raíz | Es el orden del repositorio desde el 06/11, y el script funciona desde cualquier carpeta |

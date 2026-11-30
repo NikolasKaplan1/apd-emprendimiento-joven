@@ -18,14 +18,14 @@ Las celdas sin dato se dejan vacías (NULL). Nunca se rellenan con 0 ni con medi
 
 | Medida | Qué mide | Unidad | Fuente | Bloque | Celdas con dato (de 1.089) | Motivo de los huecos |
 |---|---|---|---|---|---|---|
-| `tea_calculada` | TEA calculada por nosotros desde cada persona encuestada, ponderada: Σ(peso × TEA) ÷ Σ(peso) × 100 | % de adultos | GEM, microdatos por persona | 1 · Germán | 675 | Encuesta por persona solo hasta 2022; no hay EU27; Luxemburgo sin edad desde 2018 |
-| `encuestados` | Número de personas encuestadas (con peso, sexo y edad válidos) detrás de cada TEA calculada | personas | GEM, microdatos por persona | 1 · Germán | 675 | Los mismos que `tea_calculada` |
-| `pobreza_asalariados` | % de asalariados ocupados cuya renta equivalente del hogar está por debajo del 60 % de la mediana de su país | % | Eurostat `ilc_iw01` | 2 · Nikolas | 726 | `ilc_iw01` no tiene el grupo adulto (30-64) |
-| `pobreza_autonomos` | Lo mismo para autónomos | % | Eurostat `ilc_iw01` | 2 · Nikolas | 632 | Sin grupo adulto y 94 valores que Eurostat no publica |
-| `autonomos_miles` | Número de autónomos | miles de personas | Eurostat `yth_empl_040` (joven) y `lfsa_egaps` (adulto y todos) | 3 · Rares | 1.069 | 20 valores que Eurostat no publica (Luxemburgo) |
-| `ocupados_miles` | Número de personas ocupadas | miles de personas | Eurostat `lfsa_egaps` | 3 · Rares | 1.089 | — |
-| `tasa_autoempleo` | Autónomos ÷ ocupados × 100, redondeada a 2 decimales | % | Derivada de las dos anteriores | 3 · Rares | 1.069 | Los mismos que `autonomos_miles` |
-| `tea_publicada` | TEA oficial publicada por el GEM | % (un decimal) | GEM, indicadores por país (`gem_indicadores_2001_2025.csv`) | 4 · Alejandro | 108 | Solo existe para sexo total y grupo todos; no hay Países Bajos 2024 ni Grecia 2025 |
+| `tea_calculada` | TEA calculada por nosotros desde cada persona encuestada, ponderada: Σ(peso × TEA) ÷ Σ(peso) × 100 | % de adultos | GEM, microdatos por persona | 1 | 675 | Encuesta por persona solo hasta 2022; no hay EU27; Luxemburgo sin edad desde 2018 |
+| `encuestados` | Número de personas encuestadas (con peso, sexo y edad válidos) detrás de cada TEA calculada | personas | GEM, microdatos por persona | 1 | 675 | Los mismos que `tea_calculada` |
+| `pobreza_asalariados` | % de asalariados ocupados cuya renta equivalente del hogar está por debajo del 60 % de la mediana de su país | % | Eurostat `ilc_iw01` | 2 | 726 | `ilc_iw01` no tiene el grupo adulto (30-64) |
+| `pobreza_autonomos` | Lo mismo para autónomos | % | Eurostat `ilc_iw01` | 2 | 632 | Sin grupo adulto y 94 valores que Eurostat no publica |
+| `autonomos_miles` | Número de autónomos | miles de personas | Eurostat `yth_empl_040` (joven) y `lfsa_egaps` (adulto y todos) | 3 | 1.069 | 20 valores que Eurostat no publica (Luxemburgo) |
+| `ocupados_miles` | Número de personas ocupadas | miles de personas | Eurostat `lfsa_egaps` | 3 | 1.089 | — |
+| `tasa_autoempleo` | Autónomos ÷ ocupados × 100, redondeada a 2 decimales | % | Derivada de las dos anteriores | 3 | 1.069 | Los mismos que `autonomos_miles` |
+| `tea_publicada` | TEA oficial publicada por el GEM | % (un decimal) | GEM, indicadores por país (`gem_indicadores_2001_2025.csv`) | 4 | 108 | Solo existe para sexo total y grupo todos; no hay Países Bajos 2024 ni Grecia 2025 |
 
 ## Edad real de cada grupo
 

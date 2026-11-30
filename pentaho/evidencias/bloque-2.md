@@ -1,7 +1,5 @@
 # Bloque 2 · Riesgo de pobreza, Tiempo y Perfil
 
-**Quién lo hace.** Nikolas
-
 Entrada: `datos/originales/eurostat/ilc_iw01.csv` (47.304 filas, 12 columnas). Transformación: `pentaho/f1_limpiar_pobreza.ktr`. Salidas: `datos/limpios/pobreza.csv` (1.452 filas, 11 columnas), `datos/limpios/tiempo.csv` (11 filas) y `datos/limpios/perfil.csv` (9 filas).
 
 `ilc_iw01` es el porcentaje de trabajadores en riesgo de pobreza. Nos quedamos con los asalariados (`SAL`) y los autónomos (`NSAL`), los dos tramos de edad que usa el grupo (20-29 y 18-64) y nuestros 10 países más la UE, de 2015 a 2025. Salen 11 territorios × 11 años × 3 sexos × 2 tramos × 2 indicadores = 1.452 filas.
@@ -35,32 +33,32 @@ Son dos tablas pequeñas que comparten todos los bloques. Se hacen a mano con Da
 - `tiempo.csv`: cada año de 2015 a 2025 con su periodo: `antes_covid` (2015-2019), `covid` (2020-2021) y `despues_covid` (2022-2025).
 - `perfil.csv`: las 9 combinaciones de sexo (hombre, mujer, total) y grupo de edad (joven 20-29, adulto 30-64, todos 18-64), con la edad mínima y la máxima. La columna `nota_edad` avisa en las filas de `todos` de que no todas las fuentes usan la misma edad. El GEM e `ilc_iw01` usan 18-64, y `lfsa_egaps` (bloque 3) usa 20-64 porque no tiene el tramo 18-64.
 
-## Problemas que me encontré y cómo los resolví
+## Problemas que nos encontramos y cómo los resolvimos
 
-| Problema | Por qué pasaba | Cómo lo resolví |
+| Problema | Por qué pasaba | Cómo lo resolvimos |
 |---|---|---|
-| Al leer el CSV, los textos salían cortados (`mujer` salía como `m`) | Al darle a *Get Fields*, Pentaho pone a cada campo un *Length* según las primeras filas | En `Leer ilc_iw01` dejé vacío el *Length* de todos los campos |
-| En `T6-limites` los límites salían mucho más grandes de lo normal | Con el Mac en español, Pentaho lee la constante `1.5` como 15 | Calculo el margen como 3 × RIC ÷ 2, que da lo mismo y no lleva decimales |
-| El `.ktr` leía `ilc_iw01.csv` con la ruta de mi ordenador, así que en el de los demás no lo encontraría | Al elegir el fichero con *Browse*, Spoon guarda la ruta completa | La cambié a `${Internal.Entry.Current.Directory}/../datos/originales/eurostat/ilc_iw01.csv`, como en los otros `.ktr`. Al ejecutarlo otra vez, `pobreza.csv` sale exactamente igual |
+| Al leer el CSV, los textos salían cortados (`mujer` salía como `m`) | Al darle a *Get Fields*, Pentaho pone a cada campo un *Length* según las primeras filas | En `Leer ilc_iw01` dejamos vacío el *Length* de todos los campos |
+| En `T6-limites` los límites salían mucho más grandes de lo normal | Con el Mac en español, Pentaho lee la constante `1.5` como 15 | Calculamos el margen como 3 × RIC ÷ 2, que da lo mismo y no lleva decimales |
+| El `.ktr` leía `ilc_iw01.csv` con la ruta de un ordenador, así que en el de los demás no lo encontraría | Al elegir el fichero con *Browse*, Spoon guarda la ruta completa | La cambiamos a `${Internal.Entry.Current.Directory}/../datos/originales/eurostat/ilc_iw01.csv`, como en los otros `.ktr`. Al ejecutarlo otra vez, `pobreza.csv` sale exactamente igual |
 
 ## Cómo comprobarlo
 
-Desde la raíz del repositorio, `python3 scripts/validar_ktr.py f1_limpiar_pobreza.ktr` ejecuta el `.ktr` y da TODO CUADRA (con la versión del script que arregló Rares para los pasos que reciben 0 filas, como `T7 fuera de rango`). Las salidas siguen el orden de columnas de C11 y van ordenadas por país, año, sexo, grupo de edad e indicador (C14).
+Desde la raíz del repositorio, `python3 scripts/validar_ktr.py f1_limpiar_pobreza.ktr` ejecuta el `.ktr` y da TODO CUADRA (con la versión del script ya arreglada para los pasos que reciben 0 filas, como `T7 fuera de rango`). Las salidas siguen el orden de columnas de C11 y van ordenadas por país, año, sexo, grupo de edad e indicador (C14).
 
 ## Decisiones del bloque
 
 Se pasan a `DECISIONES.md` al juntar los bloques.
 
-| Fecha | Decisión | Por qué | Quién |
-|---|---|---|---|
-| 10/11/2026 | `bu` también cuenta como no fiable | Lleva la `u`, igual que `u` | Nikolas |
-| 10/11/2026 | La bajada de España en 2025 no es un atípico | Está dentro de los límites de la caja | Nikolas |
-| 10/11/2026 | En `pobreza.csv` no hay grupo adulto | `ilc_iw01` no tiene el tramo 30-64. En `perfil.csv` sí está, porque lo usan otros bloques | Nikolas |
-| 10/11/2026 | `tiempo.csv` y `perfil.csv` se hacen con Data grid | Son tablas pequeñas y fijas | Nikolas |
-| 10/11/2026 | En `T6-limites` el margen se calcula como 3 × RIC ÷ 2 | Con el Mac en español, Pentaho lee la constante `1.5` como 15. El resultado es el mismo | Nikolas |
-| 13/11/2026 | El `.ktr` lee y escribe con `${Internal.Entry.Current.Directory}` | Así funciona en el ordenador de cualquiera del grupo | Nikolas |
-| 13/11/2026 | Los límites de la T6 se calculan solo con `sexo = total` | Es la regla común de los cuatro bloques. Si se mezclan los tres sexos, la caja junta tres poblaciones distintas, y las diferencias reales entre hombres y mujeres pueden parecer atípicos. `total` es además el dato que se compara entre países. El resultado no cambia, 0 atípicos | Grupo (propuesto por Rares) |
-| 13/11/2026 | `perfil.csv` lleva la columna `nota_edad` en las filas de `todos` | Perfil es una dimensión común a todas las medidas. Si una fuente usa otra edad, la dimensión tiene que decirlo y no esconderlo | Grupo (propuesto por Rares) |
+| Fecha | Decisión | Por qué |
+|---|---|---|
+| 10/11/2026 | `bu` también cuenta como no fiable | Lleva la `u`, igual que `u` |
+| 10/11/2026 | La bajada de España en 2025 no es un atípico | Está dentro de los límites de la caja |
+| 10/11/2026 | En `pobreza.csv` no hay grupo adulto | `ilc_iw01` no tiene el tramo 30-64. En `perfil.csv` sí está, porque lo usan otros bloques |
+| 10/11/2026 | `tiempo.csv` y `perfil.csv` se hacen con Data grid | Son tablas pequeñas y fijas |
+| 10/11/2026 | En `T6-limites` el margen se calcula como 3 × RIC ÷ 2 | Con el Mac en español, Pentaho lee la constante `1.5` como 15. El resultado es el mismo |
+| 13/11/2026 | El `.ktr` lee y escribe con `${Internal.Entry.Current.Directory}` | Así funciona en el ordenador de cualquiera del grupo |
+| 13/11/2026 | Los límites de la T6 se calculan solo con `sexo = total` | Es la regla común de los cuatro bloques. Si se mezclan los tres sexos, la caja junta tres poblaciones distintas, y las diferencias reales entre hombres y mujeres pueden parecer atípicos. `total` es además el dato que se compara entre países. El resultado no cambia, 0 atípicos |
+| 13/11/2026 | `perfil.csv` lleva la columna `nota_edad` en las filas de `todos` | Perfil es una dimensión común a todas las medidas. Si una fuente usa otra edad, la dimensión tiene que decirlo y no esconderlo |
 
 ## Capturas
 

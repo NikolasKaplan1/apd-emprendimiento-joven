@@ -4,19 +4,19 @@ Todo lo que hemos reunido en la exploración (F0), tal cual lo dan las fuentes y
 
 ## Índice
 
-| Fuente | Carpeta en `datos/originales/` | Ficha | Cómo se consigue | La encontró |
-|---|---|---|---|---|
-| GEM, encuesta a adultos (APS), por persona, UE 2019-2022 | `gem_aps_persona_ue/` | [gem_aps](gem_aps.md) | `.sav` del GEM pasado a CSV con `scripts/gem_sav_a_csv.py` | Rares |
-| GEM, encuesta a adultos (APS), por persona, mundo 2015-2022 | `gem_aps_persona_mundo/` | [gem_aps](gem_aps.md) | CSV descargados a mano del GEM | Germán |
-| GEM, encuesta a adultos (APS), por país | `gem_aps_pais/`, `gem_indicadores_pais/` | [gem_aps](gem_aps.md) | Descarga a mano del GEM | Rares |
-| GEM, encuesta a expertos (NES) | `gem_nes/` | [gem_nes](gem_nes.md) | `scripts/descargar_gem_nes.sh` | Rares |
-| Eurostat | `eurostat/` | [eurostat](eurostat.md) | `scripts/descargar_eurostat.sh` | Rares |
-| INE | `ine/` | [ine](ine.md) | `scripts/descargar_ine.sh` | Rares |
-| Ministerio de Trabajo | `ministerio_trabajo/` | [ministerio_trabajo](ministerio_trabajo.md) | `scripts/descargar_ministerio_autonomos.sh` | Rares |
-| Seguridad Social | `seguridad_social/` | [seguridad_social](seguridad_social.md) | `scripts/descargar_seguridad_social.sh` | Rares |
-| Banco Mundial | `banco_mundial/` | [banco_mundial](banco_mundial.md) | `scripts/descargar_banco_mundial.sh` | Rares |
-| OCDE | `ocde/` | [ocde](ocde.md) | `scripts/descargar_ocde.sh` | Rares |
-| Wikidata | `wikidata/` | [wikidata](wikidata.md) | `scripts/descargar_wikidata_paises.sh` | Rares |
+| Fuente | Carpeta en `datos/originales/` | Ficha | Cómo se consigue |
+|---|---|---|---|
+| GEM, encuesta a adultos (APS), por persona, UE 2019-2022 | `gem_aps_persona_ue/` | [gem_aps](gem_aps.md) | `.sav` del GEM pasado a CSV con `scripts/gem_sav_a_csv.py` |
+| GEM, encuesta a adultos (APS), por persona, mundo 2015-2022 | `gem_aps_persona_mundo/` | [gem_aps](gem_aps.md) | CSV descargados a mano del GEM |
+| GEM, encuesta a adultos (APS), por país | `gem_aps_pais/`, `gem_indicadores_pais/` | [gem_aps](gem_aps.md) | Descarga a mano del GEM |
+| GEM, encuesta a expertos (NES) | `gem_nes/` | [gem_nes](gem_nes.md) | `scripts/descargar_gem_nes.sh` |
+| Eurostat | `eurostat/` | [eurostat](eurostat.md) | `scripts/descargar_eurostat.sh` |
+| INE | `ine/` | [ine](ine.md) | `scripts/descargar_ine.sh` |
+| Ministerio de Trabajo | `ministerio_trabajo/` | [ministerio_trabajo](ministerio_trabajo.md) | `scripts/descargar_ministerio_autonomos.sh` |
+| Seguridad Social | `seguridad_social/` | [seguridad_social](seguridad_social.md) | `scripts/descargar_seguridad_social.sh` |
+| Banco Mundial | `banco_mundial/` | [banco_mundial](banco_mundial.md) | `scripts/descargar_banco_mundial.sh` |
+| OCDE | `ocde/` | [ocde](ocde.md) | `scripts/descargar_ocde.sh` |
+| Wikidata | `wikidata/` | [wikidata](wikidata.md) | `scripts/descargar_wikidata_paises.sh` |
 
 Los scripts se lanzan **desde la raíz del repositorio** (por ejemplo, `bash scripts/descargar_ine.sh`).
 

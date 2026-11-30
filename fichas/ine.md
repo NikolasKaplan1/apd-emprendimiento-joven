@@ -20,7 +20,7 @@ Se descarga con `scripts/descargar_ine.sh`, en el CSV de JAXI de cada tabla (`ht
 | `dirce_empresas_antiguedad_estrato_3953` | DIRCE. Empresas por antigüedad | 2013-2025 |
 | `dirce_persona_fisica_sexo_estrato_30156` | DIRCE. Empresas de persona física por sexo | 2019-2025 |
 
-**Para qué nos sirve.** Es el detalle de España. Las tablas de sábados, domingos y noches miden **cuánto le cuesta en vida** a un autónomo joven, y el salario por edad es con lo que se compara. La antigüedad de las empresas sirve para la supervivencia (P2) y el capital social lo pidió el profesor.
+**Para qué nos sirve.** Es el detalle de España. Las tablas de sábados, domingos y noches miden **cuánto le cuesta en vida** a un autónomo joven, y el salario por edad es con lo que se compara. La antigüedad de las empresas sirve para la supervivencia (P2) y el capital social nos lo recomendó el profesor al comentarle el proyecto.
 
 ## Problemas ya vistos (para el Apartado 4)
 

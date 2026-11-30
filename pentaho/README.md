@@ -26,31 +26,31 @@ Un `.ktr` por fuente, con un paso de lectura por fichero, para abrir cualquier d
 
 Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un CSV en `datos/limpios/` con el formato largo común. Lo que hace cada paso, las filas antes y después y las decisiones están en [`evidencias/`](EVIDENCIAS.md).
 
-| `.ktr` | Qué hace | Salida | Autor |
-|---|---|---|---|
-| `f1_limpiar_gem_persona` | Bloque 1. TEA calculada y encuestados de 2015 a 2022, de los ocho CSV del GEM por persona (`gem_aps_persona_mundo/`). Lee cada año en su propia rama, filtra los 10 países y las edades de 18 a 64, calcula la TEA ponderada con cuatro agrupaciones, marca los atípicos y valida con un *Data validator* contra `territorio.csv`. El parámetro `DATA_DIR` apunta a la carpeta de los CSV | `gem_persona.csv` (1.350 filas) | Germán |
-| `f1_limpiar_pobreza` | Bloque 2. Riesgo de pobreza de asalariados y autónomos de 2015 a 2025, de `ilc_iw01`, con los grupos joven (20-29) y todos (18-64). Crea también las dimensiones Tiempo y Perfil con *Data grid* | `pobreza.csv` (1.452 filas), `tiempo.csv` (11) y `perfil.csv` (9) | Nikolas |
-| `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) | Rares |
-| `f1_limpiar_gem_pais_territorio` | Bloque 4. TEA publicada por el GEM de 2015 a 2025 y dimensión Territorio, enriquecida con Wikidata (coordenadas, nombre en inglés, capital e identificador) | `gem_pais.csv` (108 filas) y `territorio.csv` (11) | Alejandro |
+| `.ktr` | Qué hace | Salida |
+|---|---|---|
+| `f1_limpiar_gem_persona` | Bloque 1. TEA calculada y encuestados de 2015 a 2022, de los ocho CSV del GEM por persona (`gem_aps_persona_mundo/`). Lee cada año en su propia rama, filtra los 10 países y las edades de 18 a 64, calcula la TEA ponderada con cuatro agrupaciones, marca los atípicos y valida con un *Data validator* contra `territorio.csv`. El parámetro `DATA_DIR` apunta a la carpeta de los CSV | `gem_persona.csv` (1.350 filas) |
+| `f1_limpiar_pobreza` | Bloque 2. Riesgo de pobreza de asalariados y autónomos de 2015 a 2025, de `ilc_iw01`, con los grupos joven (20-29) y todos (18-64). Crea también las dimensiones Tiempo y Perfil con *Data grid* | `pobreza.csv` (1.452 filas), `tiempo.csv` (11) y `perfil.csv` (9) |
+| `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) |
+| `f1_limpiar_gem_pais_territorio` | Bloque 4. TEA publicada por el GEM de 2015 a 2025 y dimensión Territorio, enriquecida con Wikidata (coordenadas, nombre en inglés, capital e identificador) | `gem_pais.csv` (108 filas) y `territorio.csv` (11) |
 
 ## Unificación (F3)
 
-| `.ktr` | Qué hace | Salida | Autor |
-|---|---|---|---|
-| `f2_unificar` | Lee los cuatro CSV limpios, los une, ordena por celda (`pais`, `anio`, `sexo`, `grupo_edad`) y pasa los indicadores a columnas con *Row denormaliser*, con una columna `_fiable` para cada medida de Eurostat. Quita las columnas que solo tienen sentido por valor (`tramo_edad`, `unidad`, `fuente`, `nota`), que se guardan en `staging`. La T7 cuenta las celdas con dato de cada medida y compara la TEA calculada con la publicada (67 de 75 a menos de una décima) | `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas) | Los cuatro, en clase el 13/11 |
+| `.ktr` | Qué hace | Salida |
+|---|---|---|
+| `f2_unificar` | Lee los cuatro CSV limpios, los une, ordena por celda (`pais`, `anio`, `sexo`, `grupo_edad`) y pasa los indicadores a columnas con *Row denormaliser*, con una columna `_fiable` para cada medida de Eurostat. Quita las columnas que solo tienen sentido por valor (`tramo_edad`, `unidad`, `fuente`, `nota`), que se guardan en `staging`. La T7 cuenta las celdas con dato de cada medida y compara la TEA calculada con la publicada (67 de 75 a menos de una décima) | `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas) |
 
 ## Trabajo (`.kjb`)
 
-| `.kjb` | Qué hace | Autor |
-|---|---|---|
-| `cargar_todo` | Consulta Wikidata con una entrada *HTTP* (SPARQL) y guarda la respuesta como fuente original. Si no hay red, sigue con la copia guardada. Después lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, copia todo en `staging` con `f3_cargar_staging`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lo carga desde `staging` con `f4_cargar_almacen`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) | Rares |
+| `.kjb` | Qué hace |
+|---|---|
+| `cargar_todo` | Consulta Wikidata con una entrada *HTTP* (SPARQL) y guarda la respuesta como fuente original. Si no hay red, sigue con la copia guardada. Después lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, copia todo en `staging` con `f3_cargar_staging`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lo carga desde `staging` con `f4_cargar_almacen`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) |
 
 ## Carga en MySQL (F4)
 
-| `.ktr` | Qué hace | Salida | Autor |
-|---|---|---|---|
-| `f3_cargar_staging` | Lee los 8 CSV (los cuatro limpios en largo, las tres dimensiones y `emprendimiento.csv`) y los copia tal cual en `staging`, vaciando antes cada tabla. Hasta el 27/11 se llamaba `f3_cargar` y también cargaba el almacén | `staging` (8 tablas) | Alejandro, probada entre los cuatro el 20/11 y partida por Rares el 27/11 |
-| `f4_cargar_almacen` | Lee `staging` con cuatro *Table input* y carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Va aparte de `f3` porque dentro de una transformación los pasos arrancan a la vez y podría leer `staging` antes de que esté escrita. Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Cómo prepararlo en [`evidencias/f3.md`](evidencias/f3.md) | `almacen` (3 dimensiones y el hecho, 1.089 filas) | Rares, 27/11 |
+| `.ktr` | Qué hace | Salida |
+|---|---|---|
+| `f3_cargar_staging` | Lee los 8 CSV (los cuatro limpios en largo, las tres dimensiones y `emprendimiento.csv`) y los copia tal cual en `staging`, vaciando antes cada tabla. Hasta el 27/11 se llamaba `f3_cargar` y también cargaba el almacén | `staging` (8 tablas) |
+| `f4_cargar_almacen` | Lee `staging` con cuatro *Table input* y carga las tres dimensiones en `almacen` y, cuando terminan, el hecho (*Block this step until steps finish*). Va aparte de `f3` porque dentro de una transformación los pasos arrancan a la vez y podría leer `staging` antes de que esté escrita. Conexiones y nombres de tabla con variables, y la contraseña en `kettle.properties` de cada ordenador. Cómo prepararlo en [`evidencias/f3.md`](evidencias/f3.md) | `almacen` (3 dimensiones y el hecho, 1.089 filas) |
 
 ## Comprobación
 

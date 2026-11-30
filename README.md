@@ -140,9 +140,20 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 
+## Reparto del trabajo
+
+| Persona | Bloque de limpieza |
+|---|---|
+| Germán Hurtado Rodríguez | Bloque 1 (GEM por persona) |
+| Nikolas Moses Kaplan | Bloque 2 (riesgo de pobreza, Tiempo y Perfil) |
+| Rares Andrei Mocanu | Bloque 3 (autoempleo) |
+| Alejandro Párraga Sánchez | Bloque 4 (GEM por país y Territorio) |
+
+Lo demás lo hicimos entre los cuatro. Eso incluye la exploración de fuentes, el diseño conceptual, lógico y físico, la unificación (`f2_unificar`), el trabajo `.kjb`, la carga en MySQL, el diccionario de medidas, el análisis de atípicos y la memoria. Las decisiones están en [`DECISIONES.md`](DECISIONES.md).
+
 ## Cómo trabajamos
 
-- **Exploración (F0).** Cada uno subió lo suyo a una carpeta con su nombre y el 06/11 se juntó todo por fuente. Quién encontró cada fuente está en [`fichas/README.md`](fichas/README.md).
+- **Exploración (F0).** Cada uno subió lo suyo a una carpeta con su nombre y el 06/11 se juntó todo por fuente. Las fuentes y sus fichas están en [`fichas/README.md`](fichas/README.md).
 - **Desde F1.** Nadie sube directo a `main`. Cada tarea va en su rama y entra por *pull request* revisada por otro compañero.
 - Cada decisión importante va a [`DECISIONES.md`](DECISIONES.md).
 - Sin contraseñas ni ficheros de más de 50 MB. GitHub rechaza los de más de 100 MB.
