@@ -87,12 +87,12 @@ Con el análisis anterior, la v1 integra **seis conjuntos de datos** de tres fue
 
 | Conjunto | Fuente | Qué sacamos | Filas de origen | Filas limpias | Bloque |
 |---|---|---|---|---|---|
-| GEM APS por persona, 2015-2022 (8 ficheros) | GEM | TEA calculada desde cada encuestado, con sus pesos, y número de encuestados | 1.342.884 | 1.350 (`gem_persona.csv`) | 1 · Germán |
-| `ilc_iw01` | Eurostat | Riesgo de pobreza de asalariados (`SAL`) y autónomos (`NSAL`) | 47.304 | 1.452 (`pobreza.csv`) | 2 · Nikolas |
-| `yth_empl_040` | Eurostat | Autónomos jóvenes (20-29) | 41.259 | 3.267, juntas (`autoempleo.csv`) | 3 · Rares |
-| `lfsa_egaps` | Eurostat | Ocupados de todas las edades y autónomos de 30 a 64 y de 20 a 64 | 340.086 | | 3 · Rares |
-| Indicadores del GEM por país, 2001-2025 | GEM | TEA oficial publicada | 1.227 | 108 (`gem_pais.csv`) | 4 · Alejandro |
-| Países de Europa | Wikidata | Códigos, capital, coordenadas e identificador | 60 | 11 (`territorio.csv`) | 4 · Alejandro |
+| GEM APS por persona, 2015-2022 (8 ficheros) | GEM | TEA calculada desde cada encuestado, con sus pesos, y número de encuestados | 1.342.884 | 1.350 (`gem_persona.csv`) | 1 |
+| `ilc_iw01` | Eurostat | Riesgo de pobreza de asalariados (`SAL`) y autónomos (`NSAL`) | 47.304 | 1.452 (`pobreza.csv`) | 2 |
+| `yth_empl_040` | Eurostat | Autónomos jóvenes (20-29) | 41.259 | 3.267, juntas (`autoempleo.csv`) | 3 |
+| `lfsa_egaps` | Eurostat | Ocupados de todas las edades y autónomos de 30 a 64 y de 20 a 64 | 340.086 | | 3 |
+| Indicadores del GEM por país, 2001-2025 | GEM | TEA oficial publicada | 1.227 | 108 (`gem_pais.csv`) | 4 |
+| Países de Europa | Wikidata | Códigos, capital, coordenadas e identificador | 60 | 11 (`territorio.csv`) | 4 |
 
 Al final se unen en `datos/unificado/emprendimiento.csv`, con 1.089 filas (11 territorios × 11 años × 9 perfiles).
 
@@ -109,7 +109,7 @@ El enunciado avisa de que puede tocar redefinir las preguntas para ajustarlas a 
 
 | Fecha | Antes | Después | Por qué |
 |---|---|---|---|
-| 06/11 | Periodo de 2019 a 2022 | De 2015 a 2025 | Germán encontró el GEM por persona desde 2015, y Eurostat y el GEM por país llegan a 2025. La profesora pidió alargar el análisis con datos reales y no interpolando |
+| 06/11 | Periodo de 2019 a 2022 | De 2015 a 2025 | Encontramos el GEM por persona desde 2015, y Eurostat y el GEM por país llegan a 2025. La profesora pidió alargar el análisis con datos reales y no interpolando |
 | 06/11 | Ocho preguntas (P1 a P8) | Cuatro en la v1 (P1, P3, P4 y P5) | P2 cuenta empresas, no personas, y no cabe en un hecho donde una fila es un perfil de persona. P6 (sectores) solo tiene datos del GEM de 2020. P7 (estudios) y P8 (financiación) pasan a la v2 |
 | 06/11 | Joven sin definir | Joven = 20-29 | Es el único tramo común a las tres fuentes. Las edades reales de cada grupo, en el [diccionario de medidas](../docs/diccionario_medidas.md#edad-real-de-cada-grupo) |
 | 27/11 | P1, «¿…que en la UE?» | P1, «¿…que en otros países de la UE?» | El GEM no publica una media europea, así que no hay TEA de la UE-27. Hacer nosotros la media de los 9 países no sería la UE, porque faltan 18 |
@@ -130,4 +130,4 @@ Algunas fuentes no se dejaron bajar a la primera. Lo apuntamos porque explica po
 ## Lo que queda abierto
 
 - **La licencia del GEM.** Todavía no hemos podido confirmar con qué licencia se pueden reutilizar sus datos. Hay que hacerlo antes de publicar las tripletas del Apartado 5, igual que las del Ministerio, la Seguridad Social y la OCDE, que no entran en la v1.
-- **El enlace exacto del GEM por persona mundial.** Germán tiene que confirmar de dónde bajó los CSV y si hace falta registrarse, para que cualquiera pueda repetir la descarga.
+- **El enlace exacto del GEM por persona mundial.** Falta confirmar de dónde se bajaron los CSV y si hace falta registrarse, para que cualquiera pueda repetir la descarga.

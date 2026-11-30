@@ -4,12 +4,12 @@ El Global Entrepreneurship Monitor pregunta cada año a miles de adultos de cada
 
 ## Ficheros
 
-| Carpeta en `datos/originales/` | Qué trae | Periodo | La encontró |
-|---|---|---|---|
-| `gem_aps_persona_ue/` | **Una fila por encuestado** de la UE, con 18 columnas (edad, tramo de edad, sexo, estudios, renta, si emprende, sector, motivación, miedo a fracasar, peso muestral) y `diccionario_columnas.csv` con el significado de cada código | 2019-2022 | Rares |
-| `gem_aps_persona_mundo/` | **Una fila por encuestado** de todos los países, tal cual lo da el GEM, con entre 258 y 500 columnas según el año | 2015-2022 | Germán |
-| `gem_aps_pais/` | Un CSV por año con los indicadores por país | 2019-2022 | Rares |
-| `gem_indicadores_pais/` | Indicadores clave por país (TEA, miedo a fracasar, oportunidades…) del export de [key-aps](https://www.gemconsortium.org/data/key-aps) y su diccionario | 2001-2025 | Rares |
+| Carpeta en `datos/originales/` | Qué trae | Periodo |
+|---|---|---|
+| `gem_aps_persona_ue/` | **Una fila por encuestado** de la UE, con 18 columnas (edad, tramo de edad, sexo, estudios, renta, si emprende, sector, motivación, miedo a fracasar, peso muestral) y `diccionario_columnas.csv` con el significado de cada código | 2019-2022 |
+| `gem_aps_persona_mundo/` | **Una fila por encuestado** de todos los países, tal cual lo da el GEM, con entre 258 y 500 columnas según el año | 2015-2022 |
+| `gem_aps_pais/` | Un CSV por año con los indicadores por país | 2019-2022 |
+| `gem_indicadores_pais/` | Indicadores clave por país (TEA, miedo a fracasar, oportunidades…) del export de [key-aps](https://www.gemconsortium.org/data/key-aps) y su diccionario | 2001-2025 |
 
 El GEM publica los datos por persona con unos 3 años de retraso, y el último publicado es **2022** (comprobado el 05/11/2026).
 
@@ -21,9 +21,9 @@ Vienen en `.sav` (SPSS), que Pentaho no lee. `scripts/gem_sav_a_csv.py` los pasa
 
 ### Por persona, mundo (`gem_aps_persona_mundo/`)
 
-Germán los descargó a mano en CSV el 30/10/2026, y el de 2020 más tarde. Pesan entre 118 y 179 MB, así que **no están en GitHub** (`.gitignore`) y se guardan en la carpeta sin cambiarles el nombre, porque `pentaho/f1_limpiar_gem_persona.ktr` los busca así (parámetro `DATA_DIR`).
+Los descargamos a mano en CSV el 30/10/2026, y el de 2020 más tarde. Pesan entre 118 y 179 MB, así que **no están en GitHub** (`.gitignore`) y se guardan en la carpeta sin cambiarles el nombre, porque `pentaho/f1_limpiar_gem_persona.ktr` los busca así (parámetro `DATA_DIR`).
 
-> ⚠️ **Germán, confirma el enlace exacto** de donde bajaste los CSV y si hace falta registrarse, para que cualquiera pueda reproducirlo.
+> ⚠️ **Falta confirmar el enlace exacto** de donde se bajaron los CSV y si hace falta registrarse, para que cualquiera pueda reproducirlo.
 
 | Año | Fichero | Encuestados | De España | Países |
 |---|---|---|---|---|

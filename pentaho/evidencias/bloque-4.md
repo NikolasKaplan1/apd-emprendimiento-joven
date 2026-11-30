@@ -1,7 +1,5 @@
 # Bloque 4 · GEM por país y Territorio
 
-**Quién lo hace.** Alejandro (Alex)
-
 Salidas: `datos/limpios/gem_pais.csv` (108 filas) y `datos/limpios/territorio.csv` (11 filas). Transformación: `pentaho/f1_limpiar_gem_pais_territorio.ktr`.
 
 ## Tareas
@@ -22,21 +20,21 @@ Una fila por tarea. Si una no aplica a estos datos, se apunta igual con la compr
 
 Se pasan a `DECISIONES.md` al juntar los bloques.
 
-| Fecha | Decisión | Por qué | Quién |
-|---|---|---|---|
-| 11/11/2026 | `es_agregado` con valores `si`/`no` | Coherente con `fiable`; la guía no fija los valores | Alex |
-| 11/11/2026 | `fuente` = `gem_indicadores`, `fiable` = `si`, `unidad` = `%` en `gem_pais.csv` | La guía da el ejemplo de Eurostat pero no el del GEM | Alex |
-| 11/11/2026 | El nombre en español sale de la tabla de referencia | Wikidata llama «Reino de los Países Bajos» a los Países Bajos | Alex |
-| 11/11/2026 | No se rellenan Países Bajos 2024 ni Grecia 2025 | No existen en el GEM; no se inventan | Alex |
-| 11/11/2026 | EU27 en `territorio.csv` sin coordenadas | Es un agregado, no un lugar | Alex |
-| 11/11/2026 | CSV con separador `,`, saltos LF y UTF-8, decimal con punto | Igual en los cuatro bloques | Alex |
-| 12/11/2026 | Límites de atípicos con el percentil de Pentaho (6,25 y 10,20); el script usa el método inclusivo y da 0,575 y 15,975 | Dos métodos de cálculo; con ambos hay 0 atípicos | Alex |
-| 13/11/2026 | `territorio.csv` lleva `nombre_en`, `id_wikidata` y `capital`, sacados de Wikidata en el mismo `.ktr` | Lo pide el diseño (dimensión Territorio) y el A5 necesita el identificador | Grupo (hecho por Rares en la clase del 13/11) |
-| 13/11/2026 | Países Bajos es `Q55` y no `Q29999` | La tabla de referencia sabe que la fuente se equivoca para nuestro caso, y se corrige con un paso visible y no a mano en el CSV | Grupo (hecho por Rares en la clase del 13/11) |
+| Fecha | Decisión | Por qué |
+|---|---|---|
+| 11/11/2026 | `es_agregado` con valores `si`/`no` | Coherente con `fiable`; la guía no fija los valores |
+| 11/11/2026 | `fuente` = `gem_indicadores`, `fiable` = `si`, `unidad` = `%` en `gem_pais.csv` | La guía da el ejemplo de Eurostat pero no el del GEM |
+| 11/11/2026 | El nombre en español sale de la tabla de referencia | Wikidata llama «Reino de los Países Bajos» a los Países Bajos |
+| 11/11/2026 | No se rellenan Países Bajos 2024 ni Grecia 2025 | No existen en el GEM; no se inventan |
+| 11/11/2026 | EU27 en `territorio.csv` sin coordenadas | Es un agregado, no un lugar |
+| 11/11/2026 | CSV con separador `,`, saltos LF y UTF-8, decimal con punto | Igual en los cuatro bloques |
+| 12/11/2026 | Límites de atípicos con el percentil de Pentaho (6,25 y 10,20); el script usa el método inclusivo y da 0,575 y 15,975 | Dos métodos de cálculo; con ambos hay 0 atípicos |
+| 13/11/2026 | `territorio.csv` lleva `nombre_en`, `id_wikidata` y `capital`, sacados de Wikidata en el mismo `.ktr` | Lo pide el diseño (dimensión Territorio) y el A5 necesita el identificador |
+| 13/11/2026 | Países Bajos es `Q55` y no `Q29999` | La tabla de referencia sabe que la fuente se equivoca para nuestro caso, y se corrige con un paso visible y no a mano en el CSV |
 
 ## Capturas
 
-Las hizo Alejandro el 30/11 con el `.ktr` que está en `main`, ejecutado entero en Spoon.
+Se hicieron el 30/11 con el `.ktr` que está en `main`, ejecutado entero en Spoon.
 
 **El `.ktr` entero en Spoon, con todos los pasos acabados sin error.** Arriba va la rama del GEM (T1 a T4 y la T6 a la derecha) y abajo la de Wikidata (T5 y T7), que acaba en `territorio.csv`.
 
