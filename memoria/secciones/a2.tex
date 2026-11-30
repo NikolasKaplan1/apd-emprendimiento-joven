@@ -1,0 +1,114 @@
+% =====================================================================
+% Apartado 2 · Analizar y evaluar las necesidades de datos
+% Fuente: memoria/apartado-2.md, fichas/ y DECISIONES.md
+% =====================================================================
+\section{Analizar y evaluar las necesidades de datos}\label{sec:a2}
+
+\subsection{Qué datos necesitamos}
+
+Todas las preguntas piden datos que se puedan separar por \textbf{país, año, sexo y edad}, porque esas son las dimensiones del almacén. La P5 usa los mismos datos separados por sexo. Además hace falta una tabla de países con códigos para cruzar fuentes. Para clasificar cada formato usamos la distinción entre datos estructurados, semiestructurados y no estructurados que vimos en el Tema 4.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Dato que pide cada pregunta y formato en que llega.}
+\begin{tabularx}{\linewidth}{>{\bfseries}l >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{2.6cm} L}
+\toprule
+\tit{Pregunta} & \tit{Dato} & \tit{Tipo} & \tit{Formato de origen} \\
+\midrule
+P1 & Personas que están montando un negocio (TEA) & Tasa (\% de adultos) & GEM por persona en CSV, una fila por encuestado, y \cp{.sav} de SPSS que pasamos a CSV. GEM por país en CSV. Estructurados \\
+P3 & Riesgo de pobreza de autónomos y asalariados & Tasa (\%) & Eurostat en SDMX-CSV desde su API, en formato largo y con bandera de calidad. Estructurado \\
+P4 & Autónomos y ocupados & Recuento (miles) & Igual que P3 \\
+Todas & Códigos, capital y coordenadas de cada país & Referencia & Consulta SPARQL a Wikidata. Datos enlazados que llegan como tabla \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Requisitos de calidad}
+
+Los sacamos de las propias preguntas y de lo que vimos en el Tema 4 sobre la adquisición, que pide fuentes fiables, datos representativos, cumplir la ley y seguir los principios FAIR. Una fuente que no los cumplía se quedaba fuera de la versión 1.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Requisitos que pedimos a los datos.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} L}
+\toprule
+\tit{Requisito} & \tit{Cómo lo cumplimos} \\
+\midrule
+Fuente oficial & Eurostat es la oficina estadística de la UE y el GEM, la encuesta de referencia sobre emprendimiento \\
+Tramo joven común & 20-29 en las tres fuentes. En \cp{ilc_iw01} los autónomos de 20-24 están vacíos en 59 de 121 filas, y los de 20-29 solo en 11 \\
+Comparable entre países & Eurostat y el GEM usan la misma metodología en todos. Las fuentes que solo traen España se quedan fuera \\
+Muestra representativa & La TEA se calcula ponderando con el peso de cada encuestado. Así sale la misma TEA de España que publica el GEM (6,15\,\% en 2019 y 5,96\,\% en 2022) \\
+Calidad marcada en origen & Guardamos la bandera de Eurostat (\cp{u} poco fiable, \cp{b} ruptura de serie) en las columnas \cp{_fiable} y \cp{nota}, sin borrar el valor \\
+Licencia y privacidad & Eurostat es CC BY 4.0 y Wikidata CC0. La del GEM está \regla{por confirmar}. El GEM por persona es anónimo y el resto son agregados por país, así que no hay datos personales (RGPD) \\
+Reproducible & Cada fuente se baja con un script o con los pasos de su ficha, y se guarda sin tocar en \cp{datos/originales/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Fuentes analizadas}
+
+Del 30/10 al 06/11 exploramos nueve fuentes y Wikidata. Las abrimos todas en Pentaho con un \cp{.ktr} de exploración, que leyó 4.879.654 filas sin perder ninguna. Sus fichas están en \repo{fichas/README.md}.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Fuentes analizadas y decisión.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.1cm} L}
+\toprule
+\tit{Fuente} & \tit{Decisión} & \tit{Por qué} \\
+\midrule
+GEM, encuesta a adultos & \textcolor{acento}{\bfseries Versión 1} & TEA por persona hasta 2022 y por país hasta 2025 (P1 y P5) \\
+Eurostat & \textcolor{acento}{\bfseries Versión 1} & Autónomos, ocupados y pobreza con tramo joven y sexo, hasta 2025 (P3 a P5) \\
+Wikidata & \textcolor{acento}{\bfseries Versión 1} & Códigos para cruzar fuentes y datos para enriquecer \\
+GEM, encuesta a expertos & Más adelante & Sirve para P8 (financiación), pero falta confirmar la escala de las notas \\
+INE, Ministerio de Trabajo y Seguridad Social & Más adelante & Solo traen España, así que no se comparan con otros países \\
+Banco Mundial & Descartada & Sus autónomos no tienen tramo joven \\
+OCDE & Descartada & Cuenta empresas y no personas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Otras tres no llegaron a tener ficha. El informe \emph{Doing Business} se cerró en 2021, la tabla 298 del DIRCE acaba en 2020 y la API de la encuesta SAFE del BCE daba error.
+
+\subsection{Datos ficticios}
+
+\textbf{No usamos ninguno.} El GEM por persona acaba en 2022 y podríamos haber interpolado 2023 a 2025, pero la profesora nos dijo el 30/10 que el análisis se reduce a los años con datos. Para esos años la P1 se responde con la TEA que publica el GEM por país, que es real. Cuando falta un dato, la celda se queda vacía y su motivo está en \repo{docs/diccionario_medidas.md}.
+
+\subsection{Conjuntos de datos elegidos}
+
+La versión 1 integra seis conjuntos de tres fuentes. Cada uno lo limpia un bloque del apartado~\ref{sec:a4}.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Conjuntos elegidos, con sus filas antes y después de limpiar.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} L >{\raggedleft\arraybackslash}p{1.7cm} >{\raggedleft\arraybackslash}p{1.35cm} c}
+\toprule
+\tit{Conjunto} & \tit{Qué sacamos} & \tit{Origen} & \tit{Limpias} & \tit{Bloque} \\
+\midrule
+GEM por persona, 2015-2022 & TEA calculada y encuestados & 1.342.884 & 1.350 & 1 \\
+Eurostat \cp{ilc_iw01} & Pobreza de asalariados y autónomos & 47.304 & 1.452 & 2 \\
+Eurostat \cp{yth_empl_040} y \cp{lfsa_egaps} & Autónomos jóvenes, ocupados y autónomos adultos & 381.345 & 3.267 & 3 \\
+GEM por país, 2001-2025 & TEA publicada & 1.227 & 108 & 4 \\
+Wikidata, países de Europa & Códigos, capital y coordenadas & 60 & 11 & 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{fichero mundial} y no del de la UE, porque tiene los 8 años y en 2020, que está en los dos, da la misma TEA. Los autónomos jóvenes salen de \cp{yth_empl_040} y no de sumar tramos de \cp{lfsa_egaps}, porque dan el mismo número con 3 vacíos en vez de 43.
+
+\subsection{Cómo cambiaron las preguntas al ver los datos}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Cambios en las preguntas. Todos están en \protect\repo{DECISIONES.md}.}
+\begin{tabularx}{\linewidth}{c >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.1cm} L}
+\toprule
+\tit{Fecha} & \tit{Antes} & \tit{Después} & \tit{Por qué} \\
+\midrule
+06/11 & De 2019 a 2022 & De 2015 a 2025 & Encontramos el GEM por persona desde 2015, y la profesora pidió alargar con datos reales \\
+06/11 & Ocho preguntas & Cuatro en la versión 1 & P2 cuenta empresas y no personas, P6 solo tiene datos de 2020, y P7 y P8 pasan a versiones siguientes \\
+06/11 & Joven sin definir & Joven de 20 a 29 & Es el único tramo común a las tres fuentes \\
+27/11 & P1 frente a la UE & P1 frente a otros países de la UE & El GEM no publica media europea, y la de nuestros 9 países no sería la UE \\
+27/11 & P4 por país y comunidad & P4 solo por país & Las fuentes con comunidades solo traen España \\
+\bottomrule
+\end{tabularx}
+\end{table}

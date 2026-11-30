@@ -1,0 +1,72 @@
+% =====================================================================
+% Apartado 1 · Definir el proyecto centrado en los datos
+% Fuente: memoria/apartado-1.md y DECISIONES.md
+% =====================================================================
+\section{Definir el proyecto centrado en los datos}
+
+\subsection{Temática y problema}
+
+Elegimos el \textbf{emprendimiento y el empleo joven}, dentro de economía y sociedad. Nos toca de cerca, y hay muchas fuentes abiertas que lo miran desde ángulos distintos, lo que obliga a integrarlas. El problema es este. \textbf{¿Le compensa a un joven emprender en España, comparado con otros países de la UE, y en qué situaciones?} Los datos existen, pero repartidos entre organismos, formatos y tramos de edad distintos, así que un joven decide por intuición.
+
+Como vimos en el Tema 4 al definir un proyecto centrado en los datos, un problema está bien acotado cuando se puede formular como preguntas que se responden con datos. Por eso lo bajamos a cuatro. \textbf{Joven} es siempre de 20 a 29 años, el único tramo que comparten las tres fuentes.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Preguntas de la versión 1, de 2015 a 2025.}
+\begin{tabularx}{\linewidth}{>{\bfseries}c L L}
+\toprule
+\tit{\#} & \tit{Pregunta} & \tit{Datos que la responden} \\
+\midrule
+P1 & ¿Se emprende más o menos en España que en otros países de la UE? & TEA del GEM, la publicada por país y la que calculamos desde cada persona encuestada \\
+P3 & ¿Le compensa a un joven ser autónomo? & Riesgo de pobreza de autónomos frente a asalariados (Eurostat \cp{ilc_iw01}) \\
+P4 & ¿Cuánto autoempleo joven hay y dónde? & Autónomos y ocupados (Eurostat \cp{yth_empl_040} y \cp{lfsa_egaps}) y su tasa \\
+P5 & ¿Emprenden más los hombres o las mujeres? & Las mismas medidas, separadas por sexo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las preguntas que dejamos fuera y por qué están en el apartado~\ref{sec:a2}.
+
+\subsection{Lienzo del problema (4W)}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Lienzo del problema.}
+\begin{tabularx}{\linewidth}{>{\bfseries}l L}
+\toprule
+\tit{W} & \tit{Respuesta} \\
+\midrule
+Who & Jóvenes de 20 a 29 años que dudan entre emprender o trabajar por cuenta ajena, los servicios universitarios que los orientan, las administraciones que diseñan las ayudas y quien reutiliza los datos \\
+What & Falta información \textbf{integrada y comparable}. Los datos están dispersos, con granularidad distinta (persona o país), tramos de edad y años distintos. Debajo hay una pregunta de desigualdad, si emprender joven en España es más arriesgado que fuera y si lo es más para las mujeres \\
+Where & España frente a Alemania, Croacia, Eslovaquia, Eslovenia, Grecia, Luxemburgo, Países Bajos, Polonia y Suecia, los países de la UE con la encuesta del GEM por persona de 2015 a 2022, y la UE-27 cuando Eurostat la publica. De 2015 a 2025, con la COVID en medio y un paro juvenil español de los más altos de la UE \\
+Why & El joven decide con datos de su edad y su sexo. Universidades y administraciones ven dónde está España y a qué perfiles orientar las ayudas. La sociedad gana datos abiertos, limpios y enlazados que hoy no existen juntos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Objetivos, casos de uso y métricas}
+
+El \textbf{objetivo general} es cuantificar si a un joven le compensa emprender en España frente a otros países de la UE entre 2015 y 2025, integrando fuentes abiertas en un almacén de datos. Cada objetivo específico tiene un caso de uso que lo justifica y una métrica que dice si se ha cumplido.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Objetivos específicos con su caso de uso y su métrica.}
+\begin{tabularx}{\linewidth}{>{\bfseries}c >{\raggedright\arraybackslash}p{3.9cm} L >{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+\tit{\#} & \tit{Objetivo} & \tit{Caso de uso (quién, qué y para qué)} & \tit{Métrica y cuándo se cumple} \\
+\midrule
+O1 & Integrar GEM, Eurostat y Wikidata en MySQL con un proceso repetible & Un investigador consulta los datos ya limpios para reutilizarlos sin repetir la limpieza & Fuentes cargadas con un único job. Se cumple si entran todas con un clic \\
+O2 & Comparar cuánto se emprende en España con los otros 9 países (P1) & Un orientador universitario explica a sus estudiantes en qué contexto emprenderían & Puesto de España por TEA y diferencia en puntos con cada país, en cada año \\
+O3 & Cuantificar el riesgo de pobreza de autónomos frente a asalariados jóvenes (P3) & Un joven decide si le compensa arriesgarse & Brecha de pobreza (autónomos − asalariados de 20-29) en España y la UE-27 \\
+O4 & Medir el peso del autoempleo joven por país (P4) & Una administración ve en un mapa si España necesita más ayudas & Tasa de autoempleo joven (autónomos ÷ ocupados × 100) en los 10 países y la UE-27 \\
+O5 & Comparar a hombres y mujeres (P5) & Un responsable de igualdad decide si las ayudas deben tener en cuenta el sexo & Brecha mujeres − hombres en TEA, autoempleo y pobreza \\
+O6 & Visualizar las respuestas y publicar datos como tripletas & Todos los anteriores & 4 de 4 preguntas respondidas en 2 visualizaciones \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estas métricas dicen si respondemos a las preguntas. Las \textbf{métricas de los datos} (completitud, validez, consistencia, fiabilidad y reproducibilidad) dicen si podemos fiarnos de la respuesta, y las medimos en el apartado~\ref{sec:a4}.
+
+\subsection{Consenso con el profesorado}
+
+El 16/10 el profesor aceptó el tema y nos pidió explorar todas las columnas y mantener el sexo como pregunta. El 23/10 la profesora propuso un solo hecho con la persona como dimensión, empezando por una versión sencilla, y de ahí salen la versión 1 y las siguientes. El 30/10 nos pidió integrar los datos por persona y por país, y quedarnos con los años que tienen datos en vez de inventarlos.
