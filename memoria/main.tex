@@ -7,7 +7,7 @@
 % (pentaho/evidencias, docs, graficos) y no se copian.
 % =====================================================================
 \documentclass[
-  paper=a4, fontsize=11pt, parskip=half-, headings=small,
+  paper=a4, fontsize=10pt, parskip=half-, headings=small,
   numbers=noenddot, captions=tableheading, toc=flat
 ]{scrartcl}
 
@@ -29,7 +29,7 @@
 \renewcommand{\ttdefault}{lmtt}   % monoespaciada sin ligaduras
 
 % ---------- página ----------
-\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headsep=0.8cm]{geometry}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm,headsep=0.8cm]{geometry}
 \usepackage[table]{xcolor}
 \definecolor{acento}{HTML}{1F4E79}   % único color del documento
 \definecolor{tinta}{HTML}{1A1A1A}
@@ -83,6 +83,7 @@
 \usepackage{graphicx}
 \graphicspath{{../pentaho/evidencias/}{../docs/}{../graficos/}}
 \usepackage{float}
+\usepackage[section]{placeins}   % las figuras flotantes no pasan a la sección siguiente
 \usepackage[font={small,sf},labelfont={bf,color=acento},labelsep=period,skip=4pt]{caption}
 \usepackage{subcaption}
 \newcommand{\captura}[2][0.9\linewidth]{%

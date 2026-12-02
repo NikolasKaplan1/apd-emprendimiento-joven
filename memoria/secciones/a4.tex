@@ -1,3 +1,96 @@
-% Pendiente
-\section{Limpieza, transformación y carga con Pentaho}\label{sec:a4}
-\textcolor{aviso}{\bfseries Pendiente.}
+% =====================================================================
+% Apartado 4 · Limpiar, transformar y normalizar los datos
+% Fuente: pentaho/EVIDENCIAS.md, pentaho/evidencias/bloque-N.md, f2.md,
+% job.md y atipicos.md
+% =====================================================================
+\section{Limpiar, transformar y cargar los datos con Pentaho}\label{sec:a4}
+
+Todo el proceso está en Pentaho Data Integration y se reparte en cuatro bloques de limpieza, uno por fuente (\cp{f1_limpiar_*}), una unificación (\cp{f2_unificar}) y dos cargas (\cp{f3_cargar_staging} y \cp{f4_cargar_almacen}). Con unos criterios comunes, cada bloque deja su CSV en \cp{datos/limpios/} con las mismas 11 columnas en formato largo, y así la integración que vimos en el Tema 5 se reduce a apilar y pivotar. Cada paso, con sus filas y capturas, está en \repo{pentaho/EVIDENCIAS.md}.
+
+Solo usamos Python en dos casos, porque Pentaho no los cubre. El GEM por persona viene en \cp{.sav} de SPSS, que Pentaho no lee, y \repo{scripts/gem_sav_a_csv.py} lo pasa a CSV sin tocar ningún valor. Los algoritmos de atípicos con varias variables tampoco existen en Pentaho (apartado~\ref{sec:a4-atipicos}).
+
+\subsection{Extraer, fusionar y seleccionar}
+
+\begin{table}[H]
+\centering\small
+\caption{Tarea 1 del enunciado y dónde se hace.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} L}
+\toprule
+\tit{Lo que pide} & \tit{Cómo lo hacemos} \\
+\midrule
+Conectar con ficheros, una BD y un servicio web & Los \cp{f1_} y \cp{f2} leen CSV con \emph{CSV file input}. \cp{f4_cargar_almacen} lee la base \cp{staging} con \emph{Table input}. El job consulta Wikidata por SPARQL con la entrada \emph{HTTP} \\
+Fusionar fuentes & Con \emph{Stream lookup}, \cp{yth_empl_040} con \cp{lfsa_egaps} en autoempleo y el GEM con Wikidata en territorio. \cp{f2} junta los cuatro bloques (6.177 filas) y con \emph{Row denormaliser} los pasa a 1.089 filas, una por celda del hecho \\
+\fila Seleccionar, filtrar y ordenar & \emph{Select values}, \emph{Filter rows} y \emph{Sort rows} en todos los bloques, por ejemplo para quedarnos con nuestros 10 países y los años 2015 a 2025 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Las tareas obligatorias de limpieza}
+
+Seguimos las tareas del Tema 6 con la misma numeración en los cuatro bloques, y cada paso de Pentaho lleva delante su tarea (\cp{T2 suma incompleta a nulo}).
+
+\begin{table}[H]
+\centering\small
+\caption{Las siete tareas obligatorias. El detalle de cada bloque está en \protect\repo{pentaho/evidencias/}.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} L}
+\toprule
+\tit{Tarea} & \tit{Qué hacemos y con qué ejemplo} \\
+\midrule
+T1 Corregir errores & Unificamos los códigos de país (\cp{EL} → \cp{GR}, \cp{EU27_2020} → \cp{EU27}, nombres del GEM en inglés), los formatos que cambian entre años del GEM (\cp{2019.0}, sexo \cp{1.0}) y los tipos. En \cp{f2}, \emph{Get Fields} dejaba la TEA con 2 decimales y convertía las banderas de Eurostat en verdadero o falso, y lo corregimos a mano \\
+\fila T2 Valores que faltan & Un hueco se deja a nulo y nunca a 0 ni a la media, porque un valor inventado cambia las conclusiones. Las banderas \cp{u} de Eurostat pasan a \cp{fiable = no}. Si al sumar tramos de edad falta alguno, la suma queda vacía para no dar menos autónomos de los que hay \\
+T3 Redundancia & Fuera las columnas que no cambian o no usamos (en el GEM por persona, de más de 250 a 14). \cp{yth_empl_040} y \cp{lfsa_egaps} repiten los autónomos jóvenes. Las comparamos en Pentaho y de 363 combinaciones coinciden 305, 53 solo están en \cp{yth_empl_040} y ninguna es distinta, así que nos quedamos con una \\
+\fila T4 Nuevas características & \emph{Binning} de la edad con \emph{Number range}, joven (20-29), adulto (30-64) y todos. TEA ponderada, $\Sigma(\text{peso} \times \text{TEA}) / \Sigma\,\text{peso} \times 100$, porque las tasas no se suman. Tasa de autoempleo derivada, autónomos entre ocupados por 100 (en España en 2024, 179,1 ÷ 2.993,0 × 100 = 5,98 \%) \\
+T5 Enriquecer & Como vimos en el Tema 8, añadimos de Wikidata la latitud y la longitud, la capital, el nombre en inglés y el identificador de cada país, que usan el A5 y el A6. En los otros tres bloques no hacía falta, porque sus datos ya traen todo lo que piden las preguntas \\
+\fila T6 Atípicos & Regla de 1,5 × RIC sobre el dato principal de cada bloque, con los límites calculados en Pentaho (\emph{Univariate statistics}). Ningún bloque tiene atípicos con una sola variable (apartado~\ref{sec:a4-atipicos}) \\
+T7 Validar & Rangos (porcentajes entre 0 y 100, latitudes), dominios (cada país está en la dimensión Territorio) y sumas (joven + adulto = todos en autoempleo). Las filas que no cumplen se apartan a un paso \cp{T7 fuera de rango}, que se queda en 0, y en el territorio una latitud imposible para el \cp{.ktr} con \emph{Abort} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{decision}{Comparar la TEA que calculamos con la que publica el GEM}
+Es la validación que cruza las dos fuentes del GEM. Con un margen de una décima, que es la precisión con la que publica el GEM, cuadran 67 de 75 país-año y España cuadra los 8 años. No movimos el margen para que cuadraran todas, porque una validación que nunca falla no valida nada. Al analizar las 8 vimos que el GEM también cuenta a las personas que no dicen su edad, y con su regla cuadran 74 de 75. Mantenemos la nuestra, porque sin la edad no se sabe si alguien es joven o adulto. Alemania 2019 queda como dato sin explicación y no se toca.
+\end{decision}
+
+\subsection{Valores atípicos}\label{sec:a4-atipicos}
+
+Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72, como enseñan los gráficos de caja de cada bloque en \repo{pentaho/evidencias/}. Pero un país puede ser normal en cada medida y raro en la combinación. Por eso, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos.
+
+\begin{table}[H]
+\centering\small
+\caption{Atípicos con varias variables. Ningún dato se borra. Detalle en \protect\repo{pentaho/evidencias/atipicos.md}.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.8cm} L L}
+\toprule
+\tit{Atípico} & \tit{Tipo del Tema 6} & \tit{Análisis} & \tit{Decisión} \\
+\midrule
+Polonia 2022 (3 métodos) & Extraordinario sin explicación & La pobreza de los autónomos jóvenes sube de 26,0 a 40,9 con 1.579 encuestados y dato fiable & Se mantiene y las conclusiones se comprueban con y sin él \\
+\fila Eslovaquia 2016, 2017, 2019 y 2020 & Grupo con un patrón distinto & Serie que sube y baja mucho, con muestras de 284 a 418 personas & Se analiza como grupo, avisando de la muestra \\
+Polonia 2015 y 2016 & Extraordinario sin explicación & Unos 330 encuestados, frente a más de 1.100 desde 2017 & Se mantiene y se avisa de la muestra pequeña \\
+\fila Alemania 2015 & Error de la fuente & Eurostat marca su pobreza como poco fiable y casi duplica la del año siguiente & Ya lleva \cp{fiable = no} y no se usa para concluir \\
+Grecia 2020 & Acontecimiento real & Pico de un solo año que vuelve a su nivel en 2021 & Se mantiene \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Flujo de trabajo}
+
+El job \repo{pentaho/cargar_todo.kjb} rehace todo, desde la consulta a Wikidata hasta el almacén lleno, con el inicio, el \emph{Set variables} y el fin que vimos en el Tema 7. La figura~\ref{fig:job} lo enseña con sus decisiones.
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\captura[\linewidth]{../pentaho/evidencias/job/job_03_lienzo_con_wikidata_y_staging.png}
+\caption{El job en Spoon. La flecha roja solo se sigue si falla Wikidata.}\label{fig:job}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\linewidth}
+\sffamily\small
+\begin{itemize}[leftmargin=1em]
+\item La ruta del proyecto se guarda una vez en una variable, así que el job funciona en el ordenador de cualquiera del grupo.
+\item El bloque del territorio va el primero, porque el GEM por persona valida sus países contra \cp{territorio.csv}.
+\item Las flechas solo siguen si el paso va bien. Si una transformación falla, el job se para y no unifica datos a medias.
+\item Wikidata se baja a una carpeta intermedia. Si la consulta falla, la entrada \emph{HTTP} deja el fichero vacío, y así el job sigue con la copia buena después de avisar en el log.
+\item Antes de cargar se vacía el almacén, primero el hecho y luego las dimensiones, al revés que las claves foráneas. Sin esto, la segunda ejecución falla con clave duplicada.
+\end{itemize}
+\end{minipage}
+\end{figure}
+
+Lo lanzamos dos veces seguidas con \cp{kitchen.sh}. Las dos terminan bien en unos 18 segundos, el hecho tiene sus 1.089 filas y los CSV de \cp{datos/} salen idénticos a los del repositorio, así que el proceso es reproducible y no duplica nada.
