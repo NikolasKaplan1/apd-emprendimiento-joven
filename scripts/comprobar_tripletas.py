@@ -1,4 +1,4 @@
-"""Comprueba tripletas/emprendimiento.ttl contra el contrato del A5 (C1 a C12).
+"""Comprueba tripletas/emprendimiento.ttl contra el contrato del A5 (C1 a C15).
 
 Cada comprobación es una consulta SPARQL sobre el .ttl, como en el cuaderno
 del profesor (exploringSPARQL-MHN.ipynb). Lo esperado sale de la guía del A5
