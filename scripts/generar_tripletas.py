@@ -111,7 +111,7 @@ for codigo, textos in VARIABLES.items():
 
 # --- Parte 3 · La marca de «poco fiable» ----------------------------------
 # Un solo recurso que comparten todas las observaciones poco fiables (D77).
-POCO_FIABLE = MARCA["poco-fiable"]
+POCO_FIABLE = MARCA["poco_fiable"]
 g.add((POCO_FIABLE, RDF.type, SCHEMA.PropertyValue))
 g.add((POCO_FIABLE, SCHEMA.name, Literal("fiable")))
 g.add((POCO_FIABLE, SCHEMA.value, Literal(False)))
@@ -145,7 +145,7 @@ with open(EMPRENDIMIENTO, encoding="utf-8") as f:
         for medida in VARIABLES:
             if not fila[medida]:  # hueco en el CSV: no hay observación
                 continue
-            obs = OBS[f"{fila['pais']}-{medida}-{fila['anio']}-{fila['sexo']}"]
+            obs = OBS[f"{fila['pais']}-{fila['anio']}-{fila['sexo']}-joven-{medida}"]  # patrón del apartado 4 de la guía
             g.add((obs, RDF.type, SCHEMA.Observation))
             g.add((obs, SCHEMA.observationAbout, destino))
             g.add((obs, SCHEMA.variableMeasured, VAR[medida]))
