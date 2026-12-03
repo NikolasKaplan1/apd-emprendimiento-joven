@@ -23,7 +23,7 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 - Capturas de Spoon de los cuatro bloques en sus evidencias.
 - Apartados 1 y 2 escritos y revisados ([`memoria/`](memoria/)), y su borrador en LaTeX en revisión (PR #27).
 - Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
-- Guía del Apartado 5 con el modelo de schema.org, la comprobación y el método ([`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf)).
+- Guía del Apartado 5 con el modelo de schema.org, la comprobación y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)).
 
 **Lo siguiente.**
 
@@ -94,7 +94,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | ✅ Revisado por el grupo (PR #20) |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
 | 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
-| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf) | 🟡 Modelo y comprobación definidos, falta el programa |
+| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf) | 🟡 Comprobación congelada (C1 a C15) y cuatro generadores en sus ramas `a5-<nombre>`. Falta elegir uno en la ronda 3 |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | 🟡 Apartados 1 y 2 en borrador (PR #27) |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 Licencia y referencias hechas. Faltan las visualizaciones y el código del A5 |

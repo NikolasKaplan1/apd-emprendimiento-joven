@@ -131,7 +131,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 
 ## Alcance y tripletas con schema.org (27/11)
 
-Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que hablamos con el profesor Gustavo al enseñarle nuestra propuesta. El detalle está en la [guía del A5](docs/guia_a5_27-11.pdf).
+Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que hablamos con el profesor Gustavo al enseñarle nuestra propuesta. El detalle está en la [guía del A5](docs/guia_a5_03-12.pdf).
 
 | Fecha | Decisión | Por qué |
 |---|---|---|
