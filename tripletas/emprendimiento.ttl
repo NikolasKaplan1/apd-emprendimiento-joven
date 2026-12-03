@@ -9525,28 +9525,32 @@ marca:poco_fiable a schema:PropertyValue ;
 var:tea_calculada a schema:StatisticalVariable ;
     schema:description "Percentage of people aged 20-29 who are starting a business or own a new one, calculated from each respondent"@en,
         "Porcentaje de personas de 20 a 29 años que están creando un negocio o tienen uno nuevo, calculado desde cada persona encuestada"@es ;
-    schema:measurementMethod "GEM, encuesta a adultos (APS) por persona. Media ponderada con el peso de cada encuestado"@es ;
+    schema:measurementMethod "GEM Adult Population Survey (APS), per respondent. Weighted mean using the weight of each respondent"@en,
+        "GEM, encuesta a adultos (APS) por persona. Media ponderada con el peso de cada encuestado"@es ;
     schema:name "Total early-stage Entrepreneurial Activity (TEA), aged 20-29"@en,
         "TEA calculada, 20-29 años"@es .
 
 var:pobreza_autonomos a schema:StatisticalVariable ;
     schema:description "Percentage of self-employed people aged 20-29 whose equivalised household income is below 60 % of the national median"@en,
         "Porcentaje de autónomos de 20 a 29 años cuya renta equivalente del hogar está por debajo del 60 % de la mediana de su país"@es ;
-    schema:measurementMethod "Eurostat ilc_iw01"@es ;
+    schema:measurementMethod "Eurostat ilc_iw01"@en,
+        "Eurostat ilc_iw01"@es ;
     schema:name "In-work at-risk-of-poverty rate of self-employed people, aged 20-29"@en,
         "Riesgo de pobreza de los autónomos, 20-29 años"@es .
 
 var:tasa_autoempleo a schema:StatisticalVariable ;
     schema:description "Percentage of employed people aged 20-29 who are self-employed"@en,
         "Porcentaje de ocupados de 20 a 29 años que trabajan como autónomos"@es ;
-    schema:measurementMethod "Eurostat yth_empl_040 y lfsa_egaps. Autónomos entre ocupados por 100"@es ;
+    schema:measurementMethod "Eurostat yth_empl_040 and lfsa_egaps. Self-employed divided by employed, times 100"@en,
+        "Eurostat yth_empl_040 y lfsa_egaps. Autónomos entre ocupados por 100"@es ;
     schema:name "Self-employment rate, aged 20-29"@en,
         "Tasa de autoempleo, 20-29 años"@es .
 
 var:pobreza_asalariados a schema:StatisticalVariable ;
     schema:description "Percentage of employees aged 20-29 whose equivalised household income is below 60 % of the national median"@en,
         "Porcentaje de asalariados de 20 a 29 años cuya renta equivalente del hogar está por debajo del 60 % de la mediana de su país"@es ;
-    schema:measurementMethod "Eurostat ilc_iw01"@es ;
+    schema:measurementMethod "Eurostat ilc_iw01"@en,
+        "Eurostat ilc_iw01"@es ;
     schema:name "In-work at-risk-of-poverty rate of employees, aged 20-29"@en,
         "Riesgo de pobreza de los asalariados, 20-29 años"@es .
 

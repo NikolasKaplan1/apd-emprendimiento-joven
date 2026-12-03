@@ -48,6 +48,7 @@ variables = {
         "Porcentaje de ocupados de 20 a 29 años que trabajan como autónomos",
         "Percentage of employed people aged 20-29 who are self-employed",
         "Eurostat yth_empl_040 y lfsa_egaps. Autónomos entre ocupados por 100",
+        "Eurostat yth_empl_040 and lfsa_egaps. Self-employed divided by employed, times 100",
     ),
     "tea_calculada": (
         "TEA calculada, 20-29 años",
@@ -55,12 +56,14 @@ variables = {
         "Porcentaje de personas de 20 a 29 años que están creando un negocio o tienen uno nuevo, calculado desde cada persona encuestada",
         "Percentage of people aged 20-29 who are starting a business or own a new one, calculated from each respondent",
         "GEM, encuesta a adultos (APS) por persona. Media ponderada con el peso de cada encuestado",
+        "GEM Adult Population Survey (APS), per respondent. Weighted mean using the weight of each respondent",
     ),
     "pobreza_asalariados": (
         "Riesgo de pobreza de los asalariados, 20-29 años",
         "In-work at-risk-of-poverty rate of employees, aged 20-29",
         "Porcentaje de asalariados de 20 a 29 años cuya renta equivalente del hogar está por debajo del 60 % de la mediana de su país",
         "Percentage of employees aged 20-29 whose equivalised household income is below 60 % of the national median",
+        "Eurostat ilc_iw01",
         "Eurostat ilc_iw01",
     ),
     "pobreza_autonomos": (
@@ -69,17 +72,19 @@ variables = {
         "Porcentaje de autónomos de 20 a 29 años cuya renta equivalente del hogar está por debajo del 60 % de la mediana de su país",
         "Percentage of self-employed people aged 20-29 whose equivalised household income is below 60 % of the national median",
         "Eurostat ilc_iw01",
+        "Eurostat ilc_iw01",
     ),
 }
 
-for medida, (nombre_es, nombre_en, desc_es, desc_en, metodo) in variables.items():
+for medida, (nombre_es, nombre_en, desc_es, desc_en, metodo_es, metodo_en) in variables.items():
     v = VAR[medida]
     g.add((v, RDF.type, SCHEMA.StatisticalVariable))
     g.add((v, SCHEMA.name, Literal(nombre_es, lang="es")))
     g.add((v, SCHEMA.name, Literal(nombre_en, lang="en")))
     g.add((v, SCHEMA.description, Literal(desc_es, lang="es")))
     g.add((v, SCHEMA.description, Literal(desc_en, lang="en")))
-    g.add((v, SCHEMA.measurementMethod, Literal(metodo, lang="es")))
+    g.add((v, SCHEMA.measurementMethod, Literal(metodo_es, lang="es")))
+    g.add((v, SCHEMA.measurementMethod, Literal(metodo_en, lang="en")))
 
 marca = MARCA["poco_fiable"]
 g.add((marca, RDF.type, SCHEMA.PropertyValue))
