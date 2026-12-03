@@ -10,6 +10,8 @@ cifra no cuadra, se arregla el generador o se discute el contrato en grupo.
 Revisión del 03/12: C8, C9 y C11 ya no solo cuentan, sino que comparan con
 los CSV (datos/limpios/territorio.csv y datos/unificado/emprendimiento.csv),
 y C13 mira los dos idiomas de las variables (pregunta P-C).
+Segunda revisión (Germán, 03/12): C13 recorre todas las variables y todos los
+países, C14 mira la unidad y C15 los tipos de dato del año y del valor.
 
 Uso, desde la raíz del repositorio:
   .venv/bin/python scripts/comprobar_tripletas.py [otro.ttl]
@@ -233,16 +235,43 @@ comprobar("C11", "valores distintos del CSV",
           primeras(c for c in esperado.keys() & obtenido.keys()
                    if esperado[c][0] != obtenido[c][0]), [])
 
-# C13 · Cada variable tiene name y description en español y en inglés (P-C)
-idiomas = consulta(g, """
-    SELECT ?v ?p (LANG(?t) AS ?l) WHERE {
-      ?v a schema:StatisticalVariable ; ?p ?t .
-      FILTER(?p IN (schema:name, schema:description)) }""")
-faltan = [(corto(v), corto(p), l)
-          for v in {v for v, _, _ in idiomas}
-          for p in ("https://schema.org/name", "https://schema.org/description")
-          for l in ("es", "en") if (v, p, l) not in idiomas]
-comprobar("C13", "name y description sin @es o sin @en", primeras(faltan), [])
+# C13 · Todo bien descrito en español y en inglés (P-C y criterio «bien
+# descrito» de Gustavo). Se recorren TODOS los recursos de la clase, no solo
+# los que ya tienen algún texto (revisión de Germán del 03/12).
+def sin_idioma(clase, propiedades):
+    """Los (recurso, propiedad, idioma) que faltan entre @es y @en."""
+    recursos = [r for (r,) in consulta(g, f"SELECT ?r WHERE {{ ?r a schema:{clase} }}")]
+    hay = set(consulta(g, f"""
+        SELECT ?r ?p (LANG(?t) AS ?l) WHERE {{ ?r a schema:{clase} ; ?p ?t }}"""))
+    return [(corto(r).removeprefix(BASE + "pais/"), p, l)
+            for r in recursos for p in propiedades for l in ("es", "en")
+            if (r, "https://schema.org/" + p, l) not in hay]
+
+
+comprobar("C13", "variables sin name, description o measurementMethod en @es y @en",
+          primeras(sin_idioma("StatisticalVariable", ("name", "description", "measurementMethod"))), [])
+comprobar("C13", "países sin name en @es y @en", primeras(sin_idioma("Country", ("name",))), [])
+
+# C14 · La unidad de todas las observaciones es "%" (las 4 medidas son porcentajes)
+unidades = dict(consulta(g, """
+    SELECT ?u (COUNT(?o) AS ?n) WHERE {
+      ?o a schema:Observation . OPTIONAL { ?o schema:unitText ?u }
+      } GROUP BY ?u"""))
+comprobar("C14", "unidades de las observaciones", {u: int(n) for u, n in unidades.items()}, {"%": 1215})
+
+# C15 · Tipos de dato: el año es xsd:gYear (P-B) y el valor es un número xsd:decimal
+tipos = dict(consulta(g, """
+    SELECT ?t (COUNT(?f) AS ?n) WHERE {
+      ?o a schema:Observation ; schema:observationDate ?f . BIND(DATATYPE(?f) AS ?t)
+      } GROUP BY ?t"""))
+comprobar("C15", "tipo de observationDate", {corto(t): int(n) for t, n in tipos.items()},
+          {"http://www.w3.org/2001/XMLSchema#gYear": 1215})
+tipos = dict(consulta(g, """
+    SELECT ?t (COUNT(?v) AS ?n) WHERE {
+      ?o a schema:Observation ; schema:value ?v . BIND(DATATYPE(?v) AS ?t)
+      } GROUP BY ?t"""))
+comprobar("C15", "tipo de value", {corto(t): int(n) for t, n in tipos.items()},
+          {"http://www.w3.org/2001/XMLSchema#decimal": 1215})
 
 # C12 · Tripletas totales: no hay cifra fija, se anota y se explica en la memoria
 print(f"ℹ️  C12 tripletas totales: {len(g)}")
