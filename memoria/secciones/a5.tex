@@ -17,7 +17,7 @@ Para cada clase y propiedad comprobamos en schema.org que existe y que su domini
 \caption{El modelo con schema.org. Cada caja es una clase, con sus recursos y un ejemplo, y cada flecha, una propiedad. Azul, lo nuestro. Verde, Wikidata. Rosa, schema.org. Los puntos solo salen en algunas observaciones.}\label{fig:modelo-tripletas}
 \end{figure}
 
-La observación es el centro. Cada una dice qué variable mide, de qué país es, de qué año y cuánto vale, y si toca, de qué sexo es y si es poco fiable. La variable se define una sola vez, con su fuente y su fórmula en español e inglés. Cada país lleva su código ISO (y \cp{EL}, el de Eurostat, en Grecia). La marca de poco fiable es un solo recurso que comparten las 157 observaciones dudosas, y así no se pierde lo que dice Eurostat.
+La observación es el centro. Cada una dice qué variable mide, de qué país es, de qué año y cuánto vale, y si toca, de qué sexo es y si es poco fiable. La variable se define una sola vez, con su fuente y su fórmula en español e inglés. Cada país lleva su código ISO (y \cp{EL}, el de Eurostat, en Grecia). La marca de poco fiable es un solo recurso que comparten las 157 observaciones dudosas, y así no se pierde lo que dice Eurostat. El \cp{Dataset} es el envoltorio del conjunto, con título, licencia y años. Lo crean cuatro \cp{Person} de la UA, lo publica la UA y sus fuentes son Eurostat y el GEM, las tres como \cp{Organization}. Llega a las observaciones a través de sus variables y sus países, porque \cp{isPartOf} solo vale para obras y una observación no lo es.
 
 El sexo va en \cp{measurementQualifier} con \cp{schema:Male} y \cp{schema:Female}, porque \cp{gender} solo admite \cp{Person} y \cp{SportsTeam}. Las 83 observaciones de la UE-27 apuntan a \cp{wd:Q458}, porque la UE no es un país y así no hace falta otra clase. Como los datos no traen URIs, acuñamos una base con la dirección del repositorio seguida de \cp{/id/}, como vimos en el Tema 8. Esas URIs identifican, pero no abren ninguna página.
 
@@ -35,7 +35,7 @@ obs:ES-2022-mujer-joven-tasa_autoempleo a schema:Observation ;
 
 \subsection{Implementación y enriquecimiento}
 
-Generamos las tripletas con Python y \cp{rdflib}. Así se repiten con un comando. \repo{scripts/generar_tripletas.py} crea primero los países, las variables y la marca. Después, un bucle crea una observación por cada celda con valor. El resultado es \repo{tripletas/emprendimiento.ttl}. Para entender bien el apartado, cada uno lo programamos por separado con la misma comprobación. Después comparamos las cuatro soluciones y nos quedamos con la que ya cumplía el modelo entero.
+Generamos las tripletas con Python y \cp{rdflib}. Así se repiten con un comando. \repo{scripts/generar_tripletas.py} crea primero los países, las variables y la marca. Después, un bucle crea una observación por cada celda con valor, y al final se describe el conjunto. El resultado es \repo{tripletas/emprendimiento.ttl}. Para entender bien el apartado, cada uno lo programamos por separado con la misma comprobación. Después comparamos las cuatro soluciones y nos quedamos con la que ya cumplía el modelo entero.
 
 El enriquecimiento llega por dos caminos. Cada país lleva su \cp{owl:sameAs} a Wikidata con el identificador que añadimos en la limpieza, y la UE-27 apunta directamente a \cp{wd:Q458}. Además usamos vocabularios controlados, los códigos ISO de los países y \cp{schema:Male} y \cp{schema:Female} para el sexo. Gracias al \cp{owl:sameAs}, el mapa de las visualizaciones puede sacar las coordenadas de Wikidata sin que las guardemos nosotros.
 
@@ -45,19 +45,20 @@ Las cifras que tenían que salir las fijamos antes de programar, contándolas en
 
 \begin{table}[H]
 \centering\small
-\caption{Las 15 comprobaciones de \protect\cp{comprobar_tripletas.py}. El \protect\cp{.ttl} las pasa todas.}
+\caption{Las 16 comprobaciones de \protect\cp{comprobar_tripletas.py}. El \protect\cp{.ttl} las pasa todas. La C16 entró al añadir el conjunto.}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm} L}
 \toprule
 \tit{Qué se comprueba} & \tit{Resultado} \\
 \midrule
-Carga, clases y propiedades (C1 a C3) & Se carga sin errores, con 4 clases y 13 propiedades, todas las previstas \\
-\fila Recursos (C4 a C7) & 10 países, 4 variables, 1.215 observaciones y 1 marca, y por variable, destino y sexo las cifras del CSV \\
+Carga, clases y propiedades (C1 a C3) & Se carga sin errores, con 7 clases y 21 propiedades, todas las previstas \\
+\fila Recursos (C4 a C7) & 10 países, 4 variables, 1.215 observaciones, 1 marca, 1 conjunto, 4 personas y 3 organizaciones, y por variable, destino y sexo las cifras del CSV \\
 Contra los CSV, uno a uno (C8 a C11, C14 y C15) & Las 157 marcas, los 10 \cp{owl:sameAs} y los 1.215 valores, años, unidades y tipos de dato \\
-\fila Descripción y total (C12 y C13) & Todo descrito en español e inglés. 8.317 tripletas, 8.235 de las observaciones (6 cada una, 788 de sexo y 157 de marca) y 82 del resto \\
+\fila Descripción y total (C12 y C13) & Todo descrito en español e inglés. 8.368 tripletas, 8.235 de las observaciones (6 cada una, 788 de sexo y 157 de marca) y 133 del resto \\
+Conjunto (C16) & Mide las 4 variables, cubre los 11 lugares, lo hacen 4 personas de la UA y sus fuentes son Eurostat y el GEM \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{nota}{Limitaciones}
-La TEA calculada llega con seis decimales (7,663779) y las demás medidas, con uno o dos. Es el valor exacto de nuestro cálculo, y lo dejamos porque cada tripleta tiene que llevar lo mismo que el CSV. Tampoco describimos el conjunto con un \cp{schema:Dataset}, como el ejemplo de Chile. Al profesor Gustavo le bastaban las tres clases, y es lo siguiente que haríamos.
+La TEA calculada llega con seis decimales (7,663779) y las demás medidas, con uno o dos. Es el valor exacto de nuestro cálculo, y lo dejamos porque cada tripleta tiene que llevar lo mismo que el CSV.
 \end{nota}

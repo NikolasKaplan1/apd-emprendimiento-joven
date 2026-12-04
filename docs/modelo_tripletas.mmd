@@ -1,12 +1,20 @@
-%%{init: {'theme':'base','flowchart':{'wrappingWidth':340,'nodeSpacing':14,'rankSpacing':45,'padding':6},'themeVariables':{'fontFamily':'Noto Sans','fontSize':'20px','lineColor':'#475569'}}}%%
+%%{init: {'theme':'base','flowchart':{'wrappingWidth':340,'nodeSpacing':12,'rankSpacing':40,'padding':6},'themeVariables':{'fontFamily':'Noto Sans','fontSize':'20px','lineColor':'#475569'}}}%%
 flowchart LR
+  DS["<b>Dataset</b> · 1<br/>conjunto:emprendimiento_joven<br/><i>name · description · license<br/>temporalCoverage 2015/2025 · url</i>"]:::nuestro
   OB["<b>Observation</b> · 1.215<br/>obs:ES-2022-mujer-joven-tasa_autoempleo<br/><i>observationDate 2022<br/>value 4.77 · unitText %</i>"]:::obs
   SV["<b>StatisticalVariable</b> · 4<br/>var:tasa_autoempleo<br/><i>name · description · measurementMethod</i>"]:::nuestro
   C["<b>Country</b> · 10<br/>pais:ES<br/><i>name · identifier</i>"]:::nuestro
+  P["<b>Person</b> · 4<br/>persona:rares_mocanu<br/><i>name</i>"]:::nuestro
+  O["<b>Organization</b> · 3<br/>organizacion:ua · eurostat · gem<br/><i>name · url</i>"]:::nuestro
   UE["<b>Wikidata</b> · wd:Q458<br/>Unión Europea"]:::wd
   F["<b>schema:Female</b> · <b>schema:Male</b>"]:::voc
   M["<b>PropertyValue</b> · 1<br/>marca:poco_fiable<br/><i>name fiable · value false</i>"]:::nuestro
   WD["<b>Wikidata</b> · wd:Q29<br/>España"]:::wd
+  DS -- "creator" --> P
+  DS -- "publisher · sourceOrganization" --> O
+  P -- "affiliation" --> O
+  DS -- "variableMeasured" --> SV
+  DS -- "spatialCoverage" --> C
   OB -- "variableMeasured" --> SV
   OB -- "observationAbout" --> C
   OB -. "observationAbout (83)" .-> UE
