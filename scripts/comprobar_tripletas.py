@@ -13,8 +13,8 @@ y C13 mira los dos idiomas de las variables (pregunta P-C).
 Segunda revisión (Germán, 03/12): C13 recorre todas las variables y todos los
 países, C14 mira la unidad y C15 los tipos de dato del año y del valor.
 
-Uso, desde la raíz del repositorio:
-  .venv/bin/python scripts/comprobar_tripletas.py [otro.ttl]
+Uso, desde la raíz del repositorio (necesita rdflib, pip install rdflib):
+  python3 scripts/comprobar_tripletas.py [otro.ttl]
 Sin argumento comprueba tripletas/emprendimiento.ttl.
 Devuelve 0 si pasa todo y 1 si algo falla.
 """

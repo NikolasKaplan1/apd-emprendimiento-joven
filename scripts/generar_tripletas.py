@@ -11,8 +11,8 @@ tripletas/emprendimiento.ttl con el modelo de la guía del A5 (apartado 4):
 Se mapean columnas, no valores: el modelo se define una vez y el bucle lo
 aplica fila a fila. Se comprueba con scripts/comprobar_tripletas.py.
 
-Uso, desde la raíz del repositorio:
-  .venv/bin/python scripts/generar_tripletas.py
+Uso, desde la raíz del repositorio (necesita rdflib, pip install rdflib):
+  python3 scripts/generar_tripletas.py
 """
 import csv
 from decimal import Decimal
