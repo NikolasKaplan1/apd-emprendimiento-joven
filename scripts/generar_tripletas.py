@@ -4,7 +4,7 @@ Lee datos/limpios/territorio.csv y datos/unificado/emprendimiento.csv y genera
 tripletas/emprendimiento.ttl con el modelo de la guía del A5 (apartado 4):
 
   Country (10)              cada país, enlazado con Wikidata por owl:sameAs
-  StatisticalVariable (4)   qué se mide: la «prueba» del análisis de sangre
+  StatisticalVariable (4)   qué se mide, con su método y su fuente
   Observation (1.215)       cada valor: país, año, sexo, variable, valor y unidad
   PropertyValue (1)         la marca «fiable: false», compartida por los poco fiables
 
@@ -36,7 +36,8 @@ VAR = Namespace(BASE + "variable/")
 OBS = Namespace(BASE + "observacion/")
 MARCA = Namespace(BASE + "marca/")
 
-# Las 4 medidas que pasan (D76), con su descripción en dos idiomas y la fuente.
+# Las 4 medidas que pasan (D76), con su descripción en dos idiomas y su método
+# de medida (fuente y fórmula), que va a measurementMethod.
 # Sale de docs/diccionario_medidas.md. Todas son porcentajes.
 VARIABLES = {
     "tasa_autoempleo": {
@@ -44,7 +45,7 @@ VARIABLES = {
                "Porcentaje de ocupados de 20 a 29 años que trabajan por cuenta propia"),
         "en": ("Self-employment rate, aged 20-29",
                "Percentage of employed people aged 20-29 who are self-employed"),
-        "fuente": ("Eurostat yth_empl_040 (autónomos) y lfsa_egaps (ocupados). "
+        "metodo": ("Eurostat yth_empl_040 (autónomos) y lfsa_egaps (ocupados). "
                    "Autónomos ÷ ocupados × 100, redondeada a 2 decimales",
                    "Eurostat yth_empl_040 (self-employed) and lfsa_egaps (employed). "
                    "Self-employed ÷ employed × 100, rounded to 2 decimals"),
@@ -56,7 +57,7 @@ VARIABLES = {
         "en": ("Total early-stage Entrepreneurial Activity (TEA), aged 20-29",
                "Percentage of people aged 20-29 who are starting a business "
                "or own one younger than 42 months"),
-        "fuente": ("GEM, encuesta de población adulta (APS) por persona. "
+        "metodo": ("GEM, encuesta de población adulta (APS) por persona. "
                    "Media ponderada: Σ(peso × TEA) ÷ Σ(peso) × 100",
                    "GEM Adult Population Survey (APS), per respondent. "
                    "Weighted mean: Σ(weight × TEA) ÷ Σ(weight) × 100"),
@@ -68,7 +69,7 @@ VARIABLES = {
         "en": ("In-work at-risk-of-poverty rate of employees, aged 20-29",
                "Percentage of employees aged 20-29 whose equivalised household income "
                "is below 60 % of the national median"),
-        "fuente": ("Eurostat ilc_iw01", "Eurostat ilc_iw01"),
+        "metodo": ("Eurostat ilc_iw01", "Eurostat ilc_iw01"),
     },
     "pobreza_autonomos": {
         "es": ("Riesgo de pobreza de los autónomos, 20-29 años",
@@ -77,7 +78,7 @@ VARIABLES = {
         "en": ("In-work at-risk-of-poverty rate of the self-employed, aged 20-29",
                "Percentage of self-employed people aged 20-29 whose equivalised household "
                "income is below 60 % of the national median"),
-        "fuente": ("Eurostat ilc_iw01", "Eurostat ilc_iw01"),
+        "metodo": ("Eurostat ilc_iw01", "Eurostat ilc_iw01"),
     },
 }
 
@@ -128,17 +129,18 @@ for medida, d in VARIABLES.items():
         nombre, descripcion = d[idioma]
         g.add((var, SCHEMA.name, Literal(nombre, lang=idioma)))
         g.add((var, SCHEMA.description, Literal(descripcion, lang=idioma)))
-    for idioma, metodo in zip(("es", "en"), d["fuente"]):
+    for idioma, metodo in zip(("es", "en"), d["metodo"]):
         g.add((var, SCHEMA.measurementMethod, Literal(metodo, lang=idioma)))
 
-# La marca de poco fiable: un solo PropertyValue que comparten todas las
-# observaciones marcadas, en vez de repetir name/value en cada una
+# --- 3. Marca de poco fiable ----------------------------------------------
+# Un solo PropertyValue que comparten todas las observaciones marcadas, en vez
+# de repetir name/value en cada una
 POCO_FIABLE = MARCA["poco_fiable"]
 g.add((POCO_FIABLE, RDF.type, SCHEMA.PropertyValue))
 g.add((POCO_FIABLE, SCHEMA.name, Literal("fiable")))
 g.add((POCO_FIABLE, SCHEMA.value, Literal(False)))
 
-# --- 3. Observaciones -------------------------------------------------------
+# --- 4. Observaciones -------------------------------------------------------
 # Una por cada celda con dato: fila joven × medida. La edad no es una propiedad,
 # va en el nombre de la variable («20-29 años»).
 with open(EMPRENDIMIENTO, encoding="utf-8") as f:
