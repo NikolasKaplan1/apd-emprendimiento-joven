@@ -23,19 +23,18 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 - Capturas de Spoon de los cuatro bloques en sus evidencias.
 - Memoria de los apartados 1 a 4 escrita en LaTeX (rama `memoria`, PR #27) y enviada como borrador a la profesora el 03/12.
 - Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
-- **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Genera `tripletas/emprendimiento.ttl` con 8.317 tripletas y pasa C1 a C15.
+- **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Después añadimos un `schema:Dataset` con sus autores (`Person`) y sus organizaciones (`Organization`), y la comprobación pasa a C1 a C16. Genera `tripletas/emprendimiento.ttl` con 8.368 tripletas y pasa C1 a C16.
 
 **Lo siguiente.**
 
 | # | Qué | Apartado |
 |---|---|---|
-| 1 | Apartado 5 de la memoria, contando que la TEA lleva 6 decimales porque así viene en el CSV | A5 |
-| 2 | Consultar con el profesor si añadimos un `schema:Dataset` que describa el conjunto entero | A5 |
-| 3 | Dos visualizaciones que respondan a las preguntas | A6 |
-| 4 | Memoria: apartados 6 y 8, referencias y correcciones de la profesora | A7 |
-| 5 | `requirements.txt` con todas las librerías de los scripts, comprobado | A8 |
-| 6 | Ejecutar el job en un PC del laboratorio para comprobar que se reproduce | A8 |
-| 7 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo y preparar la presentación | Grupo |
+| 1 | Apartado 5 de la memoria con el `Dataset` en el diagrama del modelo (rama `memoria`) | A5 |
+| 2 | Dos visualizaciones que respondan a las preguntas | A6 |
+| 3 | Memoria: apartados 6 y 8, referencias y correcciones de la profesora | A7 |
+| 4 | `requirements.txt` con todas las librerías de los scripts, comprobado | A8 |
+| 5 | Ejecutar el job en un PC del laboratorio para comprobar que se reproduce | A8 |
+| 6 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo y preparar la presentación | Grupo |
 
 Antes de empezar, `git checkout main && git pull`. Cada cambio entra por *pull request* (ver [Cómo trabajamos](#cómo-trabajamos)).
 
@@ -96,7 +95,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | ✅ Revisado por el grupo (PR #20) |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
 | 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
-| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf) | 🟡 Comprobación congelada (C1 a C15). Generador en `main`, con 8.317 tripletas que pasan C1 a C15. Falta el apartado 5 de la memoria |
+| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf) | 🟡 Generador en `main`, con 7 clases y 8.368 tripletas que pasan C1 a C16. Apartado 5 de la memoria en la rama `memoria` |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | 🟡 Apartados 1 a 4 en borrador (PR #27) |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 Licencia y referencias hechas. Faltan las visualizaciones. El código del A5 ya está en `main` |
@@ -145,7 +144,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 
-Para generar las tripletas, `python3 scripts/generar_tripletas.py`, y para comprobarlas (C1 a C15), `python3 scripts/comprobar_tripletas.py`. Los dos necesitan rdflib (`pip install rdflib`).
+Para generar las tripletas, `python3 scripts/generar_tripletas.py`, y para comprobarlas (C1 a C16), `python3 scripts/comprobar_tripletas.py`. Los dos necesitan rdflib (`pip install rdflib`).
 
 ## Reparto del trabajo
 

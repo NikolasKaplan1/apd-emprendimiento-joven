@@ -1,11 +1,45 @@
+@prefix conjunto: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/conjunto/> .
 @prefix marca: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/marca/> .
 @prefix obs: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/observacion/> .
+@prefix organizacion: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/organizacion/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pais: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/pais/> .
+@prefix persona: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/persona/> .
 @prefix schema: <https://schema.org/> .
 @prefix var: <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/variable/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+conjunto:emprendimiento_joven a schema:Dataset ;
+    schema:creator persona:alejandro_parraga,
+        persona:german_hurtado,
+        persona:nikolas_kaplan,
+        persona:rares_mocanu ;
+    schema:description "Self-employment, early-stage entrepreneurial activity (TEA) and in-work poverty of young people aged 20-29 in Spain, 9 other EU countries and the EU-27, 2015-2025"@en,
+        "Autoempleo, actividad emprendedora temprana (TEA) y riesgo de pobreza de los jóvenes de 20 a 29 años en España, otros 9 países de la UE y la UE-27, de 2015 a 2025"@es ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:name "Youth entrepreneurship in Spain compared with Europe"@en,
+        "Emprender siendo joven en España frente a Europa"@es ;
+    schema:publisher organizacion:ua ;
+    schema:sourceOrganization organizacion:eurostat,
+        organizacion:gem ;
+    schema:spatialCoverage wd:Q458,
+        pais:DE,
+        pais:ES,
+        pais:GR,
+        pais:HR,
+        pais:LU,
+        pais:NL,
+        pais:PL,
+        pais:SE,
+        pais:SI,
+        pais:SK ;
+    schema:temporalCoverage "2015/2025" ;
+    schema:url <https://github.com/NikolasKaplan1/apd-emprendimiento-joven/> ;
+    schema:variableMeasured var:pobreza_asalariados,
+        var:pobreza_autonomos,
+        var:tasa_autoempleo,
+        var:tea_calculada .
 
 obs:DE-2015-hombre-joven-pobreza_asalariados a schema:Observation ;
     schema:measurementQualifier schema:Male ;
@@ -9456,6 +9490,34 @@ obs:SK-2025-total-joven-tasa_autoempleo a schema:Observation ;
     schema:unitText "%" ;
     schema:value 14.36 ;
     schema:variableMeasured var:tasa_autoempleo .
+
+organizacion:eurostat a schema:Organization ;
+    schema:name "Eurostat" ;
+    schema:url <https://ec.europa.eu/eurostat> .
+
+organizacion:gem a schema:Organization ;
+    schema:name "Global Entrepreneurship Monitor (GEM)" ;
+    schema:url <https://www.gemconsortium.org> .
+
+persona:alejandro_parraga a schema:Person ;
+    schema:affiliation organizacion:ua ;
+    schema:name "Alejandro Párraga Sánchez" .
+
+persona:german_hurtado a schema:Person ;
+    schema:affiliation organizacion:ua ;
+    schema:name "Germán Hurtado Rodríguez" .
+
+persona:nikolas_kaplan a schema:Person ;
+    schema:affiliation organizacion:ua ;
+    schema:name "Nikolas Moses Kaplan" .
+
+persona:rares_mocanu a schema:Person ;
+    schema:affiliation organizacion:ua ;
+    schema:name "Rares Andrei Mocanu" .
+
+organizacion:ua a schema:Organization ;
+    schema:name "Universidad de Alicante" ;
+    schema:url <https://www.ua.es> .
 
 pais:LU a schema:Country ;
     owl:sameAs wd:Q32 ;
