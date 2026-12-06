@@ -1,0 +1,129 @@
+\documentclass[
+  paper=a4, fontsize=10pt, parskip=half-, headings=small,
+  numbers=noenddot, captions=tableheading, toc=flat
+]{scrartcl}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands,es-nosectiondot]{babel}
+\usepackage{fontspec}
+\setmainfont{XCharter}[
+  Extension=.otf, UprightFont=*-Roman, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{texgyreheros}[
+  Extension=.otf, Scale=0.92, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10-regular.otf}[Scale=0.95]
+\usepackage{microtype}
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm,headsep=0.8cm]{geometry}
+\usepackage[table]{xcolor}
+\definecolor{tinta}{HTML}{1A1A1A}
+\definecolor{gris}{HTML}{5C5C5C}
+\definecolor{grisclaro}{HTML}{F2F2F2}
+
+\addtokomafont{disposition}{\sffamily\color{tinta}}
+\addtokomafont{section}{\Large\bfseries}
+\addtokomafont{subsection}{\large\bfseries}
+\renewcommand*{\sectionformat}{\thesection\hspace{0.7em}}
+\renewcommand*{\subsectionformat}{\textcolor{gris}{\thesubsection}\hspace{0.6em}}
+\RedeclareSectionCommand[beforeskip=-1.6\baselineskip, afterskip=0.6\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=-1.0\baselineskip, afterskip=0.3\baselineskip]{subsection}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\makeatletter
+\AddtoDoHook{heading/preinit/section}{\Needspace{10\baselineskip}\@gobble}
+\AddtoDoHook{heading/preinit/subsection}{\Needspace{6\baselineskip}\@gobble}
+\makeatother
+
+\usepackage[headsepline=0.4pt]{scrlayer-scrpage}
+\usepackage{lastpage}
+\clearpairofpagestyles
+\automark{section}
+\setkomafont{pageheadfoot}{\sffamily\footnotesize\color{gris}}
+\setkomafont{pagenumber}{\sffamily\footnotesize\color{gris}}
+\setkomafont{headsepline}{\color{gris!40}}
+\ihead{\cabecera}
+\ohead{\leftmark}
+\ifoot{Adquisición y Preparación de Datos · Universidad de Alicante}
+\ofoot{\pagemark\ de \pageref*{LastPage}}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xltabular}
+\setlength{\aboverulesep}{0.3ex}
+\setlength{\belowrulesep}{0.5ex}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tit}[1]{\textsf{\bfseries #1}}
+\newcommand{\fila}{\rowcolor{grisclaro}}
+\AtBeginEnvironment{tabularx}{\sffamily\small}
+\AtBeginEnvironment{xltabular}{\sffamily\small}
+\RedeclareSectionCommand[beforeskip=0.5\baselineskip, afterskip=-0.6em]{paragraph}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font={small,sf},labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,chains}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{nota}[1]{enhanced, breakable, frame hidden, interior hidden, sharp corners,
+  borderline west={1.5pt}{0pt}{gris}, left=10pt, right=0pt, top=1pt, bottom=1pt,
+  before skip=0.7\baselineskip, after skip=0.7\baselineskip,
+  fonttitle=\sffamily\small\bfseries, coltitle=tinta, attach title to upper,
+  after title={.\ }, title={#1}}
+
+\newcommand{\cp}[1]{\texttt{\detokenize{#1}}}
+\usepackage{enumitem}
+\setlist{itemsep=0.1em,topsep=0.2em}
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize, frame=leftline, framerule=1.5pt,
+  rulecolor=\color{gris}, xleftmargin=10pt, breaklines=true,
+  columns=fullflexible, showstringspaces=false}
+
+\usepackage{hyperref}
+\hypersetup{
+  pdfauthor={Germán Hurtado Rodríguez, Nikolas Moses Kaplan, Rares Andrei Mocanu, Alejandro Párraga Sánchez},
+  pdfsubject={Adquisición y Preparación de Datos, Universidad de Alicante},
+  pdflang={es-ES}, pdfdisplaydoctitle=true, bookmarksnumbered=true,
+  colorlinks=true, linkcolor=tinta, urlcolor=tinta
+}
+\newcommand{\repourl}{https://github.com/NikolasKaplan1/apd-emprendimiento-joven}
+\newcommand{\repo}[1]{\href{\repourl/blob/main/#1}{\cp{#1}}}
+\RedeclareSectionCommand[tocentryformat=\sffamily]{subsection}
+\setkomafont{sectionentry}{\sffamily\bfseries}
+
+\newcommand{\encabezado}[3]{%
+  \thispagestyle{plain.scrheadings}
+  {\sffamily\small\color{gris} Adquisición y Preparación de Datos · Universidad de Alicante · Trabajo final\par}
+  \vspace{0.5em}
+  {\sffamily\LARGE\bfseries #1\par}
+  \vspace{0.3em}
+  {\sffamily\large #2\par}
+  \vspace{0.6em}
+  {\sffamily\small Germán Hurtado Rodríguez, Nikolas Moses Kaplan, Rares Andrei Mocanu y Alejandro Párraga Sánchez\\
+  \color{gris} #3 · \url{\repourl}\par}
+  \vspace{0.4em}
+  \noindent{\color{gris!40}\rule{\linewidth}{0.4pt}}
+  \vspace{0.4em}}
+
+\newcommand{\flujoetl}{%
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=0.32cm,
+  paso/.style={draw=tinta, fill=grisclaro, align=center, inner sep=3pt, text width=2.2cm, minimum height=1.1cm},
+  flecha/.style={-{Stealth[length=1.6mm]}, gris, line width=0.6pt}]
+\node[paso] (a) {\textbf{datos/originales}\\ ficheros tal cual};
+\node[paso, right=of a] (b) {\textbf{4 × f1\_limpiar}\\ un \texttt{.ktr} por bloque};
+\node[paso, right=of b] (c) {\textbf{datos/limpios}\\ 4 CSV en formato largo};
+\node[paso, right=of c] (d) {\textbf{f2\_unificar}\\ unión y Row denormaliser};
+\node[paso, right=of d] (e) {\textbf{CSV unificado}\\ país × año × perfil};
+\node[paso, right=of e] (f) {\textbf{MySQL}\\ staging y almacen};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[flecha] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}}

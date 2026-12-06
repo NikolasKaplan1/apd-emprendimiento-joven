@@ -1,0 +1,677 @@
+\input{preambulo}
+\newcommand{\cabecera}{Diseño, criterios y bloques · 06/11}
+\hypersetup{pdftitle={Diseño conceptual, criterios de limpieza y reparto de bloques}}
+\newcommand{\flechita}{\ensuremath{\rightarrow}}
+\begin{document}
+
+\encabezado{Diseño conceptual, criterios de limpieza y reparto de bloques}{Guía del grupo para empezar el Apartado 4}{Versión del 6 de noviembre de 2026}
+
+Preparamos este documento el 6 de noviembre, después de la clase en la que la profesora nos explicó que el diseño del almacén marca los requisitos de la limpieza. Tiene tres partes. La primera resume dónde estábamos y cómo nos organizamos. La segunda es el diseño conceptual del almacén, que dice qué datos necesitamos y por qué. La tercera fija los criterios comunes de limpieza y los pasos de cada bloque en Pentaho. Recoge lo que sabíamos ese día. Los cambios posteriores están en \repo{DECISIONES.md} y en el documento del 19/11.
+
+\section{Dónde estamos y cómo seguimos}
+
+\subsection{Resumen}
+
+\begin{table}[H]
+\centering
+\caption{El trabajo a 6 de noviembre.}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} L@{}}
+\toprule
+El trabajo & ¿Le compensa a un joven emprender en España frente a Europa? Con datos abiertos del GEM y de Eurostat, de 2015 a 2025, de España, otros 9 países de la UE y la media UE-27 \\
+\fila Dónde estamos & Fuentes buscadas y exploradas (9 fuentes con su ficha en el repositorio y 14 \cp{.ktr} validados). Hoy hemos hecho el diseño conceptual del almacén, que dice qué datos necesitamos, y los criterios comunes de limpieza \\
+Qué toca ahora & Cada uno hace el \cp{.ktr} de limpieza de su bloque, de una sola vez y con todas las tareas del A4. Salen 4 CSV con el mismo formato \\
+\fila Viernes 13/11 & En clase, entre todos, se juntan los 4 CSV en el CSV unificado con \cp{f2_unificar} y el \cp{.kjb}, y se lo enseñamos a la profesora \\
+Después & Con el CSV unificado, el diseño lógico y físico (A3) y la carga en MySQL. Luego las tripletas (A5), los gráficos (A6) y la memoria. La entrega es el 11/12 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reparto de los bloques}
+
+\begin{table}[H]
+\centering
+\caption{Quién hace cada bloque.}
+\begin{tabularx}{\linewidth}{@{}P{3.8cm} P{2.6cm} L P{1.6cm}@{}}
+\toprule
+\tit{Bloque} & \tit{Quién} & \tit{Qué saca} & \tit{Pregunta} \\
+\midrule
+1 · GEM por persona & Germán & Porcentaje de cada perfil que emprende (\cp{tea_calculada}) & P1, P4, P5 \\
+\fila 2 · Riesgo de pobreza, Tiempo y Perfil & Nikolas o Alejandro & Riesgo de pobreza de autónomos y asalariados & P3 \\
+3 · Autoempleo y redundancia & Rares & Autónomos, ocupados y tasa de autoempleo & P4, P5 \\
+\fila 4 · GEM por país y Territorio & Nikolas o Alejandro & TEA oficial y la tabla de países con coordenadas & P1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La fecha límite es el jueves 12/11 por la noche, con cada bloque subido en su rama y con su \emph{pull request}.
+
+\subsection{Cómo hemos llegado hasta aquí}
+
+\begin{table}[H]
+\centering
+\caption{Cronología hasta el 06/11.}
+\begin{tabularx}{\linewidth}{@{}P{1.4cm} L P{4.6cm}@{}}
+\toprule
+\tit{Fecha} & \tit{Qué pasó} & \tit{Consecuencia} \\
+\midrule
+16/10 & Elegimos el tema y un primer diseño con dos hechos (empresas y empleo). El profesor nos pidió explorar todas las columnas y quitar lo que no tuviera datos & Rehicimos el diseño después de explorar las fuentes \\
+\fila 23/10 & La profesora pidió un solo hecho, EMPRENDIMIENTO, con la persona como dimensión, Pentaho obligatorio y un almacén intermedio (\cp{staging}) & Pasamos a un único hecho con la persona como dimensión \\
+30/10 & Pentaho funcionando, el GEM por persona en CSV y la TEA de España cuadrando con la oficial. La profesora pidió integrar el GEM por persona y por país & La TEA oficial de España pasa a ser nuestra comprobación de la limpieza \\
+\fila 05/11 & Búsqueda de fuentes hasta 2025 y exploración en Pentaho (14 \cp{.ktr}, sin perder ninguna fila) & Contamos las filas de cada lectura con \cp{validar_ktr.py} \\
+06/11 & La profesora explicó que el almacén marca los requisitos, es decir, qué campos tiene que tener el CSV. Hicimos el diseño conceptual con lo explorado, y de él salieron los criterios y los bloques & Los criterios de limpieza y los bloques salen de este diseño \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{nota}{Por qué el diseño llega ahora}
+Empezamos buscando y explorando datos sin saber todavía qué forma iba a tener el almacén, así que no sabíamos con qué columnas quedarnos. Cuando la profesora lo explicó el 06/11, hicimos un diseño conceptual provisional con lo que ya sabíamos de los datos. Ese diseño es el que justifica los criterios y las columnas de cada bloque. No es el definitivo: si al unificar aparece algo nuevo, se cambia y se apunta.
+\end{nota}
+
+\subsection{Calendario}
+
+\begin{table}[H]
+\centering
+\caption{Calendario hasta la entrega.}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} L P{1.6cm}@{}}
+\toprule
+\tit{Fechas} & \tit{Qué} & \tit{Apartado} \\
+\midrule
+07/11 a 12/11 & Cada uno, su bloque en su rama (pasos en la sección 3) & A4 \\
+\fila Viernes 13/11 (clase) & \cp{f2_unificar} y \cp{.kjb} entre todos. Enseñar a la profesora el diseño y el CSV unificado, y hacerle las 4 preguntas de la sección 3.13 & A3, A4 \\
+13/11 a 19/11 & Diseño lógico (esquema en estrella) y físico (MySQL Workbench), los scripts SQL de \cp{staging} y \cp{almacen}, y la carga. Se reparte el 13/11 & A3 \\
+\fila 20/11 a 27/11 & Cerrar el A4 con todas las evidencias, los atípicos decididos y lo que diga la profesora & A4 \\
+28/11 a 04/12 & Tripletas con schema.org y las dos visualizaciones & A5, A6 \\
+\fila 05/12 a 11/12 & Memoria, repositorio y entrega & A7, A8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cómo lo contaremos en la memoria}
+
+\begin{table}[H]
+\centering
+\caption{De dónde sale cada apartado de la memoria.}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm} L P{4.6cm}@{}}
+\toprule
+\tit{Apartado} & \tit{Qué contamos} & \tit{De dónde sale} \\
+\midrule
+A2 · Necesidades de datos & Las fuentes, por qué se queda cada una y por qué se descarta el resto & La sección 2.8 y las fichas del repositorio \\
+\fila A3 · Almacén & El proceso de diseño tal como fue: primero un boceto, luego explorar y después el diseño conceptual con los datos ya vistos, cada decisión con su dato (los tramos de edad por los huecos de \cp{ilc_iw01}, los totales porque las tasas no se suman). Después, el lógico y el físico & La sección 2 y \cp{DECISIONES.md} \\
+A4 · Limpieza & Para cada tarea obligatoria, qué se encontró, qué paso de Pentaho se usó y las filas antes y después & \cp{pentaho/evidencias/}\allowbreak\cp{bloque-N.md} \\
+\fila A7 · Memoria & La pregunta, las respuestas a P1, P3, P4 y P5 y qué haríamos en una segunda versión & El CSV unificado y las consultas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la memoria queremos que cada decisión vaya acompañada de un dato comprobado. Tenemos tres comprobaciones fuertes: la TEA calculada coincide con la oficial, lo que demuestra que la limpieza está bien; la redundancia entre \cp{yth_empl_040} y \cp{lfsa_egaps} está comprobada número a número; y contamos los límites, por ejemplo que el GEM por persona acaba en 2022 o que Eurostat no publica algunos datos de mujeres jóvenes autónomas.
+
+\section{Diseño conceptual del almacén (v1)}
+
+Una fila del almacén describe cómo está un perfil de persona (sexo y edad) en un país y un año, por ejemplo «mujeres de 20 a 29 años, España, 2022». En esa fila están su tasa de emprendimiento (GEM), cuántos autónomos hay (Eurostat) y su riesgo de pobreza siendo autónomo o asalariado (Eurostat).
+
+\subsection{Las preguntas de la v1}
+
+Una pregunta entra en la v1 solo si cumple tres condiciones: responde al tema («¿le compensa a un joven emprender en España frente a Europa?»), tiene datos con edad en varios años y cabe en el mismo hecho que las demás.
+
+\begin{table}[H]
+\centering
+\caption{Preguntas candidatas.}
+\begin{tabularx}{\linewidth}{@{}P{4.6cm} P{1.3cm} L@{}}
+\toprule
+\tit{Pregunta} & \tit{Versión} & \tit{Motivo} \\
+\midrule
+P1 · ¿Se emprende más en España que en Europa? & v1 & Es la base. GEM por persona 2015-2022 y GEM por país 2015-2025, los 10 países \\
+\fila P3 · ¿Le compensa a un joven ser autónomo? & v1 & Es la pregunta del tema. \cp{ilc_iw01} da el riesgo de pobreza de autónomos y asalariados por edad hasta 2025 \\
+P4 · ¿Cuánto autoempleo joven hay y dónde? & v1 & \cp{lfsa_egaps} y \cp{yth_empl_040} traen autónomos y ocupados por edad, sexo y país, casi sin huecos \\
+\fila P5 · ¿Emprenden más mujeres u hombres? & v1 & No cuesta nada, porque todas las fuentes de la v1 traen el sexo \\
+P6 · ¿En qué sectores? & v2 & El GEM solo trae el sector en 2020 (versión UE). \cp{lfsa_esgan2} sí lo trae, pero solo con el tramo 15-24, que no encaja con el resto \\
+\fila P7 · ¿Qué estudios tienen? & v2 & Solo el GEM trae estudios. \cp{ilc_iw01} no, así que la dimensión quedaría a medias \\
+P2 · ¿Cuántas empresas sobreviven? & v2 & \cp{bd_size} cuenta empresas, no personas. Es otra granularidad y necesitaría otro hecho \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Etapa 1: el proceso que se modela}
+
+La situación emprendedora y laboral de la población de 18 a 64 años, en España, otros 9 países de la UE y la media UE-27, de 2015 a 2025. No se modelan las empresas (altas, bajas y supervivencia), que quedan para la v2.
+
+\subsection{Etapa 2: la granularidad}
+
+Una fila es un país × un año × un perfil (sexo y grupo de edad). No elegimos una fila por persona porque Eurostat solo da datos por país, ya agregados, y una fila por persona solo la tendría el GEM. Para meter las dos fuentes en un único hecho, como pidió la profesora el 23/10, el GEM se agrupa al nivel de Eurostat. Es la granularidad más fina que comparten todas las fuentes.
+
+\begin{table}[H]
+\centering
+\caption{Grupos de edad (comprobados en los CSV).}
+\begin{tabularx}{\linewidth}{@{}P{1.6cm} P{1.4cm} L@{}}
+\toprule
+\tit{Grupo} & \tit{Edades} & \tit{Motivo} \\
+\midrule
+Joven & 20-29 & Es el único tramo joven que tienen todas las fuentes. \cp{ilc_iw01} trae \cp{Y20-29}, \cp{lfsa_egaps} trae \cp{Y20-24} y \cp{Y25-29} (se suman) y el GEM tiene la edad exacta \\
+\fila Adulto & 30-64 & Para comparar a los jóvenes con el resto. Sale del GEM y de \cp{lfsa_egaps} \\
+Todos & 18-64 & Es el tramo oficial del GEM (con él sale la TEA publicada) y el de \cp{ilc_iw01} (\cp{Y18-64}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No usamos tramos de 5 años (20-24 y 25-29) porque en \cp{ilc_iw01}, para los autónomos de los 10 países y la UE-27 (121 filas por combinación), el tramo \cp{Y20-24} está vacío en 59 filas del total y en 120 de mujeres, mientras que \cp{Y20-29} solo está vacío en 11. Con tramos de 5 años la P3 se quedaría sin datos.
+
+Los países son España, Alemania, Países Bajos, Polonia, Suecia, Eslovaquia, Eslovenia, Croacia, Grecia y Luxemburgo, más la UE-27 (solo para las medidas de Eurostat). Son los únicos de la UE con GEM por persona los 8 años de 2015 a 2022.
+
+\subsection{Etapa 3: las dimensiones}
+
+\begin{table}[H]
+\centering
+\caption{Dimensiones del almacén.}
+\begin{tabularx}{\linewidth}{@{}P{1.8cm} P{5cm} P{2.2cm} L@{}}
+\toprule
+\tit{Dimensión} & \tit{Atributos} & \tit{Jerarquía} & \tit{Motivo} \\
+\midrule
+Territorio & Código ISO (\cp{ES}), código Eurostat (\cp{EL} para Grecia), nombre del GEM (\cp{Spain}), nombre en español, si es agregado (UE-27) o país, identificador de Wikidata, capital, latitud y longitud & País \flechita{} UE-27 & P1 y P4 comparan países. Los tres códigos son los que hay que integrar, porque cada fuente nombra el país a su manera. Wikidata y las coordenadas son el enriquecimiento del A4 y sirven para el mapa del A6 y las tripletas del A5 \\
+\fila Tiempo & Año y periodo (antes de la COVID 2015-2019, COVID 2020-2021, después 2022-2025) & Año \flechita{} Periodo & Todas las fuentes son anuales. El periodo permite ver si la COVID cambió algo \\
+Perfil & Sexo (hombre, mujer, total), grupo de edad (joven, adulto, todos) y sus edades & Ninguna (dos atributos independientes) & Es la persona como dimensión que pidió la profesora el 23/10. Responde P4 (joven) y P5 (sexo) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La fila EU27 del Territorio es la media de los 27 países que publica Eurostat, no la suma de nuestros 10. Por eso solo lleva medidas de Eurostat y nunca se suma con los países.
+
+El Perfil incluye \cp{total} y \cp{todos} porque las tasas no se pueden sumar: la tasa de todos los jóvenes no es la suma de la de hombres y la de mujeres. Eurostat ya da esos totales calculados (\cp{sex = T}) y nosotros los guardamos igual, como un perfil más, así que hay 9 perfiles (3 sexos × 3 grupos). La regla para las consultas es no sumar nunca entre perfiles, sino filtrar el perfil que se quiere. Por la misma razón el Perfil no tiene jerarquía: joven, adulto y todos no forman niveles uno dentro de otro como Año \flechita{} Periodo, porque «todos» ya incluye a los otros dos y está guardado aparte. Las jerarquías del diseño están en Territorio y Tiempo.
+
+\subsection{Etapa 4: las medidas}
+
+\begin{table}[H]
+\centering
+\caption{Medidas del hecho.}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm} P{3cm} P{3.2cm} P{1.3cm} L@{}}
+\toprule
+\tit{Medida} & \tit{Qué es} & \tit{Fuente} & \tit{Años} & \tit{Aditividad} \\
+\midrule
+\cp{tea_calculada} & Porcentaje del perfil que está emprendiendo & GEM por persona, Σ(peso × TEA) ÷ Σ(peso) & 2015-2022 & No aditiva (tasa) \\
+\fila \cp{encuestados} & Personas del GEM detrás de la tasa & GEM por persona, contando filas & 2015-2022 & Aditiva. Sirve para avisar cuando la tasa sale de muy pocas personas \\
+\cp{tea_publicada} & TEA oficial del GEM & GEM por país & 2015-2025 & No aditiva. Solo en el perfil «total, todos» \\
+\fila \cp{autonomos_miles} & Autónomos (\cp{SELF}) & \cp{yth_empl_040} (joven) y \cp{lfsa_egaps} (adulto y todos) & 2015-2025 & Semiaditiva: se suma entre países, no entre años \\
+\cp{ocupados_miles} & Personas ocupadas (\cp{EMP}) & \cp{lfsa_egaps} & 2015-2025 & Semiaditiva \\
+\fila \cp{tasa_autoempleo} & Porcentaje de ocupados que son autónomos & Derivada: autónomos ÷ ocupados × 100 & 2015-2025 & No aditiva \\
+\cp{pobreza_autonomos} & Porcentaje de autónomos en riesgo de pobreza (\cp{NSAL}) & \cp{ilc_iw01} & 2015-2025 & No aditiva \\
+\fila \cp{pobreza_asalariados} & Porcentaje de asalariados en riesgo de pobreza (\cp{SAL}) & \cp{ilc_iw01} & 2015-2025 & No aditiva \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tener \cp{tea_calculada} y \cp{tea_publicada} nos da dos cosas para el A4. La primera es una validación: las dos miden lo mismo de 2015 a 2022, y si coinciden queda demostrado que la limpieza y los pesos están bien (en España ya cuadra: 6,15\,\% calculada en 2019 frente al 6,2\,\% publicado con un decimal). La segunda es la integración del GEM por persona y por país que pidió la profesora el 30/10, y además el GEM por país alarga la P1 hasta 2025.
+
+Hay huecos que aceptamos y que contaremos en la memoria: \cp{tea_calculada} está vacía de 2023 a 2025 porque el GEM todavía no ha publicado esos datos por persona; las medidas del GEM están vacías en la UE-27 porque el GEM no da una media europea; \cp{pobreza_*} está vacía en «adulto 30-64» porque \cp{ilc_iw01} no trae ese tramo, y también en muchas filas de mujeres jóvenes (datos poco fiables que Eurostat no publica); y \cp{tea_publicada} solo existe en el perfil total.
+
+\subsection{Resultado en la notación de clase}
+
+\begin{lstlisting}
+HECHO: Emprendimiento
+Granularidad: una fila = un país, en un año, para un perfil (sexo y grupo de edad)
+
+DIMENSIONES:
+  - Territorio  (código ISO, código Eurostat, nombre GEM, nombre, es_agregado,
+                 id Wikidata, capital, latitud, longitud)   jerarquía País -> UE-27
+  - Tiempo      (año, periodo)                               jerarquía Año -> Periodo
+  - Perfil      (sexo, grupo de edad, edad mínima, edad máxima)
+
+MEDIDAS:
+  - tea_calculada        (no aditiva)
+  - encuestados          (aditiva)
+  - tea_publicada        (no aditiva)
+  - autonomos_miles      (semiaditiva)
+  - ocupados_miles       (semiaditiva)
+  - tasa_autoempleo      (no aditiva, derivada = autónomos / ocupados)
+  - pobreza_autonomos    (no aditiva)
+  - pobreza_asalariados  (no aditiva)
+
+ATRIBUTOS DE CALIDAD (una bandera si/no por medida de Eurostat):
+  - autonomos_miles_fiable, ocupados_miles_fiable,
+    pobreza_autonomos_fiable, pobreza_asalariados_fiable
+\end{lstlisting}
+
+Eurostat marca con \cp{u} los datos poco fiables. Para no perder ese aviso en el almacén, cada medida que se lee de Eurostat lleva al lado una columna \cp{<medida>_fiable} (\cp{si} o \cp{no}). La tasa de autoempleo se marca a partir de las banderas de autónomos y ocupados. En cuanto al tamaño, son como máximo 11 territorios × 11 años × 9 perfiles = 1.089 filas, una tabla pequeña y fácil de revisar a mano.
+
+\subsection{Qué pregunta responde cada parte}
+
+\begin{table}[H]
+\centering
+\caption{Medidas y filtros por pregunta.}
+\begin{tabularx}{\linewidth}{@{}P{1.5cm} P{6.2cm} L@{}}
+\toprule
+\tit{Pregunta} & \tit{Medidas} & \tit{Filtro} \\
+\midrule
+P1 & \cp{tea_calculada}, \cp{tea_publicada}, \cp{tasa_autoempleo} & Perfil «total, todos», España frente a cada país y a la UE-27 \\
+\fila P3 & \cp{pobreza_autonomos} frente a \cp{pobreza_asalariados} & Perfil «total, joven» frente a «total, todos» \\
+P4 & \cp{autonomos_miles}, \cp{tasa_autoempleo}, \cp{tea_calculada} & Perfil «total, joven», por país (mapa con las coordenadas) \\
+\fila P5 & \cp{tea_calculada}, \cp{tasa_autoempleo} & Perfil «hombre» frente a «mujer» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Fuentes que quedan fuera de la v1}
+
+\begin{table}[H]
+\centering
+\caption{Fuentes descartadas para la v1 (para el A2).}
+\begin{tabularx}{\linewidth}{@{}P{6cm} L@{}}
+\toprule
+\tit{Fuente} & \tit{Motivo} \\
+\midrule
+\cp{demo_pjangroup} & No hace falta: la tasa de autoempleo sale de \cp{lfsa_egaps} \\
+\fila \cp{ilc_di05}, \cp{ilc_li04} & Sin tramo joven (16-64 como mínimo) \\
+\cp{lfsa_esgan2}, \cp{lfsa_esgaed} & Sector y estudios, para la v2 (P6 y P7) \\
+\fila \cp{bd_size}, \cp{bd_l_form} & Cuentan empresas, no personas (P2, v2) \\
+\cp{lfso_17*} & Solo 2017 y sin edad \\
+\fila GEM NES, OCDE, Banco Mundial, INE, Seguridad Social, Ministerio & Otro tema, solo España o sin edad \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Requisitos de los datos: de cada fuente a cada campo}
+
+\paragraph{La forma del CSV (criterio C11).} Cada bloque escribe su CSV limpio en formato largo, una fila por valor, con las mismas columnas en todos los bloques, para que el paso de unión (C15) los junte sin problemas:
+
+\begin{lstlisting}
+pais, anio, sexo, tramo_edad, grupo_edad, indicador, valor, unidad, fuente, fiable, nota
+\end{lstlisting}
+
+Después, \cp{f2_unificar} une los bloques y pasa los indicadores a columnas con un \emph{Row denormaliser}, agrupando por \cp{pais, anio, sexo, grupo_edad}. Las columnas \cp{fiable} de las medidas de Eurostat también pasan a columnas (\cp{pobreza_autonomos_fiable}\dots). El resultado es una fila por celda del hecho con una columna por medida, que es el CSV unificado que se carga en \cp{almacen}. Por ejemplo, las filas largas \cp{ES, 2024, total, 20-29, joven, pobreza_autonomos, ..., ilc_iw01, si} y \cp{ES, 2024, total, 20-29, joven, pobreza_asalariados, ..., ilc_iw01, si} se convierten en una sola fila del unificado con las columnas \cp{pobreza_autonomos} y \cp{pobreza_asalariados}.
+
+\begin{xltabular}{\linewidth}{@{}P{1.75cm} P{2cm} P{2.9cm} P{2.8cm} P{2.3cm} L@{}}
+\caption{Las claves, iguales en todos los bloques.}\\
+\toprule
+\tit{Campo} & \tit{Valores} & \tit{GEM por persona} & \tit{GEM por país} & \tit{Eurostat} & \tit{Wikidata} \\
+\midrule
+\endhead
+\cp{pais} & ISO-2 de los 10 países y \cp{EU27} & \cp{ctryalp} (ya trae \cp{GR}) & No trae código. Se cruza \cp{economy} (\cp{Spain}) con \cp{nombre_gem} de la tabla de referencia & \cp{geo}. \cp{EL} \flechita{} \cp{GR} y \cp{EU27_2020} \flechita{} \cp{EU27} & \cp{iso2} \\
+\fila \cp{anio} & 2015-2025, entero & \cp{yrsurv} (\cp{2019.0} \flechita{} \cp{2019}) & \cp{year} & \cp{TIME_PERIOD} & No aplica \\
+\cp{sexo} & \cp{hombre}, \cp{mujer}, \cp{total} & \cp{gender}: \cp{1.0} hombre, \cp{2.0} mujer, \cp{-1} y \cp{-2} nulos. El total se calcula sin filtrar el sexo & Solo total & \cp{sex}: \cp{M}, \cp{F}, \cp{T} & No aplica \\
+\fila \cp{grupo_edad} & \cp{joven}, \cp{adulto}, \cp{todos} & \cp{age} exacta: 20-29 joven, 30-64 adulto, 18-64 todos (todos se calcula aparte) & Solo todos & Según cada medida (abajo) & No aplica \\
+\cp{tramo_edad} & La edad real que usa la fuente, como traza & \cp{20-29}, \cp{30-64}, \cp{18-64} & \cp{18-64} & \cp{20-29}, \cp{30-64}, \cp{15-64} o \cp{18-64} & No aplica \\
+\bottomrule
+\end{xltabular}
+
+El GEM por persona agrupado en el perfil «todos» incluye a las personas de 18 y 19 años, pero en «joven» no entran. Es intencionado, para que el grupo joven sea igual en todas las fuentes.
+
+\begin{xltabular}{\linewidth}{@{}P{3.2cm} P{3.1cm} P{2.2cm} L P{1.15cm}@{}}
+\caption{Las medidas: fuente, columna y cálculo en Pentaho.}\\
+\toprule
+\tit{Medida} & \tit{Fuente y filtro} & \tit{Columna del valor} & \tit{Cálculo en Pentaho} & \tit{Bloque} \\
+\midrule
+\endhead
+\cp{tea_calculada} & GEM por persona 2015-2019 y 2021-2022 (mundo, unificado por Germán) y 2020 del GEM UE. Edad 18-64, los 10 países & \cp{TEA} (\cp{TEAyy} en el UE, \cp{0.0} no y \cp{1.0} sí) y el peso \cp{weight} (\cp{WEIGHT_L} en el UE) & \emph{Calculator} peso × TEA, luego \emph{Group by} sumando peso × TEA y peso, y dividir × 100. Cuatro agrupaciones para los 9 perfiles: sexo y grupo, solo grupo (\cp{sexo = total}), solo sexo (\cp{grupo_edad = todos}) y ninguna (\cp{total}, \cp{todos}) & 1 \\
+\fila \cp{encuestados} & Igual que la anterior & Ninguna & \emph{Group by} contando filas & 1 \\
+\cp{tea_publicada} & \cp{gem_indicadores_pais}, 2015-2025, los 10 países & \emph{Total early-stage Entrepreneurial Activity (TEA)} & Ninguno. \cp{sexo = total}, \cp{grupo_edad = todos} & 4 \\
+\fila \cp{autonomos_miles} & Joven de \cp{yth_empl_040} (\cp{age = Y20-29}, \cp{isced11 = TOTAL}). Adulto y todos de \cp{lfsa_egaps} (\cp{wstatus = SELF}) & \cp{OBS_VALUE} & Joven tal cual. Adulto = suma de los siete tramos \cp{Y30-34} a \cp{Y60-64}. Todos = \cp{Y15-64}. Si falta un sumando, el resultado es nulo (C6) & 3 \\
+\cp{ocupados_miles} & \cp{lfsa_egaps}, \cp{wstatus = EMP} & \cp{OBS_VALUE} & Joven = \cp{Y20-24} + \cp{Y25-29}, adulto = suma de \cp{Y30-34} a \cp{Y60-64}, todos = \cp{Y15-64}. No tiene ningún vacío & 3 \\
+\fila \cp{tasa_autoempleo} & Sale de las dos anteriores & Ninguna & \emph{Calculator}: autónomos ÷ ocupados × 100 & 3 \\
+\cp{pobreza_autonomos} & \cp{ilc_iw01}, \cp{wstatus = NSAL} & \cp{OBS_VALUE}, y \cp{OBS_FLAG} va a \cp{nota} y \cp{fiable} & Joven = \cp{Y20-29}, todos = \cp{Y18-64}. Adulto no existe (nulo) & 2 \\
+\fila \cp{pobreza_asalariados} & \cp{ilc_iw01}, \cp{wstatus = SAL} & Igual que la anterior & Igual que la anterior & 2 \\
+\bottomrule
+\end{xltabular}
+
+\begin{nota}{Por qué los autónomos jóvenes salen de yth\_empl\_040 (comprobado el 06/11)}
+Los dos datos son redundantes y cuadran: en España 2024, \cp{lfsa_egaps} da 16,8 + 46,2 = 63,0 mil autónomas de 20-29 años, y \cp{yth_empl_040} da 63,0 directamente; lo mismo ocurre con los hombres (116,1) y con el total (179,1). Además, \cp{yth_empl_040} tiene menos huecos: en las mujeres de 20-24, \cp{lfsa_egaps} está vacío en 43 de 120 filas y la suma sale nula, mientras que \cp{yth_empl_040} (20-29) solo está vacío en 3 de 121. Con esto cubrimos la tarea de redundancia del A4: comprobamos que las dos fuentes coinciden y usamos la más completa.
+\end{nota}
+
+\begin{table}[H]
+\centering
+\caption{Las dimensiones: de dónde sale cada campo.}
+\begin{tabularx}{\linewidth}{@{}P{1.8cm} P{4.2cm} L P{1.15cm}@{}}
+\toprule
+\tit{Tabla} & \tit{Campo} & \tit{De dónde} & \tit{Bloque} \\
+\midrule
+Territorio & \cp{pais}, \cp{nombre_en}, \cp{id_wikidata}, \cp{capital} & Wikidata (\cp{iso2}, \cp{nombre_en}, \cp{pais}, \cp{capital_es}). La fila EU27 se añade a mano con un \emph{Data grid} & 4 \\
+\fila Territorio & \cp{codigo_eurostat} (\cp{EL}), \cp{nombre_gem} (\cp{Netherlands}), \cp{nombre_es} y \cp{es_agregado} & \emph{Data grid}. Es la tabla de referencia para integrar. El nombre en español sale de aquí porque Wikidata dice «Reino de los Países Bajos» & 4 \\
+Territorio & \cp{latitud}, \cp{longitud} & El CSV de Wikidata no las trae todavía. Hay que añadir la propiedad P625 a la consulta de \cp{scripts/}\allowbreak\cp{descargar_wikidata_paises.sh} & 4 \\
+\fila Tiempo & \cp{anio}, \cp{periodo} & Se generan (\emph{Generate rows} o \emph{Data grid}) de 2015 a 2025 & 2 \\
+Perfil & \cp{sexo}, \cp{grupo_edad}, \cp{edad_min}, \cp{edad_max} & \emph{Data grid} con los 9 perfiles & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En Wikidata los Países Bajos aparecen como «Kingdom of the Netherlands» y con \cp{ue = false}, así que el cruce con el GEM por país (\cp{Netherlands}) falla si no se corrige en la tabla de referencia. En el A4 lo contaremos como corrección de errores e integración.
+
+\subsection{Si sobra tiempo (v2)}
+
+\begin{enumerate}
+  \item Añadir a la misma fila del GEM \cp{miedo_fracaso}, \cp{ve_oportunidades} y \cp{cree_saber}, que ya están en el GEM unificado de Germán. Es lo que menos trabajo supone.
+  \item Una dimensión Sector con \cp{lfsa_esgan2} (P6).
+  \item Un segundo hecho, EMPRESAS, con \cp{bd_size} (P2), que comparta Territorio y Tiempo (esquema en constelación).
+\end{enumerate}
+
+\section{Criterios comunes de limpieza y pasos de cada bloque}
+
+\subsection{La idea general}
+
+Hay cuatro bloques, cada uno con un \cp{.ktr} que lee sus fuentes, las limpia de una sola vez y escribe un CSV con el mismo formato que los demás. Un \cp{.ktr} final, \cp{f2_unificar}, junta los cuatro CSV y los pasa a una columna por medida; ese es el CSV unificado que se carga en MySQL. Por último, un trabajo \cp{.kjb} lo lanza todo en orden, que es la orquestación que pidió la profesora.
+
+\flujoetl
+
+\subsection{Lo que dijo la profesora el 06/11}
+
+Lo explicó en clase y después al revisar el \cp{.ktr} del GEM.
+
+\begin{table}[H]
+\centering
+\caption{Indicaciones de la profesora y cómo las aplicamos.}
+\begin{tabularx}{\linewidth}{@{}L P{6.2cm}@{}}
+\toprule
+\tit{Lo que dijo} & \tit{Qué hacemos} \\
+\midrule
+Si una fuente trae lo mismo en años distintos, se junta en un solo conjunto de datos & El GEM por persona, como hizo Germán \\
+\fila De 1.000 columnas, quedarse con unas 10, solo las que hacen falta & Cada bloque tiene su lista, sacada del diseño \\
+Hay dos formas válidas: limpiar de una vez o usar un CSV intermedio explicado en una carpeta & De una vez. Cada \cp{.ktr} sale ya limpio \\
+\fila Hace falta un trabajo que lance los ETL y después genere el CSV unificado & El \cp{.kjb} \\
+Los criterios tienen que ser comunes y conocerlos todos & Este documento \\
+\fila Si una tarea obligatoria no encaja, se habla con ella y se apunta & En \cp{pentaho/evidencias/bloque-N.md} \\
+El diseño conceptual va primero, porque el almacén marca los requisitos & Hecho, es la sección 2 \\
+\fila Ordenar por país y año antes de unir, juntar con un paso de unión y entender los errores de conversión & Criterios 14, 15 y 16 \\
+Los atípicos se miran con al menos un par de visualizaciones y la decisión se escribe & Gráfico de caja y de líneas por año en cada bloque \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Los 16 criterios comunes}
+
+\begin{xltabular}{\linewidth}{@{}P{0.5cm} P{1.9cm} L P{4.4cm}@{}}
+\caption{Criterios que aplican todos los bloques.}\\
+\toprule
+\tit{C} & \tit{Qué} & \tit{Regla} & \tit{Ejemplo de nuestros datos} \\
+\midrule
+\endhead
+1 & Países & \cp{pais} en ISO-2. Solo \cp{ES}, \cp{DE}, \cp{NL}, \cp{PL}, \cp{SE}, \cp{SK}, \cp{SI}, \cp{HR}, \cp{GR}, \cp{LU}, y \cp{EU27} en Eurostat & Eurostat pone \cp{EL} y \cp{EU27_2020}, que pasan a \cp{GR} y \cp{EU27} \\
+\fila 2 & Años & \cp{anio} entero, de 2015 a 2025 & El GEM trae \cp{2019.0} \\
+3 & Sexo & \cp{sexo} = \cp{hombre}, \cp{mujer} o \cp{total} & Eurostat usa \cp{M}, \cp{F} y \cp{T}. El GEM, \cp{1} y \cp{2}, y \cp{-1} y \cp{-2} son nulos \\
+\fila 4 & Edad & \cp{grupo_edad} = \cp{joven} (20-29), \cp{adulto} (30-64) o \cp{todos} (18-64). \cp{tramo_edad} guarda la edad real que usa la fuente & En \cp{lfsa_egaps} «todos» es \cp{Y15-64}, así que \cp{tramo_edad = 15-64} \\
+5 & Números & Se leen como texto y se convierten en un paso aparte, con punto decimal & Los pesos \cp{1.22e-15} del GEM 2021 paraban la lectura \\
+\fila 6 & Vacíos & Vacío, \cp{:}, \cp{-}, \cp{-1} y \cp{-2} pasan a nulo, nunca a 0 & Un \cp{-} no significa «cero autónomos» \\
+7 & No inventar & Sin interpolar ni rellenar con medias. El dato se busca en otra fuente o se renuncia a él & El 2020 del GEM sale del fichero UE \\
+\fila 8 & Fiabilidad & La bandera de Eurostat va a \cp{nota}. Si lleva \cp{u}, \cp{fiable = no}. No se borra & En \cp{ilc_iw01}, los autónomos de 20-29 llevan \cp{u} en 30 valores del total y en 111 contando los tres sexos \\
+9 & Columnas & Solo las del propio bloque & Fuera \cp{DATAFLOW}, \cp{LAST UPDATE}, \cp{freq} y \cp{CONF_STATUS} \\
+\fila 10 & Nombres & Minúsculas, sin tildes ni espacios, con \cp{_} y sin empezar por número & \emph{Total early-stage Entrepreneurial Activity (TEA)} \flechita{} \cp{tea_publicada} \\
+11 & Salida & CSV en \cp{datos/limpios/}, UTF-8, separador \cp{,}, con cabecera y en formato largo: \cp{pais, anio, sexo, tramo_edad, grupo_edad, indicador, valor, unidad, fuente, fiable, nota} & Una fila por valor, así los cuatro CSV tienen las mismas columnas \\
+\fila 12 & El \cp{.ktr} & \cp{f1_limpiar_<bloque>.ktr} en \cp{pentaho/}, con rutas relativas y el nombre del autor en \emph{Transformation properties}. Cada paso de una tarea empieza por su número (\cp{T2 vacíos a nulo}) & Así se ve en Spoon qué tarea cumple cada paso \\
+13 & Evidencias & Cada tarea deja una fila en \cp{pentaho/evidencias/bloque-N.md} (un archivo por bloque, para que las ramas no choquen) con la tarea, qué se encontró, qué paso se usó, las filas antes y después y la decisión con su motivo. El autor va al principio del archivo & De ahí sale el A4 de la memoria \\
+\fila 14 & Orden & \emph{Sort rows} por \cp{pais}, \cp{anio}, \cp{sexo} y \cp{grupo_edad} antes de escribir & Lo pidió la profesora \\
+15 & Unir & Las ramas se juntan con un paso de unión, no todas directamente a la salida & El paso avisa si una rama trae campos distintos \\
+\fila 16 & Depurar & Si falla una conversión, se desactivan las ramas una a una, se lee el error de la consola y se decide una regla (nulo o marca). Para forzar texto, \emph{Select values} \flechita{} \emph{Meta-data} \flechita{} \emph{String} & De número a texto nunca falla, y al revés sí \\
+\bottomrule
+\end{xltabular}
+
+Las 7 tareas obligatorias del A4 son T1 errores, T2 faltantes, T3 redundancia, T4 características, T5 enriquecer, T6 atípicos y T7 validar. Si una no aplica en un bloque, se apunta la comprobación que lo demuestra, como dijo la profesora el 30/10.
+
+\subsection{Orden de las fases}
+
+Las fases no se mezclan. Primero el A4: cada uno hace solo su \cp{.ktr}, con todas sus tareas, incluida la T6, y el gráfico de caja de los atípicos se hace con sus datos dentro de su bloque, antes de escribir el CSV. Cuando estén los cuatro CSV, se hacen \cp{f2_unificar} y el \cp{.kjb} entre todos. Después viene el A3 (diseño lógico y físico en Workbench y carga en MySQL), con el CSV unificado ya hecho. Todos tienen un trabajo parecido y tocan casi todas las tareas, para que todos aprendamos lo mismo y lo podamos defender.
+
+\subsection{Bloque 1: GEM por persona (tea\_calculada y encuestados)}
+
+Saca el porcentaje de cada perfil que está emprendiendo, en cada país y año de 2015 a 2022.
+
+\begin{table}[H]
+\centering
+\caption{Bloque 1: ficheros, columnas y filtros.}
+\begin{tabularx}{\linewidth}{@{}P{2cm} L@{}}
+\toprule
+Ficheros & Salida de \cp{GEM_unificar_anios.ktr} de Germán (2015-2019, 2021 y 2022) y \cp{gem_aps_persona_ue/gem_aps_persona_ue_2020.csv} \\
+\fila Columnas & \cp{ctryalp}, \cp{yrsurv}, \cp{gender}, \cp{age}, \cp{TEA} y \cp{weight}. En el fichero de 2020 son \cp{TEAyy} y \cp{WEIGHT_L} \\
+Filtros & Los 10 países, edad de 18 a 64 y peso mayor que 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Bloque 1: tareas.}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} L@{}}
+\toprule
+\tit{Tarea} & \tit{Qué hacer y por qué} \\
+\midrule
+T2 · Faltantes & Añadir 2020 desde el GEM UE, porque el mundial no lo trae y sacarlo de otra fuente es «conseguir el dato». Quitar las filas sin sexo: en los 10 países y de 18 a 64 años son 4 en 2015, 3 en 2016 y 8 en 2021. El filtro de peso mayor que 0 quita además 68 filas de 2021 con peso 0 \\
+\fila T1 · Errores & \cp{2019.0} \flechita{} \cp{2019}. Renombrar \cp{TEAyy} y \cp{WEIGHT_L} para que 2020 encaje con el resto \\
+T3 · Redundancia & Quitar las columnas que no usa el almacén \\
+\fila T4 · Características & Edad a grupo (\emph{Number range}: 20-29 joven y 30-64 adulto) y \cp{gender} a hombre o mujer (\emph{Value mapper}). Luego peso × TEA (\emph{Calculator}) y \emph{Group by} sumando peso × TEA y peso y contando filas. La tasa es la división × 100. Se agrupa cuatro veces para tener los 9 perfiles \\
+T6 · Atípicos & Revisar los 42 pesos casi nulos de 2021 y los más altos (hasta 16,56) y proponer qué hacer \\
+\fila T7 · Validar & La TEA de España (18-64, total) tiene que dar 6,15\,\% (2019), 5,19\,\% (2020), 5,52\,\% (2021) y 5,96\,\% (2022), que redondeada a un decimal es la que publica el GEM (6,2, 5,2, 5,5 y 6,0). También cuadra de 2015 a 2018 (5,70, 5,23, 6,19 y 6,39 frente a 5,7, 5,2, 6,2 y 6,4). Lo calculamos aparte el 06/11 y falta sacarlo en Pentaho \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La salida es \cp{datos/limpios/gem_persona.csv}, con los indicadores \cp{tea_calculada} y \cp{encuestados}. Se agrupa cuatro veces porque una tasa no se suma: la TEA de todos los jóvenes no es la de los hombres más la de las mujeres, así que hay que calcularla aparte agrupando sin el sexo, y lo mismo pasa con la edad. Salen cuatro combinaciones: sexo y grupo, solo grupo (\cp{sexo = total}), solo sexo (\cp{grupo = todos}) y ninguno (\cp{total}, \cp{todos}).
+
+\paragraph{Pasos en Spoon.}
+\begin{enumerate}[leftmargin=*]
+  \item Abrir \cp{pentaho/GEM_unificar_anios.ktr} y hacer \emph{Save as} \cp{pentaho/f1_limpiar_gem_persona.ktr}. Borrar el paso de salida «GEM unificado», porque ahora se limpia de una vez.
+  \item En cada «Unificar 2015» a «Unificar 2022», quedarse solo con \cp{ctryalp}, \cp{yrsurv}, \cp{gender}, \cp{age}, \cp{TEA} y \cp{weight} (T3).
+  \item Añadir un \emph{CSV file input} «CSV 2020» que lea \cp{gem_aps_persona_ue_2020.csv} con ruta relativa al \cp{.ktr} (\cp{${Internal.Entry.Current.Directory}}, y desde ahí \cp{../datos/}\allowbreak\cp{originales/}\allowbreak\cp{gem_aps_persona_ue/}), todo como texto. Detrás, un \emph{Select values} «T2 añadir 2020» con las mismas 6 columnas y en el mismo orden, renombrando \cp{TEAyy} \flechita{} \cp{TEA} y \cp{WEIGHT_L} \flechita{} \cp{weight} (T1).
+  \item Juntar las 8 ramas en el paso de unión (C15). Si Spoon avisa de que las ramas no tienen los mismos campos, revisar el paso 2.
+  \item \emph{Value mapper} «T4 sexo» sobre \cp{gender}, con \cp{1.0} \flechita{} \cp{hombre} y \cp{2.0} \flechita{} \cp{mujer}. Lo demás queda vacío.
+  \item \emph{Select values} \flechita{} \emph{Meta-data} «T1 tipos»: \cp{yrsurv} \flechita{} \cp{anio} (Integer), y \cp{age}, \cp{TEA} y \cp{weight} a Number (C5). Si falla, aplicar C16.
+  \item \emph{Filter rows} «T2 filtrar»: \cp{ctryalp} en la lista de los 10 países (\emph{IN LIST}, separados por \cp{;}), \cp{age} de 18 a 64, \cp{weight} mayor que 0 y \cp{gender} no vacío. Apuntar en las evidencias cuántas filas se descartan.
+  \item \emph{Number range} «T4 grupo de edad» sobre \cp{age}: de 20 a 30, \cp{joven}; de 30 a 65, \cp{adulto}. El resto (18 y 19) queda vacío. El límite superior no se incluye.
+  \item \emph{Calculator} «T4 peso por TEA» con \cp{peso_tea = weight × TEA}.
+  \item Cuatro \emph{Memory group by} (no hace falta ordenar antes), sumando \cp{peso_tea} y \cp{weight} y contando filas (\cp{encuestados}). El primero por \cp{ctryalp, anio, gender, grupo_edad}, quitando antes los de grupo vacío. El segundo por \cp{ctryalp, anio, grupo_edad}, también sin grupo vacío, y luego \emph{Add constants} con \cp{sexo = total}. El tercero por \cp{ctryalp, anio, gender} con \cp{grupo_edad = todos}. El cuarto por \cp{ctryalp, anio} con \cp{total} y \cp{todos}.
+  \item Unir los cuatro (C15) y \emph{Calculator} con \cp{tea_calculada = suma_peso_tea ÷ suma_weight × 100}.
+  \item \emph{Row normaliser} para pasar \cp{tea_calculada} y \cp{encuestados} a filas (\cp{indicador}, \cp{valor}). Con \emph{Value mapper}, \cp{tramo_edad} (joven \flechita{} \cp{20-29}, adulto \flechita{} \cp{30-64}, todos \flechita{} \cp{18-64}) y \cp{unidad} (\texttt{\%} o \cp{personas}). Con \emph{Add constants}, \cp{fuente = GEM APS}, \cp{fiable = si} y \cp{nota} vacía. \cp{ctryalp} pasa a \cp{pais} y \cp{gender} a \cp{sexo}.
+  \item T7: \emph{Filter rows} con \cp{pais = ES}, \cp{sexo = total} y \cp{grupo_edad = todos}, y en el \emph{Preview} comparar con 6,15, 5,19, 5,52 y 5,96 (2019 a 2022). Redondeado a un decimal tiene que dar lo que publica el GEM.
+  \item \emph{Select values} con el orden de C11, \emph{Sort rows} (C14) y \emph{Text file output} \flechita{} \cp{datos/limpios/gem_persona.csv}.
+\end{enumerate}
+
+Para la T6 de este bloque se hace un gráfico de caja de \cp{weight} por año y uno de líneas de \cp{tea_calculada} (perfil «total, todos») por país. Como \cp{weight} no llega al CSV limpio, para la caja se saca aparte un CSV con \cp{anio} y \cp{weight} en \cp{datos/intermedios/}, que no se sube. Los 42 pesos casi nulos de 2021 apenas cuentan en una suma ponderada, así que la propuesta es dejarlos y explicar por qué.
+
+\subsection{Bloque 2: riesgo de pobreza (ilc\_iw01)}
+
+Saca el porcentaje de autónomos y de asalariados en riesgo de pobreza de 2015 a 2025. Responde a la P3, la central del trabajo.
+
+\begin{table}[H]
+\centering
+\caption{Bloque 2: ficheros, columnas y filtros.}
+\begin{tabularx}{\linewidth}{@{}P{2cm} L@{}}
+\toprule
+Fichero & \cp{eurostat/ilc_iw01.csv} \\
+\fila Columnas & \cp{wstatus}, \cp{sex}, \cp{age}, \cp{geo}, \cp{TIME_PERIOD}, \cp{OBS_VALUE}, \cp{OBS_FLAG} \\
+Filtros & \cp{wstatus} \cp{NSAL} (autónomo) y \cp{SAL} (asalariado), \cp{age} \cp{Y20-29} (joven) y \cp{Y18-64} (todos), los 10 países y \cp{EU27_2020} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Bloque 2: tareas.}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} L@{}}
+\toprule
+\tit{Tarea} & \tit{Qué hacer y por qué} \\
+\midrule
+T1 · Errores & \cp{EL} \flechita{} \cp{GR}, \cp{EU27_2020} \flechita{} \cp{EU27}. \cp{NSAL} \flechita{} \cp{pobreza_autonomos} y \cp{SAL} \flechita{} \cp{pobreza_asalariados} en \cp{indicador} (\emph{Value mapper}) \\
+\fila T2 · Faltantes & Vacíos a nulo. Los autónomos jóvenes están vacíos en 11 de 121 filas del total y en 55 de mujeres. Se quedan nulos y se cuenta en la memoria \\
+T3 · Redundancia & \cp{EMP} (todos los ocupados) se quita, porque no responde a nada que no den \cp{SAL} y \cp{NSAL}. Fuera también las columnas constantes \\
+\fila T4 · Características & \cp{Y20-29} \flechita{} \cp{joven} y \cp{Y18-64} \flechita{} \cp{todos} \\
+T6 · Atípicos & España, autónomos de 16-29 años, cae del 23,8\,\% (2024) al 11,1\,\% (2025), y en 20-29 pasa lo mismo, del 22,7\,\% al 10,4\,\%. Hay que decidir si es un dato real o un error. Gráfico de caja por país y de líneas por año \\
+\fila T7 · Validar & Todos los valores entre 0 y 100. Las filas con \cp{u} llevan \cp{fiable = no} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La salida es \cp{datos/limpios/pobreza.csv}.
+
+\paragraph{Pasos en Spoon.}
+\begin{enumerate}[leftmargin=*]
+  \item \emph{File} \flechita{} \emph{New} \flechita{} \emph{Transformation} y guardarla como \cp{pentaho/f1_limpiar_pobreza.ktr}. Copiar el paso que lee \cp{ilc_iw01} del \cp{.ktr} de exploración de Eurostat (copiar y pegar funciona entre transformaciones).
+  \item \emph{Select values} «T3 columnas» con \cp{wstatus}, \cp{sex}, \cp{age}, \cp{geo}, \cp{TIME_PERIOD}, \cp{OBS_VALUE} y \cp{OBS_FLAG}.
+  \item \emph{Filter rows} «T2 filtrar»: \cp{wstatus} en \cp{SAL;NSAL}, \cp{age} en \cp{Y20-29;Y18-64} y \cp{geo} en \cp{ES};\allowbreak\cp{DE};\allowbreak\cp{NL};\allowbreak\cp{PL};\allowbreak\cp{SE};\allowbreak\cp{SK};\allowbreak\cp{SI};\allowbreak\cp{HR};\allowbreak\cp{EL};\allowbreak\cp{LU};\allowbreak\cp{EU27_2020}.
+  \item \emph{Value mapper} «T1 países» con \cp{EL} \flechita{} \cp{GR} y \cp{EU27_2020} \flechita{} \cp{EU27}. Comprobar en el \emph{Preview} que el resto de países no cambia.
+  \item \emph{Value mapper} «T1 sexo» (\cp{M} \flechita{} \cp{hombre}, \cp{F} \flechita{} \cp{mujer}, \cp{T} \flechita{} \cp{total}), «T4 grupo de edad» (\cp{Y20-29} \flechita{} \cp{joven}, \cp{Y18-64} \flechita{} \cp{todos}, en un campo nuevo), «T4 tramo» (\cp{Y20-29} \flechita{} \cp{20-29}, \cp{Y18-64} \flechita{} \cp{18-64}) y «T1 indicador» (\cp{NSAL} \flechita{} \cp{pobreza_autonomos}, \cp{SAL} \flechita{} \cp{pobreza_asalariados}).
+  \item \emph{Null if} «T2 vacíos a nulo» sobre \cp{OBS_VALUE} para \cp{:} (los vacíos ya son nulos). Luego \emph{Select values} \flechita{} \emph{Meta-data} con \cp{OBS_VALUE} \flechita{} \cp{valor} (Number) y \cp{TIME_PERIOD} \flechita{} \cp{anio} (Integer).
+  \item \emph{Regex evaluation} «T2 fiabilidad» sobre \cp{OBS_FLAG} con \cp{.u.}. Si coincide, \cp{fiable = no}, y si no, \cp{si} (con \emph{Value mapper}). \cp{OBS_FLAG} pasa a \cp{nota}.
+  \item \emph{Add constants} con \cp{unidad} = \texttt{\%} y \cp{fuente = ilc_iw01}.
+  \item T7: \emph{Data validator} con \cp{valor} entre 0 y 100. Lo que falle va a un \emph{Dummy} para revisarlo.
+  \item \emph{Select values} con el orden de C11, \emph{Sort rows} y \emph{Text file output} \flechita{} \cp{datos/limpios/pobreza.csv}.
+  \item Dimensiones, en la misma transformación pero sin unirlas a lo anterior: un \emph{Data grid} «Tiempo» con 11 filas (\cp{anio} y \cp{periodo}) \flechita{} \cp{tiempo.csv}, y otro «Perfil» con 9 filas (\cp{sexo}, \cp{grupo_edad}, \cp{edad_min}, \cp{edad_max}) \flechita{} \cp{perfil.csv}. Las claves de cada tabla se ponen en el diseño lógico.
+\end{enumerate}
+
+Para la T6, gráfico de caja de \cp{pobreza_autonomos} joven por país y gráfico de líneas por año, donde tiene que verse la caída de España de 2024 a 2025 (del 22,7\,\% al 10,4\,\% en 20-29). Este bloque crea además las dimensiones Tiempo y Perfil, que son pequeñas. Tiempo va de 2015 a 2025 con el periodo (antes de la COVID 2015-2019, COVID 2020-2021 y después 2022-2025), y Perfil son los 9 perfiles (3 sexos × 3 grupos).
+
+\subsection{Bloque 3: autoempleo (lfsa\_egaps y yth\_empl\_040)}
+
+Saca los autónomos, los ocupados y el porcentaje de ocupados que son autónomos, de 2015 a 2025. Responde a las preguntas P4 y P5.
+
+\begin{table}[H]
+\centering
+\caption{Bloque 3: ficheros y filtros.}
+\begin{tabularx}{\linewidth}{@{}P{2cm} L@{}}
+\toprule
+Ficheros & \cp{eurostat/lfsa_egaps.csv} y \cp{eurostat/yth_empl_040.csv} \\
+\fila Filtros & \cp{lfsa_egaps} con \cp{wstatus} \cp{SELF} y \cp{EMP}, y \cp{age} \cp{Y20-24}, \cp{Y25-29}, \cp{Y30-34} a \cp{Y60-64} y \cp{Y15-64}. \cp{yth_empl_040} con \cp{age = Y20-29} e \cp{isced11 = TOTAL}. Los 10 países y \cp{EU27_2020} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Bloque 3: tareas.}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} L@{}}
+\toprule
+\tit{Tarea} & \tit{Qué hacer y por qué} \\
+\midrule
+T1 · Errores & \cp{EL} \flechita{} \cp{GR}, \cp{EU27_2020} \flechita{} \cp{EU27} y \cp{M}, \cp{F}, \cp{T} a palabras \\
+\fila T2 · Faltantes & Vacíos a nulo. Si falta un sumando, la suma es nula (C6 y C7) \\
+T3 · Redundancia & \cp{yth_empl_040} y \cp{lfsa_egaps} dan los mismos autónomos jóvenes (comprobado en España 2024, con 16,8 + 46,2 = 63,0 mil mujeres en las dos). Nos quedamos con \cp{yth_empl_040} porque solo tiene 3 vacíos en mujeres, frente a 43 \\
+\fila T4 · Características & Autónomos jóvenes de \cp{yth_empl_040}. Ocupados jóvenes = \cp{Y20-24} + \cp{Y25-29}. Adultos = suma de \cp{Y30-34} a \cp{Y60-64} (\emph{Group by}). Todos = \cp{Y15-64}. Después, \cp{tasa_autoempleo} = autónomos ÷ ocupados × 100 (\emph{Calculator}) \\
+T6 · Atípicos & Gráfico de caja de \cp{tasa_autoempleo} joven por país y de líneas por año \\
+\fila T7 · Validar & Que la tasa esté entre 0 y 100, y la comprobación de la T3 hecha para todos los países y años. Calculado aparte el 06/11 salen 305 que coinciden, 53 con valor solo en \cp{yth}, 5 nulos en las dos y ninguna que no coincida. Pentaho tiene que dar lo mismo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La salida es \cp{datos/limpios/autoempleo.csv}.
+
+\paragraph{Pasos en Spoon.}
+\begin{enumerate}[leftmargin=*]
+  \item Nueva transformación \cp{pentaho/f1_limpiar_autoempleo.ktr}. Copiar los pasos que leen \cp{lfsa_egaps} y \cp{yth_empl_040} del \cp{.ktr} de exploración de Eurostat.
+  \item Rama \cp{lfsa_egaps}: \emph{Select values} (T3) y \emph{Filter rows} (T2) con \cp{wstatus} en \cp{SELF;EMP}, \cp{age} en \cp{Y20-24};\allowbreak\cp{Y25-29};\allowbreak\cp{Y30-34};\allowbreak\cp{Y35-39};\allowbreak\cp{Y40-44};\allowbreak\cp{Y45-49};\allowbreak\cp{Y50-54};\allowbreak\cp{Y55-59};\allowbreak\cp{Y60-64};\allowbreak\cp{Y15-64} y los 11 territorios.
+  \item \emph{Value mapper} de países y de sexo (igual que en el bloque 2) y \emph{Value mapper} «T4 grupo de edad» con \cp{Y20-24} y \cp{Y25-29} \flechita{} \cp{joven}, los siete tramos de 30 a 64 \flechita{} \cp{adulto} y \cp{Y15-64} \flechita{} \cp{todos}.
+  \item \emph{Null if} y \emph{Select values} \flechita{} \emph{Meta-data} para pasar \cp{OBS_VALUE} a número, como en el bloque 2.
+  \item \emph{Memory group by} «T4 sumar tramos» por \cp{geo, anio, sexo, grupo_edad, wstatus}, con la suma de \cp{OBS_VALUE}, el número de valores no vacíos y las banderas \cp{OBS_FLAG} juntas (\emph{Concatenate strings separated by ,}). Después, con \emph{Filter rows} o \emph{Calculator}, si hay menos valores de los que corresponden (2 en joven, 7 en adulto, 1 en todos) la suma pasa a nulo (C6), porque si no un hueco daría una suma más baja sin avisar. Si alguna bandera lleva \cp{u}, \cp{fiable = no} (C8), como en el bloque 2.
+  \item Rama \cp{yth_empl_040}: \emph{Filter rows} con \cp{age = Y20-29}, \cp{isced11 = TOTAL} y los 11 territorios. Países, sexo y número igual que arriba.
+  \item T3: \emph{Stream lookup} de la rama \cp{yth} contra la suma \cp{SELF} joven de \cp{lfsa}, por \cp{geo, anio, sexo}, y \emph{Calculator} con \cp{diferencia = yth - lfsa}. Contar cuántas coinciden (diferencia de 0,1 o menos), cuántas solo tienen valor en \cp{yth} y si alguna no coincide. Eso va a las evidencias.
+  \item Quitar de \cp{lfsa} la fila \cp{SELF} joven y poner en su lugar la de \cp{yth} (unión, C15). Así los autónomos jóvenes salen de \cp{yth} y lo demás de \cp{lfsa}.
+  \item \emph{Row denormaliser} por \cp{geo, anio, sexo, grupo_edad}, con \cp{wstatus} como clave: \cp{SELF} \flechita{} \cp{autonomos_miles} y \cp{EMP} \flechita{} \cp{ocupados_miles}. Antes, \emph{Sort rows} por esos campos.
+  \item \emph{Calculator} «T4 tasa» con \cp{tasa_autoempleo = autonomos_miles ÷ ocupados_miles × 100}. T7: \emph{Data validator} con la tasa entre 0 y 100.
+  \item \emph{Row normaliser} para volver al formato largo con las tres medidas. \emph{Value mapper} con \cp{tramo_edad} (\cp{20-29}, \cp{30-64}, \cp{15-64}) y \cp{unidad} (\cp{miles} o \texttt{\%}), y \emph{Add constants} con \cp{fuente}. \cp{fiable} viene del paso 5 (y de \cp{OBS_FLAG} en \cp{yth}). La tasa lleva \cp{fiable = no} si autónomos u ocupados lo llevan.
+  \item Orden de C11, \emph{Sort rows} y \emph{Text file output} \flechita{} \cp{datos/limpios/autoempleo.csv}.
+\end{enumerate}
+
+Para la T6, gráfico de caja de \cp{tasa_autoempleo} joven por país y gráfico de líneas por año. El grupo adulto se saca sumando y no restando porque probamos las dos maneras: restando (\cp{Y15-64} − \cp{Y15-24} − \cp{Y25-29}) quedan 42 nulos en las mujeres, y sumando los siete tramos solo 9.
+
+\subsection{Bloque 4: GEM por país y Territorio}
+
+Saca la TEA oficial de 2015 a 2025, que alarga la P1 hasta 2025, y la tabla de países con Wikidata.
+
+\begin{table}[H]
+\centering
+\caption{Bloque 4: ficheros, columnas y filtros.}
+\begin{tabularx}{\linewidth}{@{}P{2cm} L@{}}
+\toprule
+Ficheros & \cp{gem_indicadores_pais/gem_indicadores_2001_2025.csv} y \cp{wikidata/paises_europa.csv} \\
+\fila Columnas & GEM: \cp{economy}, \cp{year} y \emph{Total early-stage Entrepreneurial Activity (TEA)}. Wikidata: \cp{pais}, \cp{nombre_es}, \cp{nombre_en}, \cp{iso2}, \cp{ue}, \cp{capital_es} \\
+Filtros & Los 10 países, de 2015 a 2025 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Bloque 4: tareas.}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} L@{}}
+\toprule
+\tit{Tarea} & \tit{Qué hacer y por qué} \\
+\midrule
+T1 · Errores & El GEM no trae código, solo el nombre, así que se cruza con Wikidata (\emph{Stream lookup}). Pero el GEM pone \cp{Netherlands} y Wikidata \cp{Kingdom of the Netherlands}, y además lo marca fuera de la UE. Se arregla con una tabla de referencia (\emph{Data grid}) con el código ISO, el de Eurostat (\cp{EL}) y el nombre del GEM \\
+\fila T2 · Faltantes & Huecos como Países Bajos en 2024 y Grecia en 2025. Se quedan nulos, sin interpolar \\
+T5 · Enriquecer & Añadir latitud y longitud (propiedad P625) a \cp{scripts/}\allowbreak\cp{descargar_wikidata_paises.sh}, que ahora no las trae. Sirven para el mapa (A6) y las tripletas (A5) \\
+\fila T7 · Validar & Que los 10 países encuentren su código y que la latitud esté entre −90 y 90 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las salidas son \cp{datos/limpios/gem_pais.csv} (indicador \cp{tea_publicada}, \cp{sexo = total}, \cp{grupo_edad = todos}) y \cp{datos/limpios/territorio.csv}, con 11 filas (los 10 países y \cp{EU27}) y las columnas \cp{pais}, \cp{codigo_eurostat}, \cp{nombre_gem}, \cp{nombre_es}, \cp{nombre_en}, \cp{es_agregado}, \cp{id_wikidata}, \cp{capital}, \cp{latitud} y \cp{longitud}.
+
+\paragraph{Pasos.}
+\begin{enumerate}[leftmargin=*]
+  \item Antes de Spoon (T5): en \cp{scripts/}\allowbreak\cp{descargar_wikidata_paises.sh}, añadir \cp{?coord} a la línea \cp{SELECT} y \cp{OPTIONAL}~\cp{{ ?pais wdt:P625 ?coord }} dentro del \cp{WHERE}. Ejecutar el script y comprobar que la columna aparece. Wikidata da las coordenadas como \cp{Point(longitud latitud)}, con la longitud primero.
+  \item Nueva transformación \cp{pentaho/}\allowbreak\cp{f1_limpiar_gem_pais_territorio.ktr}. \emph{Data grid} «T1 tabla de referencia» con 11 filas y las columnas \cp{pais} (ISO-2), \cp{codigo_eurostat}, \cp{nombre_gem}, \cp{nombre_es} y \cp{es_agregado}. La fila de Países Bajos lleva \cp{nombre_gem = Netherlands} y \cp{nombre_es = Países Bajos}.
+  \item Rama Territorio: \emph{CSV file input} de \cp{paises_europa.csv} y \emph{Stream lookup} con la tabla por \cp{iso2 = pais}. \emph{Filter rows} para quedarse con los que encuentran pareja (los 10).
+  \item \emph{Unique rows} «T3 repetidos» por \cp{iso2}, porque un país con varias coordenadas o capitales sale repetido. Ahora mismo ninguno de los 10 sale repetido (en el CSV solo BA, LV y VA), pero con las coordenadas puede pasar. Se apunta cuántas filas se van, aunque sean 0. Antes, \emph{Sort rows}.
+  \item \emph{Regex evaluation} «T5 coordenadas» sobre \cp{coord} con \cp{Point\(([-0-9.]+) ([-0-9.]+)\)}, sacando \cp{longitud} y \cp{latitud}, y pasarlas a número. T7: \emph{Data validator} con la latitud entre −90 y 90 y la longitud entre −180 y 180.
+  \item Añadir la fila \cp{EU27} con otro \emph{Data grid} y unir (C15). \emph{Text file output} \flechita{} \cp{datos/limpios/territorio.csv}. El nombre en español sale de la tabla de referencia, porque Wikidata dice «Reino de los Países Bajos».
+  \item Rama GEM por país: \emph{CSV file input} de \cp{gem_indicadores_2001_2025.csv} y \emph{Select values} con \cp{economy}, \cp{year} y la columna de la TEA renombrada a \cp{valor}.
+  \item \emph{Stream lookup} «T1 nombre a código» con la tabla, por \cp{economy = nombre_gem}. \emph{Filter rows} con \cp{pais} no vacío y \cp{year} de 2015 a 2025.
+  \item \emph{Select values} \flechita{} \emph{Meta-data} para pasar \cp{valor} a número y \cp{year} \flechita{} \cp{anio}. Los huecos (Países Bajos 2024, Grecia 2025) quedan nulos (T2).
+  \item \emph{Add constants} con \cp{sexo = total}, \cp{grupo_edad = todos}, \cp{tramo_edad = 18-64}, \cp{indicador = tea_publicada}, \cp{unidad} = \texttt{\%}, \cp{fuente = GEM indicadores} y \cp{fiable = si}. Orden de C11, \emph{Sort rows} y \emph{Text file output} \flechita{} \cp{datos/limpios/gem_pais.csv}.
+\end{enumerate}
+
+Para la T6, gráfico de caja de \cp{tea_publicada} por año, para ver qué país se sale, y gráfico de líneas por país.
+
+\subsection{Los gráficos de atípicos (T6), iguales para todos}
+
+La profesora dijo el 30/10 que los atípicos se comprueban siempre, por ejemplo con un gráfico de caja, aunque no los haya. El 06/11 pidió al menos un par de visualizaciones y la decisión por escrito, y dijo que lo explicaría en la clase del 13/11. Por eso cada bloque hace dos: el gráfico de caja y un gráfico de líneas por año.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{En Pentaho se calcula.} Filtrar el indicador que toque y pasarlo por \emph{Univariate Statistics} con mínimo, máximo, mediana y percentiles 25 y 75. Luego, con \emph{Calculator}, \cp{RIC = P75 - P25}, \cp{limite_bajo = P25 - 1,5 × RIC} y \cp{limite_alto = P75 + 1,5 × RIC}.
+  \item \textbf{Se marca y no se borra.} Unir esos límites a las filas (\emph{Join rows}) y, con \emph{Filter rows}, apuntar en \cp{nota} las filas fuera de los límites como \cp{atipico}. Cada atípico se revisa y se decide si es un dato real o un error, y la decisión va a las evidencias.
+  \item \textbf{Se dibuja fuera de Pentaho,} porque Pentaho no hace gráficos de caja. Un script común, \cp{scripts/grafico_caja.py}, lee el CSV limpio y guarda las dos imágenes (caja y líneas) en \cp{pentaho/evidencias/}, empezando el nombre por \cp{bloque-N_}. Lo prepara Rares en su rama y lo usamos todos. Hay que preguntar a la profesora si le parece bien (pregunta 4 de la sección 3.13).
+\end{enumerate}
+
+En un gráfico de caja, la caja va del percentil 25 al 75, donde está la mitad central de los datos, y la raya interior es la mediana. Los bigotes llegan hasta 1,5 veces el ancho de la caja, y lo que queda fuera se dibuja como un punto suelto. Esos puntos son los candidatos a atípicos.
+
+\subsection{Cómo se documenta cada tarea (C13)}
+
+Una fila por tarea en \cp{pentaho/evidencias/bloque-N.md}, cada bloque en el suyo y con el autor al principio. Por ejemplo:
+
+\begin{table}[H]
+\centering
+\caption{Ejemplo de fila de evidencias.}
+\begin{tabularx}{\linewidth}{@{}P{2cm} L P{3cm} P{1.6cm} P{3.4cm}@{}}
+\toprule
+\tit{Tarea} & \tit{Qué se encontró} & \tit{Paso de Pentaho} & \tit{Filas antes y después} & \tit{Decisión y motivo} \\
+\midrule
+T3 · Redundancia & \cp{yth_empl_040} y \cp{lfsa_egaps} dan los mismos autónomos jóvenes (España 2024, 63,0 mil mujeres en las dos) & T3 comparar \cp{yth} y \cp{lfsa} (\emph{Stream lookup} y \emph{Calculator}) & \dots & Se usa \cp{yth_empl_040}, porque tiene 3 vacíos en mujeres frente a 43 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Al final, entre todos: f2\_unificar y el job (13/11)}
+
+\begin{enumerate}[leftmargin=*]
+  \item Leer los cuatro CSV de medidas y juntarlos con el paso de unión (C15).
+  \item \emph{Row denormaliser} agrupando por \cp{pais, anio, sexo, grupo_edad}, con una columna por \cp{indicador}. Antes, \emph{Sort rows} por esos cuatro campos (C14). Para no perder la bandera de Eurostat, también se pasa \cp{fiable} a columnas en las medidas de Eurostat (\cp{pobreza_autonomos_fiable}\dots).
+  \item T7 del conjunto: en el perfil «total, todos», la \cp{tea_calculada} redondeada a un decimal (que es como publica el GEM) tiene que coincidir con la \cp{tea_publicada} de 2015 a 2022. En España ya coincide. Si en otro país no, se busca el motivo y se apunta. Es la prueba de que la limpieza está bien.
+  \item Escribir el CSV unificado en \cp{datos/unificado/emprendimiento.csv} (1.089 filas como máximo). Se carga en MySQL en el A3 (\cp{staging} y luego \cp{almacen}), junto con \cp{territorio.csv}, \cp{tiempo.csv} y \cp{perfil.csv}.
+  \item El \cp{.kjb} lanza los cuatro \cp{f1_}, después \cp{f2_unificar} y después la carga.
+\end{enumerate}
+
+\subsection{Los pasos de cada uno}
+
+\begin{enumerate}[leftmargin=*]
+  \item Elegir bloque: Germán el 1, Rares el 3, y Nikolas y Alejandro se reparten el 2 y el 4 y lo dicen en el grupo. El reparto ya está en \cp{DECISIONES.md}, que nadie toca hasta el viernes.
+  \item Crear una rama nueva desde la carpeta del repositorio: \cp{git switch main}, después \cp{git pull} y después \cp{git switch -c bloque-N}.
+  \item En Spoon, crear el \cp{.ktr} como dice el paso 1 del bloque y poner el nombre del autor y una descripción en \emph{Transformation properties} (C12).
+  \item Seguir los pasos del bloque, con \emph{Preview} después de cada uno y apuntando las filas: leer, \emph{Select values} (T3), \emph{Filter rows} (países, años y edad), T1, T2, T4, T6, T7, formato largo (C11), \emph{Sort rows} (C14) y \emph{Text file output} en \cp{datos/limpios/}.
+  \item Apuntar cada tarea en \cp{pentaho/evidencias/bloque-N.md} (C13).
+  \item Comprobar las filas con \cp{python3 scripts/validar_ktr.py f1_limpiar_<bloque>.ktr}, que mira que los pasos de lectura leen todas las filas del fichero.
+  \item Subirlo: \cp{git add -A}, \cp{git commit -m "..."} y \cp{git push -u origin bloque-N}. Abrir la \emph{pull request} y que la revise otro.
+\end{enumerate}
+
+\subsection{Preguntas para la profesora el 13/11}
+
+\begin{enumerate}[leftmargin=*]
+  \item ¿Le parece bien agrupar el GEM por persona a país × año × perfil para meterlo en el mismo hecho que Eurostat?
+  \item ¿Le parece bien que joven sea 20-29 para que coincidan todas las fuentes, aunque el GEM pierda a los de 18 y 19 años?
+  \item ¿Le vale usar \cp{yth_empl_040} en lugar de sumar \cp{lfsa_egaps} como ejemplo de redundancia?
+  \item ¿Se pueden hacer los gráficos de caja fuera de Pentaho, justificándolo?
+\end{enumerate}
+
+Los códigos, tramos, huecos y columnas de este documento los comprobamos el 06/11 con los ficheros de \cp{datos/originales/}. Los nombres de los pasos (\emph{Number range}, \emph{Value mapper}, \emph{Row denormaliser}, \emph{Data grid}\dots) son los de Pentaho Data Integration y hay que confirmarlos en Spoon.
+
+\end{document}
