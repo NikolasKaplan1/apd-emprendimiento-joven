@@ -7,6 +7,13 @@ tripletas/emprendimiento.ttl con el modelo de la guía del A5 (apartado 4):
   StatisticalVariable (4)   qué se mide, con su método y su fuente
   Observation (1.215)       cada valor: país, año, sexo, variable, valor y unidad
   PropertyValue (1)         la marca «fiable: false», compartida por los poco fiables
+  Dataset (1)               el envoltorio del conjunto: título, licencia, autores y fuentes
+  Person (4)                los autores (creator), de la Universidad de Alicante
+  Organization (3)          Eurostat y el GEM (sourceOrganization) y la UA (publisher)
+
+El Dataset se une a las observaciones a través de sus variables
+(variableMeasured) y sus países (spatialCoverage). No se pone isPartOf en cada
+observación, porque schema.org solo lo admite en obras (CreativeWork) (D86).
 
 Se mapean columnas, no valores: el modelo se define una vez y el bucle lo
 aplica fila a fila. Se comprueba con scripts/comprobar_tripletas.py.
@@ -18,7 +25,7 @@ import csv
 from decimal import Decimal
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, XSD
 
 R = Path(__file__).resolve().parent.parent
@@ -35,6 +42,9 @@ PAIS = Namespace(BASE + "pais/")
 VAR = Namespace(BASE + "variable/")
 OBS = Namespace(BASE + "observacion/")
 MARCA = Namespace(BASE + "marca/")
+CONJUNTO = Namespace(BASE + "conjunto/")
+PERSONA = Namespace(BASE + "persona/")
+ORG = Namespace(BASE + "organizacion/")
 
 # Las 4 medidas que pasan (D76), con su descripción en dos idiomas y su método
 # de medida (fuente y fórmula), que va a measurementMethod.
@@ -92,12 +102,34 @@ FIABILIDAD = {
     "pobreza_autonomos": ["pobreza_autonomos_fiable"],
 }
 
+# El conjunto de datos (D86): autores, organizaciones y lo que cubre
+AUTORES = {
+    "german_hurtado": "Germán Hurtado Rodríguez",
+    "nikolas_kaplan": "Nikolas Moses Kaplan",
+    "rares_mocanu": "Rares Andrei Mocanu",
+    "alejandro_parraga": "Alejandro Párraga Sánchez",
+}
+ORGANIZACIONES = {
+    "eurostat": ("Eurostat", "https://ec.europa.eu/eurostat"),
+    "gem": ("Global Entrepreneurship Monitor (GEM)", "https://www.gemconsortium.org"),
+    "ua": ("Universidad de Alicante", "https://www.ua.es"),
+}
+DATASET = {
+    "es": ("Emprender siendo joven en España frente a Europa",
+           "Autoempleo, actividad emprendedora temprana (TEA) y riesgo de pobreza de los "
+           "jóvenes de 20 a 29 años en España, otros 9 países de la UE y la UE-27, de 2015 a 2025"),
+    "en": ("Youth entrepreneurship in Spain compared with Europe",
+           "Self-employment, early-stage entrepreneurial activity (TEA) and in-work poverty "
+           "of young people aged 20-29 in Spain, 9 other EU countries and the EU-27, 2015-2025"),
+}
+
 # Vocabulario controlado para el sexo: el total no lleva marca
 SEXO = {"hombre": SCHEMA.Male, "mujer": SCHEMA.Female, "total": None}
 
 g = Graph()
 for prefijo, ns in [("schema", SCHEMA), ("wd", WD), ("owl", OWL), ("pais", PAIS),
-                    ("var", VAR), ("obs", OBS), ("marca", MARCA)]:
+                    ("var", VAR), ("obs", OBS), ("marca", MARCA), ("conjunto", CONJUNTO),
+                    ("persona", PERSONA), ("organizacion", ORG)]:
     g.bind(prefijo, ns)
 
 # --- 1. Países -------------------------------------------------------------
@@ -164,6 +196,36 @@ with open(EMPRENDIMIENTO, encoding="utf-8") as f:
             g.add((obs, SCHEMA.unitText, Literal("%")))
             if any(fila[c] == "no" for c in FIABILIDAD[medida]):
                 g.add((obs, SCHEMA.additionalProperty, POCO_FIABLE))
+
+# --- 5. Conjunto de datos (D86) ---------------------------------------------
+# La «portada»: qué es, quién lo hizo, de dónde salen los datos y qué cubre
+for clave, (nombre, url) in ORGANIZACIONES.items():
+    org = ORG[clave]
+    g.add((org, RDF.type, SCHEMA.Organization))
+    g.add((org, SCHEMA.name, Literal(nombre)))
+    g.add((org, SCHEMA.url, URIRef(url)))
+
+conjunto = CONJUNTO["emprendimiento_joven"]
+g.add((conjunto, RDF.type, SCHEMA.Dataset))
+for idioma, (nombre, descripcion) in DATASET.items():
+    g.add((conjunto, SCHEMA.name, Literal(nombre, lang=idioma)))
+    g.add((conjunto, SCHEMA.description, Literal(descripcion, lang=idioma)))
+g.add((conjunto, SCHEMA.url, URIRef(BASE.removesuffix("id/"))))
+g.add((conjunto, SCHEMA.license, URIRef("https://creativecommons.org/licenses/by/4.0/")))
+g.add((conjunto, SCHEMA.temporalCoverage, Literal("2015/2025")))
+g.add((conjunto, SCHEMA.publisher, ORG["ua"]))
+for clave in ("eurostat", "gem"):
+    g.add((conjunto, SCHEMA.sourceOrganization, ORG[clave]))
+for clave, nombre in AUTORES.items():
+    persona = PERSONA[clave]
+    g.add((persona, RDF.type, SCHEMA.Person))
+    g.add((persona, SCHEMA.name, Literal(nombre)))
+    g.add((persona, SCHEMA.affiliation, ORG["ua"]))
+    g.add((conjunto, SCHEMA.creator, persona))
+for medida in VARIABLES:
+    g.add((conjunto, SCHEMA.variableMeasured, VAR[medida]))
+for lugar in set(destino.values()):  # los 10 países y la UE (wd:Q458)
+    g.add((conjunto, SCHEMA.spatialCoverage, lugar))
 
 SALIDA.parent.mkdir(exist_ok=True)
 g.serialize(SALIDA, format="turtle")

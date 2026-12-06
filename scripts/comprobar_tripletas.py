@@ -1,4 +1,4 @@
-"""Comprueba tripletas/emprendimiento.ttl contra el contrato del A5 (C1 a C15).
+"""Comprueba tripletas/emprendimiento.ttl contra el contrato del A5 (C1 a C16).
 
 Cada comprobación es una consulta SPARQL sobre el .ttl, como en el cuaderno
 del profesor (exploringSPARQL-MHN.ipynb). Lo esperado sale de la guía del A5
@@ -12,6 +12,9 @@ los CSV (datos/limpios/territorio.csv y datos/unificado/emprendimiento.csv),
 y C13 mira los dos idiomas de las variables (pregunta P-C).
 Segunda revisión (Germán, 03/12): C13 recorre todas las variables y todos los
 países, C14 mira la unidad y C15 los tipos de dato del año y del valor.
+Cambio del contrato acordado en grupo (04/12, D86): entra el schema:Dataset con
+sus autores (Person) y organizaciones (Organization). Cambian C2, C3 y C4, C13
+mira también el Dataset y C16 comprueba cómo se enlaza con lo demás.
 
 Uso, desde la raíz del repositorio (necesita rdflib, pip install rdflib):
   python3 scripts/comprobar_tripletas.py [otro.ttl]
@@ -54,7 +57,8 @@ def consulta(g, texto):
 def corto(uri):
     """Quita el espacio de nombres para que la salida se lea mejor."""
     for pre in ("https://schema.org/", "http://www.w3.org/2002/07/owl#",
-                "http://www.w3.org/1999/02/22-rdf-syntax-ns#", BASE + "variable/"):
+                "http://www.w3.org/1999/02/22-rdf-syntax-ns#", BASE + "variable/",
+                BASE + "pais/"):
         if uri.startswith(pre):
             return uri[len(pre):]
     return uri
@@ -80,20 +84,24 @@ comprobar("C1", "se carga con rdflib", True, True)
 # C2 · Clases distintas
 clases = {corto(c) for (c,) in consulta(g, "SELECT DISTINCT ?c WHERE { ?s a ?c }")}
 comprobar("C2", "clases", sorted(clases),
-          sorted({"Country", "StatisticalVariable", "Observation", "PropertyValue"}))
+          sorted({"Country", "StatisticalVariable", "Observation", "PropertyValue",
+                  "Dataset", "Person", "Organization"}))
 
 # C3 · Propiedades distintas
 props = {corto(p) for (p,) in consulta(g, "SELECT DISTINCT ?p WHERE { ?s ?p ?o }")}
 comprobar("C3", "propiedades", sorted(props), sorted({
     "type", "name", "identifier", "sameAs", "description", "measurementMethod",
     "variableMeasured", "observationAbout", "observationDate",
-    "measurementQualifier", "value", "unitText", "additionalProperty"}))
+    "measurementQualifier", "value", "unitText", "additionalProperty",
+    "url", "license", "temporalCoverage", "publisher", "sourceOrganization",
+    "creator", "affiliation", "spatialCoverage"}))
 
 # C4 · Recursos de cada clase
 por_clase = dict(consulta(g, """
     SELECT ?c (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ?c } GROUP BY ?c"""))
 comprobar("C4", "recursos por clase", {corto(c): int(n) for c, n in por_clase.items()},
-          {"Country": 10, "StatisticalVariable": 4, "Observation": 1215, "PropertyValue": 1})
+          {"Country": 10, "StatisticalVariable": 4, "Observation": 1215, "PropertyValue": 1,
+           "Dataset": 1, "Person": 4, "Organization": 3})
 
 # C5 · Observaciones por variable
 por_var = dict(consulta(g, """
@@ -251,6 +259,8 @@ def sin_idioma(clase, propiedades):
 comprobar("C13", "variables sin name, description o measurementMethod en @es y @en",
           primeras(sin_idioma("StatisticalVariable", ("name", "description", "measurementMethod"))), [])
 comprobar("C13", "países sin name en @es y @en", primeras(sin_idioma("Country", ("name",))), [])
+comprobar("C13", "conjunto sin name o description en @es y @en",
+          primeras(sin_idioma("Dataset", ("name", "description"))), [])
 
 # C14 · La unidad de todas las observaciones es "%" (las 4 medidas son porcentajes)
 unidades = dict(consulta(g, """
@@ -272,6 +282,30 @@ tipos = dict(consulta(g, """
       } GROUP BY ?t"""))
 comprobar("C15", "tipo de value", {corto(t): int(n) for t, n in tipos.items()},
           {"http://www.w3.org/2001/XMLSchema#decimal": 1215})
+
+# C16 · El Dataset enlaza con lo demás (D86): mide las 4 variables, cubre
+# todos los lugares de las observaciones, lo hacen 4 personas de la UA, lo
+# publica la UA y sus fuentes son Eurostat y el GEM
+def objetos(propiedad):
+    return sorted(corto(o) for (o,) in consulta(g, f"""
+        SELECT DISTINCT ?o WHERE {{ ?d a schema:Dataset ; schema:{propiedad} ?o }}"""))
+
+
+comprobar("C16", "variables del conjunto", objetos("variableMeasured"),
+          sorted(corto(v) for (v,) in consulta(g, "SELECT ?v WHERE { ?v a schema:StatisticalVariable }")))
+comprobar("C16", "lugares del conjunto", objetos("spatialCoverage"),
+          sorted(corto(d) for (d,) in consulta(g, """
+              SELECT DISTINCT ?d WHERE { ?o a schema:Observation ; schema:observationAbout ?d }""")))
+[(autores,)] = consulta(g, """
+    SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE {
+      ?d a schema:Dataset ; schema:creator ?p ; schema:publisher ?ua .
+      ?p a schema:Person ; schema:name ?nombre ; schema:affiliation ?ua .
+      ?ua a schema:Organization }""")
+comprobar("C16", "autores (Person) de la misma organización que publica", int(autores), 4)
+comprobar("C16", "organizaciones fuente", sorted(n for (n,) in consulta(g, """
+    SELECT ?n WHERE { ?d a schema:Dataset ; schema:sourceOrganization ?o .
+                      ?o a schema:Organization ; schema:name ?n }""")),
+          ["Eurostat", "Global Entrepreneurship Monitor (GEM)"])
 
 # C12 · Tripletas totales: no hay cifra fija, se anota y se explica en la memoria
 print(f"ℹ️  C12 tripletas totales: {len(g)}")
