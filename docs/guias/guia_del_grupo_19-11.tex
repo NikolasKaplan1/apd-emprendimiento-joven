@@ -1,0 +1,334 @@
+\input{preambulo}
+\newcommand{\cabecera}{Estado del trabajo a 19/11}
+\hypersetup{pdftitle={Estado del trabajo a 19 de noviembre y plan hasta el 20/11}}
+\begin{document}
+
+\encabezado{Estado del trabajo a 19 de noviembre}{Lo que llevamos hecho, por qué lo hicimos así y el plan hasta el viernes 20/11}{Versión del 19 de noviembre de 2026}
+
+Preparamos este documento a mitad del trabajo para que los cuatro tuviéramos la misma idea de lo que estaba hecho, por qué se hizo así y qué faltaba. En la defensa la profesora puede preguntar a cualquiera por cualquier parte, la haya hecho él o no, así que la idea es que con este documento cualquiera de nosotros pueda defender el trabajo completo. Recoge el estado del 19/11. Lo que se hizo después está en el README y en \repo{DECISIONES.md}.
+
+La sección 1 resume el estado. La 2 recoge los conceptos que usamos, la 3 cómo hemos llegado hasta aquí y la 4 qué hace cada parte y por qué. La 5 es el plan de la semana y la 6 reúne preguntas que nos pueden hacer en la defensa.
+
+\section{Dónde estamos}
+
+Nuestra pregunta es si le compensa a un joven emprender en España en comparación con Europa, y en qué situaciones.
+
+Lo que ya funciona son cuatro transformaciones de Pentaho que limpian cuatro grupos de datos (GEM por persona, GEM por país, autoempleo y riesgo de pobreza) y una quinta, \cp{f2_unificar}, que los junta en una sola tabla, \cp{emprendimiento.csv}, con 1.089 filas y 16 columnas. Cada fila es un país en un año para un perfil (sexo y grupo de edad), y las columnas son las medidas. Desde el 19/11 un único trabajo, \cp{cargar_todo.kjb}, lanza las cinco transformaciones en orden y lo rehace todo en unos 15 segundos.
+
+\flujoetl
+
+\begin{table}[H]
+\centering
+\caption{Estado de cada apartado del enunciado a 19/11.}
+\begin{tabularx}{\linewidth}{@{}P{4.6cm} P{1cm} P{2.1cm} L@{}}
+\toprule
+\tit{Apartado} & \tit{Peso} & \tit{Estado} & \tit{Detalle} \\
+\midrule
+A1 · Definición del proyecto & 10\,\% & En curso & Hecho en notas (preguntas y las 4W). Falta redactarlo para la memoria \\
+\fila A2 · Necesidades de datos & 10\,\% & En curso & Fichas de las 9 fuentes en \cp{fichas/}. Falta redactarlo para la memoria \\
+A3 · Almacén (conceptual, lógico y físico) & 15\,\% & En curso & Conceptual hecho. Faltan el lógico, el físico y los scripts SQL \\
+\fila A4 · Limpieza con Pentaho & 20\,\% & Casi hecho & Los tres puntos hechos y validados. El job lanza todo en orden desde el 19/11. Falta añadirle la carga cuando exista \\
+A5 · Tripletas con schema.org & 15\,\% & Pendiente & Se explica en clase el 23/11 \\
+\fila A6 · Dos visualizaciones & 10\,\% & Pendiente & Se explica en clase el 30/11 \\
+A7 · Memoria (máximo 10 páginas) & 5\,\% & Pendiente & Borrador para la profesora antes del 07/12 \\
+\fila A8 · Repositorio & 5\,\% & En curso & Ordenado y reproducible. Faltan la licencia y los apartados nuevos \\
+Defensa & 10\,\% & Pendiente & Provisional el 18/12, de 9:00 a 15:00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La entrega oficial es el 11/12 por UACloud, y nos ponemos como entrega interna el 10/12. El 13/11 la profesora nos recomendó cerrar todo hasta el A4 (job, almacén y carga) antes de escribir la memoria, y se ofreció a revisar un borrador.
+
+\section{Conceptos que usamos}
+
+\begin{xltabular}{\linewidth}{@{}P{2.6cm} L P{4.4cm}@{}}
+\caption{Conceptos del trabajo con un ejemplo nuestro.}\\
+\toprule
+\tit{Concepto} & \tit{Qué es} & \tit{Ejemplo en nuestro trabajo} \\
+\midrule
+\endhead
+Almacén de datos & Base de datos orientada al análisis y no a la operación diaria. Guarda los datos ya limpios y organizados alrededor de lo que se quiere medir & La base \cp{almacen} de MySQL \\
+\fila Hecho & Lo que medimos. Cada fila es un suceso con sus valores numéricos & EMPRENDIMIENTO: España, 2024, mujeres jóvenes y sus medidas \\
+Dimensión & Cada perspectiva desde la que se analiza el hecho & Territorio (país), Tiempo (año) y Perfil (sexo y edad) \\
+\fila Medida & Cada valor numérico del hecho & \cp{tasa_autoempleo}, \cp{tea_calculada}\dots{} (8 en total) \\
+Granularidad & Lo que representa una fila. Es la decisión más importante del diseño & Un país × un año × un perfil \\
+\fila ETL & Extraer, transformar y cargar: tomar datos externos, limpiarlos y llevarlos al almacén & Lo que hacemos con Pentaho \\
+\cp{.ktr} y \cp{.kjb} & Una transformación (\cp{.ktr}) procesa filas paso a paso. Un trabajo o job (\cp{.kjb}) ejecuta varias transformaciones en un orden & \cp{f1_limpiar_autoempleo.ktr} y \cp{cargar_todo.kjb} \\
+\fila Formato largo y ancho & En formato largo hay una fila por valor. En formato ancho hay una fila por celda del hecho y una columna por medida & \cp{datos/limpios/} es largo y \cp{emprendimiento.csv} es ancho \\
+\cp{staging} y \cp{almacen} & Dos bases. En \cp{staging} se cargan los datos como llegan de la limpieza, y \cp{almacen} es la versión final para el análisis & Lo pidió la profesora el 23/10 \\
+\fila TEA & \emph{Total early-stage Entrepreneurial Activity}: porcentaje de adultos que están creando un negocio o tienen uno de menos de 42 meses. La mide el GEM con una encuesta & España 2025, 7,8\,\% \\
+Tasa de autoempleo & Porcentaje de ocupados que trabajan por cuenta propia & España 2024, jóvenes: 179,1 ÷ 2.993,0 × 100 = 5,98\,\% \\
+\fila Riesgo de pobreza & Porcentaje de trabajadores con una renta inferior al 60\,\% de la mediana de su país & Autónomos jóvenes de España en 2024, 22,7\,\% \\
+Peso (\cp{weight}) & En una encuesta, el número de personas que representa cada encuestado. Corrige que la muestra no tenga la misma composición que la población & Un encuestado con peso 2 cuenta como dos \\
+\fila Bandera de Eurostat & Letra que acompaña a un dato. \cp{u} indica poca fiabilidad y \cp{b}, ruptura de serie (el método cambió ese año) & Si lleva \cp{u}, ponemos \cp{fiable = no} \\
+RIC y 1,5 × RIC & El RIC es la distancia entre los percentiles 25 y 75. Un valor por debajo de P25 − 1,5 × RIC o por encima de P75 + 1,5 × RIC se considera atípico & La caja del gráfico de caja \\
+\fila EU27 & Agregado de los 27 países actuales de la UE, calculado por Eurostat para todos los años. No es la suma de nuestros 10 países & Referencia para comparar a España \\
+\bottomrule
+\end{xltabular}
+
+\section{Cómo hemos llegado hasta aquí}
+
+\begin{xltabular}{\linewidth}{@{}P{1.6cm} L P{4.6cm}@{}}
+\caption{Cronología del trabajo hasta el 19/11.}\\
+\toprule
+\tit{Fecha} & \tit{Qué pasó} & \tit{Qué supuso} \\
+\midrule
+\endhead
+16/10 & Elegimos el tema (opción A, emprender siendo joven). El profesor nos pidió explorar todas las columnas y quitar del diseño lo que no tuviera datos & Quitamos del diseño las columnas sin datos \\
+\fila 23/10 & La profesora pidió un solo hecho, EMPRENDIMIENTO, empezar con algo sencillo, dos bases (\cp{staging} y \cp{almacen}) y Pentaho como herramienta obligatoria (Python solo si se justifica) & Rehicimos el diseño con un único hecho \\
+30/10 & Pentaho funcionando. La profesora pidió integrar el GEM por persona y el GEM por país, y dijo que todas las tareas del A4 son obligatorias (si una no aplica, hay que demostrarlo) & Por eso cada bloque documenta las 7 tareas, también las que no aplican \\
+\fila 05/11 & Búsqueda de 9 fuentes, cada una con su ficha y su script de descarga, y un \cp{.ktr} de exploración por fuente & Es el A2. Descubrimos que Pentaho puede perder filas sin avisar y creamos \cp{validar_ktr.py} \\
+06/11 & Diseño conceptual, 16 criterios comunes de limpieza y reparto en 4 bloques. El repositorio pasa a organizarse por fuente & Los cuatro CSV salen con el mismo formato y se pueden juntar sin retoques \\
+\fila 07/11 a 12/11 & Cada uno su bloque, en su rama y con su \emph{pull request} & Cada uno trabajó en su rama sin conflictos \\
+13/11 (mañana) & Revisión cruzada de los bloques. Se corrigen cosas que solo aparecen al juntarlos (la edad de «todos», la regla de atípicos, Países Bajos en Wikidata) & Los cuatro bloques quedan con los mismos criterios \\
+\fila 13/11 (clase) & Hacemos \cp{f2_unificar} entre los cuatro y se lo enseñamos a la profesora & Dio los atípicos por cumplidos y pidió explicar las TEA que no cuadran \\
+13/11 (tarde) & Revisión completa del repositorio. Las 8 TEA que no cuadran quedan explicadas y los gráficos de caja coinciden con Pentaho & Pasamos al A3 sin dudas pendientes del A4 \\
+\fila 19/11 & El job \cp{cargar_todo.kjb} lanza los cuatro \cp{f1_} y \cp{f2_unificar}. Funciona en Spoon y con \cp{kitchen.sh}, y los CSV salen idénticos a los ya validados & Cubre el punto 3 del A4: todo el proceso se rehace de una vez \\
+\bottomrule
+\end{xltabular}
+
+\section{Qué hace cada parte y por qué}
+
+\subsection{El diseño conceptual}
+
+El hecho EMPRENDIMIENTO tiene tres dimensiones:
+
+\begin{itemize}
+  \item \textbf{Territorio.} Los 10 países y la EU27. Son los únicos de la UE que aparecen en la encuesta del GEM los 8 años de 2015 a 2022: España, Alemania, Países Bajos, Polonia, Suecia, Eslovaquia, Eslovenia, Croacia, Grecia y Luxemburgo. Lo enriquecemos con Wikidata (coordenadas, nombre en inglés, capital e identificador).
+  \item \textbf{Tiempo.} De 2015 a 2025, con el periodo (antes de la COVID, COVID y después).
+  \item \textbf{Perfil.} 3 sexos (hombre, mujer y total) por 3 grupos de edad (joven 20-29, adulto 30-64 y todos). El tramo 20-29 es el único joven que tienen todas las fuentes.
+\end{itemize}
+
+Salen 1.089 filas porque 11 territorios × 11 años × 9 perfiles = 1.089. Si el CSV unificado tiene exactamente ese número, cada celda aparece una vez y solo una. Guardamos los totales ya calculados (\cp{total} y \cp{todos}) porque las tasas no se suman: la tasa de España no es la media de la de hombres y la de mujeres.
+
+\subsection{Las medidas y su origen}
+
+\begin{table}[H]
+\centering
+\caption{Las 8 medidas del hecho.}
+\begin{tabularx}{\linewidth}{@{}P{4.4cm} L P{3.4cm} P{2.2cm}@{}}
+\toprule
+\tit{Medida} & \tit{Qué es} & \tit{Fuente} & \tit{Bloque} \\
+\midrule
+\cp{tea_calculada} & TEA calculada por nosotros a partir de cada persona encuestada & GEM por persona (hasta 2022) & 1 · Germán \\
+\fila \cp{encuestados} & Número de personas detrás de cada TEA & GEM por persona & 1 · Germán \\
+\cp{pobreza_asalariados} y \cp{pobreza_autonomos} & Porcentaje en riesgo de pobreza & Eurostat \cp{ilc_iw01} & 2 · Nikolas \\
+\fila \cp{autonomos_miles}, \cp{ocupados_miles} y \cp{tasa_autoempleo} & Autónomos y ocupados, y qué parte de los ocupados son autónomos & Eurostat \cp{lfsa_egaps} y \cp{yth_empl_040} & 3 · Rares \\
+\cp{tea_publicada} & TEA oficial que publica el GEM por país & GEM por país (hasta 2025) & 4 · Alejandro \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Las reglas comunes}
+
+Lo más importante de los 16 criterios comunes es que los cuatro bloques escriben un CSV con las mismas 11 columnas, en el mismo orden y con los mismos códigos (\cp{pais, anio, sexo, tramo_edad, grupo_edad, indicador, valor, unidad, fuente, fiable, nota}). Además, ningún bloque inventa datos: un vacío se queda vacío (nunca 0 ni una media) y un dato poco fiable se marca, pero no se borra. Gracias a eso, en la unificación basta con apilar los cuatro CSV.
+
+\subsection{Las 7 tareas del A4}
+
+\begin{xltabular}{\linewidth}{@{}P{3cm} P{3.2cm} L@{}}
+\caption{Dónde hacemos cada tarea del A4.}\\
+\toprule
+\tit{Tarea} & \tit{Qué pide} & \tit{Dónde la hacemos, con un ejemplo} \\
+\midrule
+\endhead
+T1 · Corregir errores & Que cada dato tenga el formato y el código correctos & Eurostat llama \cp{EL} a Grecia y nosotros \cp{GR}. El GEM escribe el sexo como \cp{1.0} y \cp{2.0}. En \cp{f2}, \emph{Get Fields} detectó mal los tipos y los corregimos a mano \\
+\fila T2 · Faltantes & Decidir qué hacer con los huecos & No se rellenan. Si a una suma le falta un sumando, la suma queda vacía (bloque 3). Luxemburgo no trae la edad desde 2018 y por eso no tiene TEA calculada desde entonces \\
+T3 · Redundancia & Quitar lo repetido o lo que no aporta & Columnas con el mismo valor en todas las filas. Los autónomos jóvenes salen de \cp{yth_empl_040} y no de sumar tramos, porque dan lo mismo y tiene menos vacíos (3 frente a 43) \\
+\fila T4 · Nuevas características & Crear variables (al menos una técnica) & Discretizar la edad en joven y adulto (bloque 1, \emph{Number range}). Derivar la tasa de autoempleo y la TEA ponderada \\
+T5 · Enriquecer & Añadir datos externos que aporten valor & Wikidata en Territorio, con coordenadas, capital e identificador (bloque 4) \\
+\fila T6 · Atípicos & Detectar, analizar y decidir & Regla de 1,5 × RIC en Pentaho, con \cp{sexo = total} en los cuatro bloques, y dos gráficos (caja y líneas). Con esa regla ningún bloque tiene atípicos \\
+T7 · Validar & Comprobar rangos, formatos y reglas & Porcentajes entre 0 y 100, países que existen en Territorio, joven + adulto = todos (bloque 3) y nuestra TEA frente a la oficial (\cp{f2}) \\
+\bottomrule
+\end{xltabular}
+
+\subsection{Los cuatro bloques}
+
+\begin{xltabular}{\linewidth}{@{}P{2.4cm} P{1.6cm} P{3.6cm} L@{}}
+\caption{Resumen de los bloques de limpieza.}\\
+\toprule
+\tit{Bloque} & \tit{Autor} & \tit{Qué hace} & \tit{Lo que hay que saber explicar} \\
+\midrule
+\endhead
+1 · GEM por persona & Germán & 1,34 millones de encuestados de 2015 a 2022, que dan 1.350 filas de TEA calculada & La TEA se pondera, Σ(peso × TEA) ÷ Σ(peso) × 100, porque cada encuestado representa a un número distinto de personas. Cada año trae las columnas en otro orden, y por eso hay una rama por año \\
+\fila 2 · Pobreza, Tiempo y Perfil & Nikolas & \cp{ilc_iw01}, con 1.452 filas, y las dimensiones Tiempo y Perfil & No hay grupo adulto porque \cp{ilc_iw01} no tiene el tramo 30-64. La bajada de España en 2025 (de 22,7\,\% a 10,4\,\%) no es un atípico: queda dentro de los límites y Eurostat no le pone bandera \\
+3 · Autoempleo & Rares & Dos tablas de Eurostat, con 3.267 filas & Las edades vienen en tramos de 5 años y se suman. «Todos» es 20-64, justo joven + adulto, así que se puede comprobar que las partes dan el total (348 cuadran, 15 sin dato y ninguna mal) \\
+\fila 4 · GEM por país y Territorio & Alejandro & TEA oficial (108 filas) y la dimensión Territorio con Wikidata & Wikidata da para Países Bajos el Reino (\cp{Q29999}, que incluye las islas del Caribe). Lo corregimos a \cp{Q55} con un paso visible, porque los datos son de los Países Bajos europeos \\
+\bottomrule
+\end{xltabular}
+
+\subsection{La validación principal: nuestra TEA frente a la oficial}
+
+Si la limpieza del bloque 1 está bien, nuestra TEA tiene que salir prácticamente igual que la que publica el GEM. Hay 75 combinaciones de país y año con las dos.
+
+Usamos un margen de una décima, porque el GEM publica con un decimal y una diferencia menor queda por debajo de la precisión de la fuente. Con ese margen cuadran 67 y no cuadran 8. La diferencia está en que nosotros no contamos a los encuestados sin edad, porque sin edad no se sabe si son jóvenes o adultos, y el GEM sí los cuenta. Si los incluimos, cuadran 74 de 75 (por ejemplo, Croacia 2022 pasa de 11,76 a 13,23, frente al 13,2 publicado). Solo Alemania 2019 sigue sin explicación (8,06 frente a 7,6) y la dejamos así, sin tocarla.
+
+No ampliamos el margen para que cuadre todo porque una validación que nunca falla no sirve para validar. Lo que se pide es detectar, analizar y decidir.
+
+\subsection{Por qué hay huecos en la tabla}
+
+\begin{table}[H]
+\centering
+\caption{Celdas con dato de cada medida, sobre 1.089.}
+\begin{tabularx}{\linewidth}{@{}P{5.2cm} P{1.6cm} L@{}}
+\toprule
+\tit{Medida} & \tit{Con dato} & \tit{Por qué faltan} \\
+\midrule
+\cp{ocupados_miles} & 1.089 & No falta ninguna \\
+\fila \cp{autonomos_miles} y \cp{tasa_autoempleo} & 1.069 & 20 valores que Eurostat no publica (Luxemburgo) \\
+\cp{tea_calculada} y \cp{encuestados} & 675 & La encuesta por persona acaba en 2022, no hay EU27 y Luxemburgo no tiene edad desde 2018 \\
+\fila \cp{pobreza_asalariados} & 726 & \cp{ilc_iw01} no tiene el grupo adulto \\
+\cp{pobreza_autonomos} & 632 & Lo mismo, y además 94 valores que Eurostat no publica \\
+\fila \cp{tea_publicada} & 108 & El GEM solo la da para «total, todos», y no hay Países Bajos 2024 ni Grecia 2025 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Primeras cifras para el A6}
+
+Son cifras sacadas directamente del CSV unificado, todavía sin gráfico. Sirven para hacernos una idea, no para la memoria.
+
+\begin{table}[H]
+\centering
+\caption{Primeras lecturas de los datos.}
+\begin{tabularx}{\linewidth}{@{}P{4.4cm} L@{}}
+\toprule
+\tit{Pregunta} & \tit{Lo que se ve} \\
+\midrule
+P1 · ¿Se emprende más o menos en España? & En 2025 España tiene una TEA del 7,8\,\%, la tercera más baja de nuestros 9 países con dato (por debajo están Polonia, 2,9, y Eslovenia, 7,1) \\
+\fila P4 · ¿Cuánto autoempleo joven hay? & España baja del 8,09\,\% de jóvenes autónomos en 2015 al 5,63\,\% en 2025. La EU27 está en el 6,48\,\% en 2025 \\
+P3 · ¿Le compensa ser autónomo? & En 2024, el 22,7\,\% de los autónomos jóvenes españoles está en riesgo de pobreza, frente al 8,3\,\% de los asalariados jóvenes \\
+\fila P5 · ¿Hombres o mujeres? & En 2022 hay más hombres jóvenes autónomos (6,37\,\%) que mujeres (4,77\,\%), pero la TEA joven de las mujeres (6,64) supera a la de los hombres (4,52). Hay que mirarlo junto con \cp{encuestados}, porque son submuestras pequeñas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Lo que falta y plan hasta el 20/11}
+
+\subsection{Tareas pendientes}
+
+\begin{xltabular}{\linewidth}{@{}P{0.5cm} L P{1.7cm} P{2.6cm} P{2.1cm}@{}}
+\caption{Lo que falta, por orden.}\\
+\toprule
+\tit{\#} & \tit{Tarea} & \tit{Apartado} & \tit{Obligatoria} & \tit{Depende de} \\
+\midrule
+\endhead
+1 & Juntar la PR de la revisión (\cp{revision-a4}). Hecho el 13/11 & A4, A8 & Sí & -- \\
+\fila 2 & Diseño lógico (esquema en estrella con tablas, claves y tipos) en MySQL Workbench, como en el Taller 2 & A3 & Sí & -- \\
+3 & Diseño físico: scripts de \cp{sql/} que crean \cp{staging} y \cp{almacen} & A3 & Sí & 2 \\
+\fila 4 & Diccionario de medidas en \cp{docs/} (medida, unidad, fuente y edad real de cada grupo) & A3, A8 & Sí & -- \\
+5 & Carga en MySQL con Pentaho: los cuatro CSV largos a \cp{staging}, y las dimensiones y el hecho a \cp{almacen} & A3, A4 & Sí & 3 \\
+\fila 6 & El job \cp{.kjb}. Hecho el 19/11, falta añadirle la carga & A4 & Sí & 5 (la carga) \\
+7 & Atípicos con los algoritmos de clase (Isolation Forest, LOF y DBSCAN) & A4 & Opcional, suma nota & -- \\
+\fila 8 & Tabla de atípicos por tipo para la memoria & A4, A7 & Sí (es lo que más valora la profesora) & 7 \\
+9 & Texto del A1 y del A2 para la memoria & A1, A2, A7 & Sí & -- \\
+\fila 10 & Licencia del repositorio (propuesta: MIT para el código y CC BY 4.0 para los datos elaborados) & A8 & Sí & Decidirlo entre todos \\
+11 & Tripletas con schema.org & A5 & Sí & Clase del 23/11 \\
+\fila 12 & Dos visualizaciones & A6 & Sí & Clase del 30/11 \\
+13 & Memoria y borrador para la profesora & A7 & Sí & Todo lo anterior \\
+\bottomrule
+\end{xltabular}
+
+\subsection{Cómo se hace cada tarea de esta semana}
+
+\paragraph{El job (punto 3 del A4).} Hecho el 19/11 en \cp{pentaho/cargar_todo.kjb}. La secuencia es START, \emph{Set variables} («Rutas del proyecto»), f1 GEM país y territorio, f1 GEM persona, f1 Pobreza, f1 Autoempleo, f2 Unificar y Success, con los saltos condicionados al éxito, de modo que si algo falla se para y no unifica datos a medias. \emph{Set variables} guarda \cp{DIR_PENTAHO = ${Internal.Entry.Current.Directory}}, la carpeta del job, con ámbito \emph{Valid in the Java Virtual Machine}, y cada transformación se llama como \cp{${DIR_PENTAHO}/f1_....ktr}. Las rutas de los CSV se quedan dentro de cada \cp{.ktr} para no tocar cinco ficheros ya validados. El bloque 4 va antes que el 1 porque el 1 valida los países contra \cp{territorio.csv}, que lo genera el 4. Se ejecuta en Spoon o con \cp{kitchen.sh -file=pentaho/cargar_todo.kjb}, tarda unos 15 segundos y produce los mismos CSV que ya teníamos validados. Para añadir la carga basta con poner una \emph{Transformation} con \cp{${DIR_PENTAHO}/f3_cargar.ktr} entre f2 Unificar y Success. El detalle y las capturas están en \cp{pentaho/evidencias/job.md}.
+
+\paragraph{Diseño lógico y físico.} Del conceptual se pasa a tablas, como en el Taller 2. Cada dimensión es una tabla con su clave (\cp{dim_territorio}, \cp{dim_tiempo} y \cp{dim_perfil}) y el hecho es una tabla con las claves de las tres dimensiones, las 8 medidas y las 4 columnas \cp{_fiable}. En el físico se eligen los tipos de MySQL (por ejemplo \cp{DECIMAL} para las medidas y \cp{CHAR(4)} para el país) y se exporta el script de creación a \cp{sql/}.
+
+\paragraph{Carga en MySQL.} Una transformación con un \emph{Table output} por tabla, primero las dimensiones y después el hecho, porque el hecho apunta a ellas. En \cp{staging} se cargan los cuatro CSV largos tal cual, para no perder de dónde sale cada valor (la trazabilidad del Tema 5).
+
+\paragraph{Atípicos con los algoritmos de clase (opcional).} La profesora dijo que lo valora aunque no sea obligatorio. La regla de 1,5 × RIC mira una variable cada vez, mientras que estos algoritmos miran varias a la vez, y un país-año puede ser normal en cada medida por separado pero raro en la combinación. Usaremos una fila por país y año con las medidas de los jóvenes (\cp{tea_calculada}, \cp{tasa_autoempleo} y \cp{pobreza_autonomos}, con \cp{sexo = total}) de 2015 a 2022, que es cuando están las tres, escaladas con Z-score para que la medida con números más grandes no domine las distancias. Los parámetros son los de clase: Isolation Forest (\cp{contamination=0.05}, \cp{random_state=42}), LOF (\cp{n_neighbors=20}, \cp{contamination=0.05}) y DBSCAN (\cp{eps=0.5}, \cp{min_samples=5}). Los tres devuelven $-1$ para los atípicos. Después se revisan los que marcan los tres, se clasifican por tipo y se decide qué hacer. Va en Python, en \cp{scripts/}, porque Pentaho no tiene estos algoritmos, y la memoria lo cita con un enlace.
+
+\begin{table}[H]
+\centering
+\caption{Los cuatro tipos de atípico del Tema 6.}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm} P{4.4cm} L@{}}
+\toprule
+\tit{Tipo} & \tit{Qué se hace} & \tit{Ejemplo nuestro} \\
+\midrule
+Error & Se corrige o se marca como faltante & Ninguno encontrado \\
+\fila Hecho real extraordinario & Se mantiene, o se excluye si no es representativo & Países Bajos 2021, TEA de adultos 14,15 (el GEM publica 14,2) \\
+Extraordinario sin explicación & Se calcula con él y sin él & Alemania 2019, TEA 8,09 frente a 7,6 publicada \\
+\fila Grupo con comportamiento distinto & Se analiza el grupo & Polonia, cuya TEA de adultos baja todos los años de 2016 a 2022 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reparto de la semana}
+
+El reparto es orientativo y lo cerramos en grupo. Cada uno sigue con lo que conoce de su bloque.
+
+\begin{xltabular}{\linewidth}{@{}P{1.7cm} L P{4.4cm} P{1.9cm}@{}}
+\caption{Reparto orientativo.}\\
+\toprule
+\tit{Quién} & \tit{Tarea} & \tit{Entregable} & \tit{Para el} \\
+\midrule
+\endhead
+Rares & Juntar \cp{revision-a4} y montar el job (la carga se añade cuando exista). Hecho & \cp{pentaho/cargar_todo.kjb} y sus capturas & Jueves 19/11 \\
+\fila Nikolas & Diseño lógico y físico en MySQL Workbench (hizo Tiempo y Perfil y conoce las dimensiones) & Modelo \cp{.mwb}, captura, \cp{sql/crear_almacen.sql} y \cp{sql/crear_staging.sql} & Martes 17/11 \\
+Alejandro & Carga en MySQL con Pentaho y diccionario de medidas (hizo Territorio y Wikidata) & \cp{pentaho/f3_cargar.ktr} y \cp{docs/diccionario_medidas.md} & Jueves 19/11 \\
+\fila Germán & Atípicos con los algoritmos de clase y tabla de atípicos por tipo (conoce el GEM y ya clasificó los suyos) & \cp{scripts/atipicos_}\allowbreak\cp{varias_variables.py}, sus gráficos y la tabla para la memoria & Jueves 19/11 \\
+Todos & Leer este documento y apuntar dudas. Cada uno escribe un borrador de media página de lo suyo para la memoria & Dudas al grupo y borradores en \cp{memoria/} & Viernes 20/11 \\
+\fila Todos & Decidir la licencia & \cp{LICENSE} & Viernes 20/11 \\
+\bottomrule
+\end{xltabular}
+
+Seguimos trabajando igual que hasta ahora: cada tarea en su rama, que entra por \emph{pull request} revisada por otro, y las decisiones van a \cp{DECISIONES.md} con la fecha y el motivo. Antes de pedir revisión, \cp{python3 scripts/validar_ktr.py} tiene que dar «TODO CUADRA».
+
+\begin{table}[H]
+\centering
+\caption{La semana día a día.}
+\begin{tabularx}{\linewidth}{@{}P{3cm} L@{}}
+\toprule
+\tit{Día} & \tit{Qué} \\
+\midrule
+Lunes 16/11 & Juntar \cp{revision-a4}. Repartir las tareas y abrir cada uno su rama \\
+\fila Martes 17/11 & Diseño lógico y físico listos, para que pueda empezar la carga \\
+Miércoles 18/11 & Carga y job en marcha. Primeros resultados de los algoritmos de atípicos \\
+\fila Jueves 19/11 & \emph{Pull requests} de todo, revisadas entre nosotros \\
+Viernes 20/11 & En clase, enseñar a la profesora el job (ya hecho), el almacén cargado y los atípicos, y preguntarle lo pendiente \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para el 20/11 tenemos tres preguntas para la profesora: si le parece bien \cp{staging} con los cuatro CSV largos y \cp{almacen} con el hecho ancho, si le vale la explicación de las 8 TEA que no cuadran, y si está de acuerdo con que joven sea 20-29, que en el bloque 1 aún teníamos pendiente de confirmar.
+
+\subsection{Después del 20/11}
+
+\begin{table}[H]
+\centering
+\caption{Plan hasta la defensa.}
+\begin{tabularx}{\linewidth}{@{}P{3cm} L@{}}
+\toprule
+\tit{Semana} & \tit{Qué} \\
+\midrule
+23/11 a 27/11 & Tripletas con schema.org (A5) después de la clase de Gustavo. Antes hay que analizar qué clases y propiedades usar. Ya tenemos el identificador de Wikidata de cada país \\
+\fila 30/11 a 04/12 & Dos visualizaciones (A6) después de la clase de Gustavo. Las candidatas son un mapa de Europa con la tasa de autoempleo joven y una línea temporal de España frente a la EU27, marcando los años con bandera \cp{b} \\
+05/12 a 07/12 & Memoria completa y borrador para la profesora \\
+\fila 10/12 & Entrega interna, todo revisado \\
+11/12 & Entrega oficial por UACloud, con los datos, el código y la memoria \\
+\fila 18/12 (provisional) & Defensa, en la que participamos los cuatro \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Preguntas que nos pueden hacer en la defensa}
+
+\paragraph{¿Por qué un solo hecho y no dos (empresas y empleo)?} Lo pidió la profesora el 23/10. Es más sencillo, y todas nuestras medidas tienen la misma granularidad (país, año y perfil), así que caben en el mismo hecho.
+
+\paragraph{¿Por qué solo 10 países?} Para comparar año a año con la encuesta del GEM por persona, cada país tiene que aparecer los 8 años de 2015 a 2022, y en la UE solo lo cumplen 10. A Italia le falta 2022, a Chipre 2015 y a Letonia 2018. Todos los bloques usan la misma lista para que los datos se puedan cruzar.
+
+\paragraph{¿Por qué joven es 20-29 y no 18-24 o 16-29?} Porque es el único tramo joven que tienen todas las fuentes. En \cp{ilc_iw01}, los autónomos de 20-24 están vacíos en 59 de 121 filas y los de 20-29 solo en 11.
+
+\paragraph{¿Por qué no rellenáis los huecos con la media?} Porque sería inventarse un dato. Cada hueco tiene su motivo en la fuente (sección 4) y se deja vacío y explicado. Es lo que dijo la profesora el 06/11: un dato que falta se consigue o se renuncia a él.
+
+\paragraph{¿Por qué no habéis encontrado atípicos?} Sí los buscamos, en los cuatro bloques, con la misma regla de 1,5 × RIC calculada en Pentaho y con un gráfico de caja y otro de líneas. Con \cp{sexo = total} ningún valor se sale. Al mezclar sexos salían 17 tasas de hombres jóvenes, pero eran reales, porque en esos países hay más autónomos hombres. Por eso la regla común es mirar cada grupo comparable por separado. Los casos raros que sí hay (las 8 TEA y los adultos de Polonia) están clasificados por tipo.
+
+\paragraph{¿Por qué usáis Python si Pentaho es obligatorio?} Todo el ETL va en Pentaho. Python solo se usa donde Pentaho no llega, y está justificado: para pasar el \cp{.sav} del GEM a CSV (Pentaho no lee \cp{.sav} y la profesora dio el visto bueno), para dibujar los gráficos de caja (Pentaho no los hace, y el script usa los mismos límites), para comprobaciones (\cp{validar_ktr.py} y \cp{explicar_tea.py}) y para los algoritmos de atípicos.
+
+\paragraph{¿Cómo sabéis que la limpieza está bien?} Por tres comprobaciones. \cp{validar_ktr.py} confirma que Pentaho lee todas las filas de cada fichero (18 \cp{.ktr} y 241 pasos, todo cuadra). El bloque 3 comprueba que joven + adulto = todos. Y nuestra TEA, calculada persona a persona, coincide con la oficial del GEM en 74 de 75 casos cuando se aplica su misma regla.
+
+\paragraph{¿Qué es la EU27 y por qué no tiene TEA calculada?} Es el agregado de toda la UE que calcula Eurostat. El GEM no da una cifra europea y la encuesta por persona es por país, así que no hay una EU27 que calcular.
+
+\paragraph{¿Para qué sirven dos bases de datos?} En \cp{staging} se cargan los datos tal como salen de la limpieza, en formato largo y con su fuente, su tramo de edad y sus banderas. En \cp{almacen} va el hecho listo para analizar. Así no se pierde de dónde sale cada número y el almacén queda limpio.
+
+\end{document}
