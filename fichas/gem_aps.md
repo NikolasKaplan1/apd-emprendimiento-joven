@@ -21,9 +21,15 @@ Vienen en `.sav` (SPSS), que Pentaho no lee. `scripts/gem_sav_a_csv.py` los pasa
 
 ### Por persona, mundo (`gem_aps_persona_mundo/`)
 
-Los descargamos a mano en CSV el 30/10/2026, y el de 2020 más tarde. Pesan entre 118 y 179 MB, así que **no están en GitHub** (`.gitignore`) y se guardan en la carpeta sin cambiarles el nombre, porque `pentaho/f1_limpiar_gem_persona.ktr` los busca así (parámetro `DATA_DIR`).
+Pesan entre 118 y 179 MB, así que **no están en GitHub** (`.gitignore`). Se consiguen con un solo comando, desde la raíz del repositorio:
 
-> ⚠️ **Falta confirmar el enlace exacto** de donde se bajaron los CSV y si hace falta registrarse, para que cualquiera pueda reproducirlo.
+```bash
+python3 scripts/descargar_gem_aps.py
+```
+
+El GEM publica cada año en [gemconsortium.org/data/sets?id=aps](https://www.gemconsortium.org/data/sets?id=aps) como un zip con un `.sav`, **sin registro**. El script baja los 8 zip (unos 200 MB), pasa cada `.sav` a CSV tal cual con `pyreadstat` y lo guarda con el nombre que busca `pentaho/f1_limpiar_gem_persona.ktr` (parámetro `DATA_DIR`). El de 2018 trae textos en `latin1` y el script lo lee así. Tarda unos 7 minutos.
+
+**Comprobación hecha (07/12/2026).** Los 8 CSV que genera son idénticos, byte a byte, a los que usamos en el trabajo, así que el job da los mismos resultados.
 
 | Año | Fichero | Encuestados | De España | Países |
 |---|---|---|---|---|

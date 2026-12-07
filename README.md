@@ -21,8 +21,9 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 - **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
 - Capturas de Spoon de los cuatro bloques en sus evidencias.
-- Memoria de los apartados 1 a 5 escrita en LaTeX, en `memoria/` (PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12 y lo revisó el 06/12. Estamos recogiendo sus comentarios. Ya están la pregunta principal y la P3, que hablan de riesgos y no de si emprender «compensa», y el tamaño de la muestra de cada grupo del GEM, que en el A6 se verá como margen de error en cada TEA (ver [DECISIONES.md](DECISIONES.md)). En el A4 de la memoria están ya los dos gráficos de atípicos más importantes, el de caja de la TEA joven y el de consenso de los tres métodos.
+- Memoria de los apartados 1 a 5 escrita en LaTeX, en `memoria/`, y en `main` desde el 07/12 (PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12 y lo revisó el 06/12, y sus correcciones ya están recogidas. Ya están la pregunta principal y la P3, que hablan de riesgos y no de si emprender «compensa», y el tamaño de la muestra de cada grupo del GEM, que en el A6 se verá como margen de error en cada TEA (ver [DECISIONES.md](DECISIONES.md)). En el A4 de la memoria están ya los dos gráficos de atípicos más importantes, el de caja de la TEA joven y el de consenso de los tres métodos.
 - Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
+- **Reproducción comprobada desde cero (07/12).** Con las bases vacías, un entorno de Python nuevo y el GEM descargado de su web, el job y los scripts dan exactamente los mismos ficheros que hay en el repositorio. El GEM por persona ya se descarga con un comando (`scripts/descargar_gem_aps.py`), y la descarga del INE vuelve a funcionar. Los pasos están en [Reproducir el trabajo](#reproducir-el-trabajo), y el diagrama, en [Arquitectura](#arquitectura).
 - `requirements.txt` con las librerías de todos los scripts. Lo probamos en un entorno de Python nuevo y las tripletas salen idénticas (8.368, pasan C1 a C16).
 - **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Después añadimos un `schema:Dataset` con sus autores (`Person`) y sus organizaciones (`Organization`), y la comprobación pasa a C1 a C16. La guía ya lo recoge (modelo, mapeo y C16). El diagrama del modelo está en LaTeX en `docs/modelo_tripletas.tex` y es el mismo en la guía y en la memoria. Genera `tripletas/emprendimiento.ttl` con 8.368 tripletas y pasa C1 a C16.
 
@@ -54,19 +55,14 @@ La **v1** es lo mínimo que tiene que funcionar. La v2 y la v3 se añaden si los
 
 **P1 compara España con 9 países, no con la UE entera.** El GEM no publica una media europea, así que la TEA solo existe país a país. Elegimos los 9 países de la UE que tienen el GEM por persona los 8 años, de 2015 a 2022. La UE-27 entera sí sale en autoempleo y pobreza (P3 y P4), porque Eurostat la publica.
 
-## Flujo de datos
+## Arquitectura
 
-```mermaid
-flowchart LR
-    F["Fuentes abiertas<br/>GEM · Eurostat"] -->|scripts de descarga| O["datos/originales"]
-    W["Wikidata<br/>(SPARQL)"] -->|"Pentaho, entrada HTTP del job"| O
-    O -->|"Pentaho, 4 f1_limpiar<br/>(uno por bloque)"| L["datos/limpios<br/>formato largo"]
-    L -->|"Pentaho, f2_unificar"| U["datos/unificado<br/>emprendimiento.csv"]
-    U -->|"Pentaho, f3_cargar_staging"| S[("MySQL<br/>staging")]
-    S -->|"Pentaho, f4_cargar_almacen"| A[("MySQL<br/>almacen")]
-    A --> T["Tripletas<br/>schema.org"]
-    A --> V["2 visualizaciones"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/arquitectura-oscuro.png">
+  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM y Eurostat se descargan con scripts de Python a datos/originales. Pentaho limpia los cuatro bloques (f1), consultando Wikidata en directo, los unifica (f2) y los carga en MySQL, primero en staging (f3) y después en el almacén (f4), todo orquestado por el job cargar_todo.kjb. Con rdflib, el CSV unificado se publica como tripletas de schema.org.">
+</picture>
+
+Las fuentes abiertas se descargan con scripts de Python y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata en directo, limpia los cuatro bloques (`f1_`), los unifica en un CSV (`f2_`) y lo carga en MySQL, primero en `staging` (`f3_`) y después en el almacén en estrella (`f4_`). Por último, `generar_tripletas.py` publica el CSV unificado como tripletas de schema.org con rdflib.
 
 El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
 
@@ -97,7 +93,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf) | 🟡 Generador en `main`, con 7 clases y 8.368 tripletas que pasan C1 a C16. Apartado 5 de la memoria en la rama `memoria` |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | 🟡 Apartados 1 a 4 en borrador (PR #27) |
-| 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 Licencia y referencias hechas. Faltan las visualizaciones. El código del A5 ya está en `main` |
+| 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 Licencia y referencias hechas. Reproducción desde cero comprobada el 07/12. Faltan las visualizaciones |
 | Exposición y defensa | 10 % | — | ⏳ |
 
 **Apartado 4.** Las siete tareas son obligatorias y cada una queda documentada, también las que no apliquen, con la comprobación hecha. Son corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer, detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año) y validar. Un trabajo (`.kjb`) orquesta todas las transformaciones.
@@ -111,7 +107,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 │   ├── limpios/               Un CSV por bloque de limpieza, todos con el mismo formato
 │   └── unificado/             El CSV unificado que se carga en MySQL
 ├── fichas/                    Una ficha por fuente y un índice (README.md)
-├── scripts/                   Descarga de cada fuente, paso del .sav a CSV y validación de los .ktr, y el dibujo del esquema conceptual
+├── scripts/                   Descarga de cada fuente (el GEM, del .sav a CSV), validación de los .ktr, gráficos de atípicos, esquema conceptual y tripletas
 ├── pentaho/
 │   ├── exploracion/           Un .ktr por fuente para ver los datos (F0)
 │   ├── evidencias/            Lo que hizo cada bloque en las tareas del Apartado 4 y sus gráficos de caja
@@ -121,7 +117,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── tripletas/                 Datos en schema.org
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
-├── docs/                      Esquema conceptual, diccionario de medidas, las guías del grupo del 06/11 y del 19/11 como foto de esas fechas y la guía del A5 (en PDF, con su fuente LaTeX en `docs/guias/`), y el diagrama del modelo del A5 (`modelo_tripletas.tex`)
+├── docs/                      Diagrama de arquitectura, esquema conceptual, diccionario de medidas, las guías del grupo del 06/11 y del 19/11 como foto de esas fechas y la guía del A5 (en PDF, con su fuente LaTeX en `docs/guias/`), y el diagrama del modelo del A5 (`modelo_tripletas.tex`)
 ├── DECISIONES.md              Decisiones del grupo con fecha y porqué
 └── README.md
 ```
@@ -130,20 +126,111 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 ## Reproducir el trabajo
 
-**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3. Las librerías de Python que usan los scripts (matplotlib, numpy, pandas, pyreadstat, rdflib y scikit-learn) se instalan con `pip install -r requirements.txt`.
+Todo el proceso se puede repetir desde cero en otro ordenador y da exactamente los mismos datos que hay en este repositorio. Lo comprobamos el 07/12/2026 en Ubuntu 26.04, siguiendo estos pasos tal cual. Los comandos se escriben en una terminal, desde la raíz del repositorio salvo que se diga otra cosa.
 
-1. Clonar el repositorio.
-   ```bash
-   git clone https://github.com/NikolasKaplan1/apd-emprendimiento-joven.git
-   cd apd-emprendimiento-joven
-   ```
-2. Descargar los ficheros que no se suben por tamaño. La lista y el comando de cada uno están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
-3. Crear las bases y el usuario de MySQL con los scripts de `sql/` y poner la contraseña en `~/.kettle/kettle.properties`. Los pasos están en [`pentaho/evidencias/f3.md`](pentaho/evidencias/f3.md#prepararlo-en-tu-ordenador).
-4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia, unifica y carga todo en MySQL. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). Se puede lanzar las veces que haga falta, porque antes de cargar vacía el almacén. Si hay internet, el job vuelve a consultar Wikidata. Si no, sigue con la copia guardada en `datos/originales/wikidata/`.
+### Lo que hace falta
 
-Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
+| Programa | Versión | Para qué |
+|---|---|---|
+| Pentaho Data Integration | 10.2 | Limpiar, unificar y cargar (Spoon y `kitchen.sh`) |
+| Java (OpenJDK) | 17, la que pide Pentaho 10.2. También funciona con la 25 | Arrancar Pentaho |
+| MySQL | 8 (probado con 8.4) | Las bases `staging` y `almacen` |
+| Python | 3 (probado con 3.14) | Descargas, gráficos y tripletas |
+| Git | Cualquiera | Clonar el repositorio |
 
-Para generar las tripletas, `python3 scripts/generar_tripletas.py`, y para comprobarlas (C1 a C16), `python3 scripts/comprobar_tripletas.py`.
+El driver de MySQL ya viene en la carpeta `lib` de Pentaho 10.2.
+
+### 1. Clonar el repositorio y preparar Python
+
+```bash
+git clone https://github.com/NikolasKaplan1/apd-emprendimiento-joven.git
+```
+
+```bash
+cd apd-emprendimiento-joven
+```
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+`.venv/` está en el `.gitignore`. En Windows, el entorno se activa con `.venv\Scripts\activate`.
+
+### 2. Descargar el GEM por persona
+
+Son los únicos datos que necesita el job y que no están en GitHub, porque pesan entre 118 y 179 MB cada año. El script baja los 8 años (2015 a 2022) de la [web del GEM](https://www.gemconsortium.org/data/sets?id=aps), que no pide registro, y pasa cada `.sav` de SPSS a CSV sin tocar nada. Tarda unos 7 minutos.
+
+```bash
+python3 scripts/descargar_gem_aps.py
+```
+
+Salen 8 líneas `OK`, una por año, y los CSV quedan en `datos/originales/gem_aps_persona_mundo/`. Son idénticos, byte a byte, a los que usamos en el trabajo.
+
+El resto de fuentes ya está en el repositorio. Cada una tiene su script de descarga en `scripts/` por si se quiere actualizar, y los cuatro ficheros grandes que solo se usaron para explorar están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
+
+### 3. Crear las bases de MySQL
+
+Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
+
+```bash
+mysql -u root -p < sql/crear_staging.sql
+```
+
+```bash
+mysql -u root -p < sql/crear_almacen.sql
+```
+
+Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas dos bases. Antes de crearlo, se cambia `CAMBIA_ESTA_CLAVE` en `sql/crear_usuario.sql` por la contraseña que se quiera. Ese cambio no se sube. Si el usuario ya existía, el script no le cambia la contraseña.
+
+```bash
+mysql -u root -p < sql/crear_usuario.sql
+```
+
+La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`, que se pueden cambiar en el mismo archivo.
+
+### 4. Ejecutar el job
+
+Desde la terminal, con la ruta de la carpeta `data-integration` de Pentaho:
+
+```bash
+<ruta>/data-integration/kitchen.sh -file="$PWD/pentaho/cargar_todo.kjb"
+```
+
+También se puede abrir `pentaho/cargar_todo.kjb` en Spoon y pulsar *Run*. Spoon lee `kettle.properties` solo al arrancar, así que si estaba abierto hay que cerrarlo del todo (*File → Exit*).
+
+El job consulta Wikidata, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`. Tarda alrededor de medio minuto y termina con `Kitchen - Finished!`. Si no hay internet, sigue con la copia de Wikidata guardada en `datos/originales/wikidata/`. Se puede lanzar las veces que haga falta, porque antes de cargar vacía el almacén y no duplica nada.
+
+### 5. Comprobar que sale lo mismo
+
+| Comprobación | Cómo | Resultado esperado |
+|---|---|---|
+| Los CSV que genera el job son los del repositorio | `git status` | Ningún cambio en `datos/limpios/` ni en `datos/unificado/` |
+| Cada `.ktr` lee todas las filas de su fichero | `python3 scripts/validar_ktr.py` | `TODO CUADRA` |
+| El almacén está cargado | `SELECT COUNT(*) FROM almacen.hecho_emprendimiento;` en MySQL | 1.089 filas, las mismas que `datos/unificado/emprendimiento.csv` |
+
+### 6. Generar y comprobar las tripletas
+
+```bash
+python3 scripts/generar_tripletas.py
+```
+
+```bash
+python3 scripts/comprobar_tripletas.py
+```
+
+El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segundo pasa las 16 comprobaciones del contrato del Apartado 5 (C1 a C16) y termina con `Todo cuadra.`. El `.ttl` sale idéntico al del repositorio.
+
+### Gráficos de atípicos y memoria
+
+Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y salen iguales a los de `pentaho/evidencias/`. La memoria se compila con `pdflatex` desde `memoria/`, con `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
 
 ## Reparto del trabajo
 

@@ -57,4 +57,4 @@ Pasan de 45 MB, y GitHub avisa a partir de 50 MB y rechaza a partir de 100. Est√
 | `eurostat/bd_size.csv`, `eurostat/ilc_li04.csv` | `bash scripts/descargar_eurostat.sh` |
 | `ine/dirce_empresas_ccaa_actividad_estrato_73020.csv` | `bash scripts/descargar_ine.sh` |
 | `ocde/tie_altas_bajas_quiebras.csv` | `bash scripts/descargar_ocde.sh` |
-| `gem_aps_persona_mundo/` (7 CSV de 118 a 179 MB) | A mano, ver la [ficha del GEM](gem_aps.md) |
+| `gem_aps_persona_mundo/` (8 CSV de 118 a 179 MB, los necesita el job) | `python3 scripts/descargar_gem_aps.py` (ver la [ficha del GEM](gem_aps.md)) |
