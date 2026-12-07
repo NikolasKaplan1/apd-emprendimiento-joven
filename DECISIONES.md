@@ -131,7 +131,7 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 
 ## Alcance y tripletas con schema.org (27/11)
 
-Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que hablamos con el profesor Gustavo al enseñarle nuestra propuesta. El detalle está en la [guía del A5](docs/guia_a5_27-11.pdf).
+Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que hablamos con el profesor Gustavo al enseñarle nuestra propuesta. El detalle está en la [guía del A5](docs/guia_a5_03-12.pdf).
 
 | Fecha | Decisión | Por qué |
 |---|---|---|
@@ -140,6 +140,8 @@ Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que h
 | 27/11/2026 | Las tripletas se generan con Python y `rdflib` leyendo los CSV del repositorio, con la URI base `https://github.com/NikolasKaplan1/apd-emprendimiento-joven/id/` | Es lo que usa el profesor en su ejemplo, no necesita claves y se repite con un comando. La URI es un identificador, no una página que se pueda abrir |
 | 27/11/2026 | Los valores que Eurostat marca como poco fiables pasan a las tripletas con una marca «fiable: false» | Así no se pierde lo que dice la fuente y queda trazable |
 | 28/11/2026 | Los cuatro hacemos el A5 por separado con la misma comprobación y nos quedamos con la mejor solución, o con lo mejor de cada una | Así todos entendemos el A5 para la defensa y la decisión se toma comparando resultados |
+| 04/12/2026 | La TEA calculada pasa a las tripletas con los 6 decimales que trae el CSV limpio (por ejemplo, 7.663779) y las demás medidas, con 1 o 2. No se redondea. Se explica en el apartado 5 de la memoria | Es el valor que sale de nuestro cálculo con los microdatos del GEM, y la C11 comprueba que la tripleta lleva lo mismo que el CSV. Redondear obligaba a cambiar la limpieza y a volver a generar y comprobar las tripletas a 7 días de la entrega |
+| 04/12/2026 | Añadimos un `schema:Dataset` que describe el conjunto (título y descripción en español e inglés, licencia CC BY 4.0, años 2015-2025 y la dirección del repositorio). Lo crean 4 `Person` de la UA (`creator` y `affiliation`), lo publica la UA (`publisher`) y sus fuentes son Eurostat y el GEM (`sourceOrganization`), las tres como `Organization`. Se une a lo demás con `variableMeasured` (las 4 variables) y `spatialCoverage` (los 10 países y la UE). La comprobación pasa a C1 a C16 y el `.ttl`, a 8.368 tripletas | Al revisar el borrador, el profesor Gustavo nos explicó que el `Dataset` es el envoltorio de los datos (quién los hizo, título y licencia) y nos pidió que el modelo relacione la observación con más tipos de cosas, como personas u organizaciones. No ponemos `isPartOf` en cada observación porque schema.org solo lo admite en obras (`CreativeWork`), y `Observation` no lo es |
 
 ## Pendiente de decidir en grupo
 

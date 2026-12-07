@@ -3,7 +3,7 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F5%20cerrar%20apartados%201%20a%204-yellow)
+![Estado](https://img.shields.io/badge/estado-F6%20tripletas%20y%20visualizaciones-yellow)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -13,26 +13,30 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 
 ---
 
-## Dónde estamos (28/11)
+## Dónde estamos (04/12)
 
 **Hecho.**
 - Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado.
 - Diseño lógico y físico en MySQL Workbench (`sql/`), con `staging` y `almacen` y el diccionario de medidas (`docs/diccionario_medidas.md`).
 - **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
-- Apartados 1 y 2 escritos y revisados ([`memoria/`](memoria/)).
-- Guía del Apartado 5 con el modelo de schema.org, la comprobación y el método ([`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf)).
+- Capturas de Spoon de los cuatro bloques en sus evidencias.
+- Memoria de los apartados 1 a 4 escrita en LaTeX (rama `memoria`, PR #27) y enviada como borrador a la profesora el 03/12.
+- Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
+- **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Después añadimos un `schema:Dataset` con sus autores (`Person`) y sus organizaciones (`Organization`), y la comprobación pasa a C1 a C16. La guía ya lo recoge (modelo, mapeo y C16). Genera `tripletas/emprendimiento.ttl` con 8.368 tripletas y pasa C1 a C16.
 
 **Lo siguiente.**
 
 | # | Qué | Apartado |
 |---|---|---|
-| 1 | Rondas 0 y 1 de la guía del A5 (cada uno en su rama `a5-<nombre>`) y llamada el 30/11 para cerrar el contrato | A5 |
-| 2 | Capturas de Spoon del bloque 4 y meter en su evidencia las del bloque 1 | A4 |
-| 3 | Decidir la licencia | Grupo |
-| 4 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo | Grupo |
+| 1 | Apartado 5 de la memoria con el `Dataset` en el diagrama del modelo (rama `memoria`) | A5 |
+| 2 | Dos visualizaciones que respondan a las preguntas | A6 |
+| 3 | Memoria: apartados 6 y 8, referencias y correcciones de la profesora | A7 |
+| 4 | `requirements.txt` con todas las librerías de los scripts, comprobado | A8 |
+| 5 | Ejecutar el job en un PC del laboratorio para comprobar que se reproduce | A8 |
+| 6 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo y preparar la presentación | Grupo |
 
-Antes de empezar, `git checkout main && git pull`. Cada tarea va en su rama y entra por *pull request*.
+Antes de empezar, `git checkout main && git pull`. Cada cambio entra por *pull request* (ver [Cómo trabajamos](#cómo-trabajamos)).
 
 ## Preguntas
 
@@ -91,10 +95,10 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 | 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | ✅ Revisado por el grupo (PR #20) |
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
 | 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
-| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_27-11.pdf`](docs/guia_a5_27-11.pdf) | 🟡 Modelo y comprobación definidos, falta el programa |
+| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf) | 🟡 Generador en `main`, con 7 clases y 8.368 tripletas que pasan C1 a C16. Apartado 5 de la memoria en la rama `memoria` |
 | 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
-| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | ⏳ |
-| 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 En curso |
+| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | 🟡 Apartados 1 a 4 en borrador (PR #27) |
+| 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 Licencia y referencias hechas. Faltan las visualizaciones. El código del A5 ya está en `main` |
 | Exposición y defensa | 10 % | — | ⏳ |
 
 **Apartado 4.** Las siete tareas son obligatorias y cada una queda documentada, también las que no apliquen, con la comprobación hecha. Son corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer, detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año) y validar. Un trabajo (`.kjb`) orquesta todas las transformaciones.
@@ -119,15 +123,15 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 ├── graficos/                  Visualizaciones
 ├── memoria/                   Memoria en PDF
 ├── docs/                      Esquema conceptual, diccionario de medidas, las guías del grupo del 06/11 y del 19/11 como foto de esas fechas y la guía del A5
-├── DECISIONES.md              Decisiones del grupo con fecha, porqué y quién
+├── DECISIONES.md              Decisiones del grupo con fecha y porqué
 └── README.md
 ```
 
-`tripletas/` se creará al llegar al Apartado 5.
+`tripletas/` guarda el `.ttl` que genera `scripts/generar_tripletas.py`.
 
 ## Reproducir el trabajo
 
-**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 para descargar las fuentes, comprobar los `.ktr` y dibujar los gráficos de atípicos (con matplotlib 3.10, `pip install matplotlib`). Los atípicos con varias variables necesitan además pandas y scikit-learn (`pip install pandas scikit-learn`).
+**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 para descargar las fuentes, comprobar los `.ktr` y dibujar los gráficos de atípicos (con matplotlib 3.10, `pip install matplotlib`). Los atípicos con varias variables necesitan además pandas y scikit-learn (`pip install pandas scikit-learn`), y las tripletas, rdflib (`pip install rdflib`).
 
 1. Clonar el repositorio.
    ```bash
@@ -139,6 +143,8 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 4. Ejecutar el trabajo `pentaho/cargar_todo.kjb`, que limpia, unifica y carga todo en MySQL. Se abre en Spoon y se pulsa *Run*, o desde la terminal con `kitchen.sh -file=pentaho/cargar_todo.kjb` (está en la carpeta `data-integration` de Pentaho). Se puede lanzar las veces que haga falta, porque antes de cargar vacía el almacén. Si hay internet, el job vuelve a consultar Wikidata. Si no, sigue con la copia guardada en `datos/originales/wikidata/`.
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
+
+Para generar las tripletas, `python3 scripts/generar_tripletas.py`, y para comprobarlas (C1 a C16), `python3 scripts/comprobar_tripletas.py`. Los dos necesitan rdflib (`pip install rdflib`).
 
 ## Reparto del trabajo
 
@@ -154,7 +160,7 @@ Lo demás lo hicimos entre los cuatro. Eso incluye la exploración de fuentes, e
 ## Cómo trabajamos
 
 - **Exploración (F0).** Cada uno subió lo suyo a una carpeta con su nombre y el 06/11 se juntó todo por fuente. Las fuentes y sus fichas están en [`fichas/README.md`](fichas/README.md).
-- **Desde F1.** Nadie sube directo a `main`. Cada tarea va en su rama y entra por *pull request* revisada por otro compañero.
+- **Desde F1.** Nadie sube directo a `main`. Cada cambio entra por *pull request* revisada por otro compañero. Usamos pocas ramas y las reutilizamos. Cada apartado tiene la suya (`a5-<nombre>`, `memoria`), y los ajustes del README y de la organización del repo van siempre en `ajuste-repo`.
 - Cada decisión importante va a [`DECISIONES.md`](DECISIONES.md).
 - Sin contraseñas ni ficheros de más de 50 MB. GitHub rechaza los de más de 100 MB.
 
@@ -178,16 +184,24 @@ Lo demás lo hicimos entre los cuatro. Eso incluye la exploración de fuentes, e
 | F1 | Apartados 1 y 2, diseño conceptual y criterios comunes de limpieza | 06/11 |
 | F2 | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
 | F3 | CSV unificado, entre todos ✅ | 13/11 |
-| **F4** | Trabajo `.kjb` ✅ (19/11), diseño lógico y físico, SQL y carga en MySQL | 13/11 a 20/11 |
-| F5 | Carga dentro del job ✅ (27/11) y cerrar los Apartados 1 a 4 | 20/11 a 01/12 |
-| F6 | Tripletas y visualizaciones, por rondas según la guía del A5 | 28/11 a 07/12 |
+| F4 | Trabajo `.kjb`, diseño lógico y físico, SQL y carga en MySQL ✅ | 13/11 a 20/11 |
+| F5 | Carga dentro del job y cerrar los Apartados 1 a 4 ✅ | 20/11 a 01/12 |
+| **F6** | Tripletas y visualizaciones, por rondas según la guía del A5 | 28/11 a 07/12 |
 | F7 | Memoria y repositorio | 05/12 a 11/12 |
 | | **Entrega** | **11/12** |
 | | Defensa, 30 minutos y hablamos los cuatro (hay que apuntarse con Gustavo) | 11/12 o 18/12 |
 
 ## Licencia
 
-⚠️ **Pendiente de decidir en grupo.** La propuesta es MIT para el código (scripts, `.ktr`, SQL) y CC BY 4.0 para la documentación y los datos elaborados por nosotros. Los datos originales mantienen la licencia de su fuente (ver la tabla de fuentes).
+Usamos dos licencias, según lo que sea cada cosa. Las dos dejan usar, copiar y modificar el trabajo, también con fines comerciales, siempre que se cite a los autores.
+
+| Qué | Licencia |
+|---|---|
+| Código (`scripts/`, `pentaho/`, `sql/` y el programa de las tripletas) | [MIT](LICENSE) |
+| Datos elaborados por nosotros (`datos/limpios/`, `datos/unificado/`, las tripletas y los gráficos), documentación y memoria | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
+| Datos originales (`datos/originales/`) | La de su fuente, en la tabla de fuentes |
+
+Elegimos CC BY 4.0 después de comentarlo con el profesor Gustavo, porque permite reutilizar los datos y obliga a citar a quien los preparó, que es el espíritu de los datos abiertos con los que trabajamos. Para el código preferimos MIT, porque Creative Commons no recomienda sus licencias para software y MIT es la habitual en código abierto.
 
 ## Referencias
 
