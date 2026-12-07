@@ -105,41 +105,7 @@ El modelo tiene siete clases de schema.org. La clase principal es la observació
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  caja/.style={align=center, inner sep=3pt, text width=#1},
-  nuestro/.style={caja=#1, draw=tinta, fill=grisclaro, line width=0.6pt},
-  central/.style={caja=#1, draw=tinta, fill=white, line width=1.3pt},
-  externo/.style={caja=#1, draw=gris, dashed},
-  id/.style={},
-  flecha/.style={-{Stealth[length=2mm]}, gris, line width=0.6pt},
-  opcional/.style={flecha, dashed},
-  etq/.style={fill=white, inner sep=1pt, font=\sffamily\scriptsize, text=tinta},
-]
-\newcommand{\ident}[1]{{\ttfamily\scriptsize #1}}
-\node[nuestro=3.5cm] (DS) at (1.9,7.2) {\textbf{Dataset} · 1\\ \ident{conjunto:emprendimiento\_joven}\\ \textit{name, description, license,\\ temporalCoverage, url}};
-\node[nuestro=3.1cm] (P)  at (8.2,8.6) {\textbf{Person} · 4\\ \ident{persona:rares\_mocanu}\\ \textit{name}};
-\node[nuestro=3.1cm] (O)  at (14.4,7.2) {\textbf{Organization} · 3\\ \ident{organizacion:ua, eurostat, gem}\\ \textit{name, url}};
-\node[nuestro=3.1cm] (SV) at (8.2,5.3) {\textbf{StatisticalVariable} · 4\\ \ident{var:tasa\_autoempleo}\\ \textit{name, description,\\ measurementMethod}};
-\node[nuestro=3.1cm] (C)  at (8.2,3.2) {\textbf{Country} · 10\\ \ident{pais:ES}\\ \textit{name, identifier}};
-\node[externo=3.1cm] (WD) at (14.4,3.2) {\textbf{Wikidata}\\ \ident{wd:Q29} (España)};
-\node[central=3.5cm] (OB) at (1.9,1.4) {\textbf{Observation} · 1.215\\ \ident{obs:ES-2022-mujer-\\joven-tasa\_autoempleo}\\ \textit{observationDate, value, unitText}};
-\node[externo=3.1cm] (UE) at (8.2,1.3) {\textbf{Wikidata}\\ \ident{wd:Q458} (UE)};
-\node[externo=3.1cm] (SX) at (8.2,-0.2) {\textbf{schema.org}\\ \ident{Female, Male}};
-\node[nuestro=3.1cm] (M)  at (8.2,-1.9) {\textbf{PropertyValue} · 1\\ \ident{marca:poco\_fiable}\\ \textit{name «fiable», value false}};
-
-\draw[flecha] (DS.north east) -- node[etq, pos=0.5] {creator} (P.west);
-\draw[flecha] (P.east) -- node[etq, pos=0.5] {affiliation} (O.north west);
-\draw[flecha] (DS.east) -- node[etq, pos=0.5] {publisher, sourceOrganization} (O.west);
-\draw[flecha] (DS.south east) -- node[etq, pos=0.55] {variableMeasured} (SV.north west);
-\draw[flecha] (DS.south) to[out=-60, in=180] node[etq, pos=0.45] {spatialCoverage} (C.west);
-\draw[flecha] (OB.north east) -- node[etq, pos=0.4] {variableMeasured} (SV.south west);
-\draw[flecha] (OB.east) to[out=20, in=200] node[etq, pos=0.7] {observationAbout} (C.south west);
-\draw[opcional] (OB.east) -- node[etq, pos=0.55] {observationAbout (83)} (UE.west);
-\draw[opcional] (OB.south east) -- node[etq, pos=0.55] {measurementQualifier (788)} (SX.west);
-\draw[opcional] (OB.south) |- node[etq, pos=0.75] {additionalProperty (157)} (M.west);
-\draw[flecha, line width=1pt] (C.east) -- node[etq] {owl:sameAs (10)} (WD.west);
-\end{tikzpicture}
+\input{../modelo_tripletas}%
 \caption{Modelo de clases y propiedades. Los recuadros grises son recursos nuestros, la observación va con borde grueso y los recuadros discontinuos son recursos externos (Wikidata y valores de schema.org). Las flechas discontinuas solo aparecen en algunas observaciones, con su número entre paréntesis. El \protect\cp{Dataset} también llega a \protect\cp{wd:Q458} con \protect\cp{spatialCoverage}, aunque no se dibuja para no cargar la figura.}
 \end{figure}
 
@@ -366,7 +332,7 @@ Lo probamos el 27/11 con España y funciona: la consulta devuelve su coordenada 
 Programa que genera las tripletas & \repo{scripts/generar_tripletas.py} \\
 \fila Programa de comprobación & \repo{scripts/comprobar_tripletas.py} \\
 Tripletas generadas & \repo{tripletas/emprendimiento.ttl} \\
-\fila Diagrama del modelo & \cp{docs/modelo_tripletas.mmd} y \cp{.png} \\
+\fila Diagrama del modelo & \cp{docs/modelo_tripletas.tex} (TikZ, el mismo en la memoria) \\
 Texto del apartado en la memoria & \cp{memoria/secciones/a5.tex} \\
 \fila Decisiones & \repo{DECISIONES.md} \\
 Dependencias & \cp{requirements.txt} \\
