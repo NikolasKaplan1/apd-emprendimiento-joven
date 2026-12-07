@@ -32,10 +32,10 @@ Al explorar las fuentes planteamos cuatro preguntas más, que se quedan para amp
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/arquitectura-oscuro.png">
-  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM y Eurostat se descargan con scripts de Bash y Python a datos/originales, salvo el GEM por país, que se bajó a mano. El job cargar_todo.kjb consulta Wikidata y guarda la respuesta en datos/originales, o sigue con la copia guardada si falla. Después Pentaho limpia los cuatro bloques (f1), los unifica (f2) y los carga en MySQL, primero en staging (f3) y, tras vaciar el almacén, en el almacén (f4), todo orquestado por el job. Con rdflib, el CSV unificado se publica como tripletas de schema.org.">
+  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM y Eurostat se descargan con scripts de Bash y Python a datos/originales, salvo el GEM por país, que se bajó a mano. El job cargar_todo.kjb consulta Wikidata y guarda la respuesta en datos/intermedios y la copia a datos/originales, o sigue con la copia guardada si falla. Después Pentaho limpia los cuatro bloques (f1), los unifica (f2) y los carga en MySQL, primero los ocho CSV en staging (f3) y, tras vaciar el almacén, en el almacén (f4), todo orquestado por el job. Con rdflib, el CSV unificado se publica como tripletas de schema.org.">
 </picture>
 
-Las fuentes abiertas se descargan con scripts (de Bash, y de Python el GEM por persona) y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata y, si responde, guarda la respuesta en `datos/originales/wikidata/`. Después limpia los cuatro bloques (`f1_`), los unifica en un CSV (`f2_`) y lo carga en MySQL, primero en `staging` (`f3_`) y después en el almacén en estrella (`f4_`). Por último, `generar_tripletas.py` publica el CSV unificado como tripletas de schema.org con rdflib.
+Las fuentes abiertas se descargan con scripts (de Bash, y de Python el GEM por persona) y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata y, si responde, guarda la respuesta en `datos/intermedios/` y la copia a `datos/originales/wikidata/`. Si no responde, sigue con la copia que ya había. Después limpia los cuatro bloques (`f1_`) y los unifica en un CSV (`f2_`). La carga en MySQL va en dos pasos. Primero `f3_` lleva a `staging` los ocho CSV (los siete de `datos/limpios/` y el unificado), y después, tras vaciar el almacén, `f4_` carga el almacén en estrella. Por último, `generar_tripletas.py` publica con rdflib el CSV unificado como tripletas de schema.org, y toma de `datos/limpios/territorio.csv` los datos de cada país. El diagrama simplifica estos tres detalles.
 
 El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector se quedó fuera porque en el GEM solo viene en 2020. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
 
@@ -51,7 +51,7 @@ Estado a 07/12/2026.
 | 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) | ✅ |
 | 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) | ✅ |
 | 6. Visualizar | 10 % | Apartado 6 | `graficos/` | ⏳ En curso |
-| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) | 🟡 Apartados 1 a 5 hechos, con las correcciones de la profesora. Faltan el 6, el 8 y las referencias |
+| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) | 🟡 Apartados 1 a 5 hechos, con las correcciones de la profesora y la revisión del grupo, y referencias añadidas. Faltan el 6 y el 8, y ajustarla a 10 páginas (hoy los apartados 1 a 5 ocupan 11) |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio | 🟡 Reproducción desde cero comprobada, licencia y referencias. Falta su apartado en la memoria |
 | Exposición y defensa | 10 % | | | ⏳ 18/12 por la mañana |
 
@@ -125,7 +125,7 @@ python3 scripts/descargar_gem_aps.py
 
 Salen 8 líneas `OK`, una por año, y los CSV quedan en `datos/originales/gem_aps_persona_mundo/`. Con las versiones de Python y de las librerías con las que lo probamos, salieron idénticos, byte a byte, a los que usamos en el trabajo. `requirements.txt` fija solo la versión mínima, así que con otras versiones podría cambiar algún detalle del formato.
 
-El resto de fuentes ya está en el repositorio. Casi todas tienen su script de descarga en `scripts/` por si se quieren actualizar. La excepción es el GEM por país (`datos/originales/gem_indicadores_pais/`), que exportamos a mano desde [su web](https://www.gemconsortium.org/data/key-aps). Además, y los cuatro ficheros grandes que solo se usaron para explorar están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
+El resto de fuentes ya está en el repositorio. Casi todas tienen su script de descarga en `scripts/` por si se quieren actualizar. La excepción es el GEM por país (`datos/originales/gem_indicadores_pais/`), que exportamos a mano desde [su web](https://www.gemconsortium.org/data/key-aps). Los cuatro ficheros grandes que solo se usaron para explorar no están en GitHub, porque pasan de 45 MB. Cómo bajarlos está en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
 
 ### 3. Crear las bases de MySQL
 
@@ -139,7 +139,7 @@ mysql -u root -p < sql/crear_staging.sql
 mysql -u root -p < sql/crear_almacen.sql
 ```
 
-Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas dos bases. Antes de crearlo, se cambia `CAMBIA_ESTA_CLAVE` en `sql/crear_usuario.sql` por la contraseña que se quiera. Ese cambio no se sube. Si el usuario ya existía, el script no le cambia la contraseña.
+Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas dos bases. Antes de crearlo, se cambian las dos `CAMBIA_ESTA_CLAVE` de `sql/crear_usuario.sql` por la contraseña que se quiera. Ese cambio no se sube. Si el usuario ya existía, el script le pone la contraseña nueva, así que no hay que borrarlo antes.
 
 ```bash
 mysql -u root -p < sql/crear_usuario.sql
