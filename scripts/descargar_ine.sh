@@ -1,10 +1,19 @@
 #!/usr/bin/env bash
 # Descarga tablas del INE en su CSV de JAXI (separado por «;», decimales con coma y miles con punto).
+# El servidor no envía el certificado intermedio de la FNMT, así que se baja de la propia FNMT
+# y se añade a los certificados del sistema, como en descargar_ministerio_autonomos.sh.
+# La verificación TLS sigue activa.
 # Uso: bash scripts/descargar_ine.sh   (desde la raíz del repositorio)
 set -euo pipefail
 
 DESTINO="datos/originales/ine"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$DESTINO"
+
+curl -sf -m 30 -o "$TMP/accomp.crt" http://www.cert.fnmt.es/certs/ACCOMP.crt
+openssl x509 -inform DER -in "$TMP/accomp.crt" -out "$TMP/accomp.pem"
+cat /etc/ssl/certs/ca-certificates.crt "$TMP/accomp.pem" > "$TMP/bundle.pem"
 
 TABLAS=(
   "65129 epa_ocupados_situacion_edad"            # EPA. Ocupados por situación profesional, sexo y edad (trimestral)
@@ -22,11 +31,14 @@ TABLAS=(
   "30156 dirce_persona_fisica_sexo_estrato"       # DIRCE. Empresas de persona física por sexo
 )
 
+fallos=0
 for t in "${TABLAS[@]}"; do
   read -r id nombre <<< "$t"
-  if curl -sfL -m 300 -o "$DESTINO/${nombre}_${id}.csv" "https://www.ine.es/jaxiT3/files/t/csv_bdsc/$id.csv"; then
+  if curl -sfL -m 300 --cacert "$TMP/bundle.pem" -o "$DESTINO/${nombre}_${id}.csv" "https://www.ine.es/jaxiT3/files/t/csv_bdsc/$id.csv"; then
     echo "OK  ${nombre}_${id}.csv  $(wc -l < "$DESTINO/${nombre}_${id}.csv") filas"
   else
     echo "ERR $id"
+    fallos=$((fallos + 1))
   fi
 done
+[ "$fallos" -eq 0 ] || { echo "$fallos tablas sin descargar"; exit 1; }
