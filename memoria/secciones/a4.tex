@@ -108,3 +108,5 @@ El job \repo{pentaho/cargar_todo.kjb} rehace todo, desde la consulta a Wikidata 
 \end{figure}
 
 Lo lanzamos dos veces seguidas con \cp{kitchen.sh}. Las dos terminan bien, el hecho tiene sus 1.089 filas y los CSV de \cp{datos/} salen idénticos a los del repositorio, así que el proceso es reproducible y no duplica nada.
+
+\textbf{Métricas de calidad.} Son las que anunciamos en el apartado~1, medidas sobre \cp{emprendimiento.csv}. \textbf{Completitud}: en el perfil joven (363 filas) hay tasa de autoempleo en el 98,6\,\%, pobreza de los autónomos en el 74,1\,\% y TEA calculada en el 62,0\,\%, porque el GEM por persona solo cubre los países y años de su encuesta. Los huecos se quedan vacíos (T2). \textbf{Validez}: las reglas de T7 dejan 0 filas fuera de rango en los cuatro bloques. \textbf{Consistencia}: la TEA calculada cuadra con la publicada en 67 de 75 país-año, y \cp{validar_ktr.py} da «TODO CUADRA» en sus 183 comprobaciones de filas. \textbf{Fiabilidad}: 205 de los 726 valores de pobreza de autónomos y 101 de los 1.089 de autónomos llevan \cp{fiable = no} por la bandera \cp{u} de Eurostat. \textbf{Reproducibilidad}: las dos ejecuciones idénticas de arriba.

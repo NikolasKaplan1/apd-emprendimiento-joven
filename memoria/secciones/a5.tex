@@ -39,7 +39,7 @@ obs:ES-2022-mujer-joven-tasa_autoempleo a schema:Observation ;
 
 Generamos las tripletas con Python y \cp{rdflib}. Así se repiten con un comando. \repo{scripts/generar_tripletas.py} crea primero los países, las variables y la marca. Después, un bucle crea una observación por cada celda con valor, y al final se describe el conjunto. El resultado es \repo{tripletas/emprendimiento.ttl}. Para entender bien el apartado, cada uno lo programamos por separado con la misma comprobación. Después comparamos las cuatro soluciones y nos quedamos con la que ya cumplía el modelo entero.
 
-El enriquecimiento llega por dos caminos. Cada país lleva su \cp{owl:sameAs} a Wikidata con el identificador que añadimos en la limpieza, y la UE-27 apunta directamente a \cp{wd:Q458}. Además usamos vocabularios controlados, los códigos ISO de los países y \cp{schema:Male} y \cp{schema:Female} para el sexo. Gracias al \cp{owl:sameAs}, el mapa de las visualizaciones puede sacar las coordenadas de Wikidata sin que las guardemos nosotros.
+El enriquecimiento llega por dos caminos. Cada país lleva su \cp{owl:sameAs} a Wikidata con el identificador que añadimos en la limpieza, y la UE-27 apunta directamente a \cp{wd:Q458}. Además usamos vocabularios controlados, los códigos ISO de los países y \cp{schema:Male} y \cp{schema:Female} para el sexo. Gracias al \cp{owl:sameAs}, el mapa de las visualizaciones puede sacar las coordenadas directamente de Wikidata.
 
 \subsection{Comprobación de las tripletas}
 
