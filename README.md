@@ -3,57 +3,30 @@
 ![Asignatura](https://img.shields.io/badge/UA-Adquisición%20y%20Preparación%20de%20Datos-0b5394)
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
-![Estado](https://img.shields.io/badge/estado-F6%20tripletas%20y%20visualizaciones-yellow)
+![schema.org](https://img.shields.io/badge/RDF-schema.org-a31f34)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
 > **¿Cómo es emprender joven en España frente a otros países de la UE, qué riesgos tiene y para quién?**
 
-Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eurostat y Wikidata) en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho. Después publicamos parte de los datos como tripletas con schema.org y respondemos a las preguntas con dos visualizaciones.
+Exploramos nueve fuentes públicas y elegimos tres, el GEM, Eurostat y Wikidata, que integramos en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho en un solo job. El almacén compara a España con 9 países de la UE (y con la UE-27 en las medidas de Eurostat) de 2015 a 2025, en 1.089 filas. Después publicamos los datos como 8.368 tripletas de schema.org y respondemos a las preguntas con dos visualizaciones.
 
----
-
-## Dónde estamos (07/12)
-
-**Hecho.**
-- Las cuatro limpiezas (`f1_`) y la unificación (`f2_unificar`) dan `datos/unificado/emprendimiento.csv` (1.089 filas, 16 columnas), validado.
-- Diseño lógico y físico en MySQL Workbench (`sql/`), con `staging` y `almacen` y el diccionario de medidas (`docs/diccionario_medidas.md`).
-- **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
-- Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
-- Capturas de Spoon de los cuatro bloques en sus evidencias.
-- Memoria de los apartados 1 a 5 escrita en LaTeX, en `memoria/`, y en `main` desde el 07/12 (PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12 y lo revisó el 06/12, y sus correcciones ya están recogidas. Ya están la pregunta principal y la P3, que hablan de riesgos y no de si emprender «compensa», y el tamaño de la muestra de cada grupo del GEM, que en el A6 se verá como margen de error en cada TEA (ver [DECISIONES.md](DECISIONES.md)). En el A4 de la memoria están ya los dos gráficos de atípicos más importantes, el de caja de la TEA joven y el de consenso de los tres métodos.
-- Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
-- **Reproducción comprobada desde cero (07/12).** Con las bases vacías, un entorno de Python nuevo y el GEM descargado de su web, el job y los scripts dan exactamente los mismos ficheros que hay en el repositorio. El GEM por persona ya se descarga con un comando (`scripts/descargar_gem_aps.py`), y la descarga del INE vuelve a funcionar. Los pasos están en [Reproducir el trabajo](#reproducir-el-trabajo), y el diagrama, en [Arquitectura](#arquitectura).
-- `requirements.txt` con las librerías de todos los scripts. Lo probamos en un entorno de Python nuevo y las tripletas salen idénticas (8.368, pasan C1 a C16).
-- **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Después añadimos un `schema:Dataset` con sus autores (`Person`) y sus organizaciones (`Organization`), y la comprobación pasa a C1 a C16. La guía ya lo recoge (modelo, mapeo y C16). El diagrama del modelo está en LaTeX en `docs/modelo_tripletas.tex` y es el mismo en la guía y en la memoria. Genera `tripletas/emprendimiento.ttl` con 8.368 tripletas y pasa C1 a C16.
-
-**Lo siguiente.**
-
-| # | Qué | Apartado |
-|---|---|---|
-| 1 | Dos visualizaciones que respondan a las preguntas, con el margen de error de cada TEA | A6 |
-| 2 | Memoria: apartados 6 y 8 y referencias | A7 |
-| 3 | Ejecutar el job en un PC del laboratorio para comprobar que se reproduce | A8 |
-| 4 | Preparar la presentación de la defensa (18/12 por la mañana) | Grupo |
-
-Antes de empezar, `git checkout main && git pull`. Cada cambio entra por *pull request* (ver [Cómo trabajamos](#cómo-trabajamos)).
+Todo se puede reproducir desde cero con los pasos de [Reproducir el trabajo](#reproducir-el-trabajo), y da exactamente los mismos ficheros que hay en este repositorio.
 
 ## Preguntas
 
-| # | Pregunta | Versión | Datos hasta |
-|---|---|---|---|
-| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | v1 | 2025 |
-| P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | v1 | 2025 |
-| P4 | ¿Cuánto autoempleo joven hay y dónde? | v1 | 2025 |
-| P5 | ¿Emprenden más los hombres o las mujeres? | v1 | 2025 |
-| P6 | ¿En qué sectores emprenden más los jóvenes? | v2 | 2025 |
-| P2 | ¿Cuántas empresas sobreviven? | v2 | 2024-2026 |
-| P7 | ¿Qué estudios tienen los que emprenden? | v2-v3 | 2025 |
-| P8 | ¿Influyen la financiación o la formación en emprendimiento? | v3 | 2025 |
+La pregunta principal se reparte en cuatro preguntas, cada una con datos detrás. «Cómo es» lo responden P1 y P4, «qué riesgos tiene» la P3 y «para quién» la P5.
 
-La **v1** es lo mínimo que tiene que funcionar. La v2 y la v3 se añaden si los datos y el tiempo lo permiten.
+| # | Pregunta | Datos |
+|---|---|---|
+| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA del GEM, 2015-2022 por persona y hasta 2025 por país |
+| P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | Riesgo de pobreza de Eurostat (`ilc_iw01`), hasta 2025 |
+| P4 | ¿Cuánto autoempleo joven hay y dónde? | Autoempleo de Eurostat (`lfsa_egaps`, `yth_empl_040`), hasta 2025 |
+| P5 | ¿Emprenden más los hombres o las mujeres? | TEA del GEM y autoempleo de Eurostat por sexo |
 
-**P1 compara España con 9 países, no con la UE entera.** El GEM no publica una media europea, así que la TEA solo existe país a país. Elegimos los 9 países de la UE que tienen el GEM por persona los 8 años, de 2015 a 2022. La UE-27 entera sí sale en autoempleo y pobreza (P3 y P4), porque Eurostat la publica.
+**P1 compara España con 9 países, no con la UE entera.** El GEM no publica una media europea, así que la TEA solo existe país a país. Son los 9 países de la UE que tienen el GEM por persona los 8 años, de 2015 a 2022. La UE-27 entera sí sale en autoempleo y pobreza (P3 y P4), porque Eurostat la publica.
+
+Al explorar las fuentes planteamos cuatro preguntas más, que se quedan para ampliar el trabajo: P2, cuántas empresas sobreviven; P6, en qué sectores se emprende; P7, qué estudios tienen los que emprenden, y P8, si influyen la financiación o la formación. Los datos para ellas están descargados y descritos en [`fichas/`](fichas/README.md).
 
 ## Arquitectura
 
@@ -64,65 +37,43 @@ La **v1** es lo mínimo que tiene que funcionar. La v2 y la v3 se añaden si los
 
 Las fuentes abiertas se descargan con scripts de Python y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata en directo, limpia los cuatro bloques (`f1_`), los unifica en un CSV (`f2_`) y lo carga en MySQL, primero en `staging` (`f3_`) y después en el almacén en estrella (`f4_`). Por último, `generar_tripletas.py` publica el CSV unificado como tripletas de schema.org con rdflib.
 
-El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector queda para la v2. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
+El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector se quedó fuera porque en el GEM solo viene en 2020. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
+
+## Cómo responde al enunciado
+
+Estado a 07/12/2026.
+
+| Apartado | Peso | Memoria | En el repositorio | Estado |
+|---|---|---|---|---|
+| 1. Definir el proyecto (4W, objetivos, casos de uso y métricas) | 10 % | Apartado 1 | [`memoria/apartado-1.md`](memoria/apartado-1.md), versión extendida | ✅ |
+| 2. Necesidades de datos y selección de fuentes | 10 % | Apartado 2 | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md) y `datos/originales/` | ✅ |
+| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | Apartado 3 | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) y el [diccionario de medidas](docs/diccionario_medidas.md) | ✅ |
+| 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) | ✅ |
+| 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) | ✅ |
+| 6. Visualizar | 10 % | Apartado 6 | `graficos/` | ⏳ En curso |
+| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) | 🟡 Apartados 1 a 5 hechos, con las correcciones de la profesora. Faltan el 6, el 8 y las referencias |
+| 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio | 🟡 Reproducción desde cero comprobada, licencia y referencias. Falta su apartado en la memoria |
+| Exposición y defensa | 10 % | | | ⏳ 18/12 por la mañana |
+
+**Apartado 4.** Las siete tareas se hacen en Pentaho y cada una queda documentada en las evidencias de su bloque, también las que no aplican, con la comprobación hecha: corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer (Wikidata), detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año, y un [análisis con varias variables](pentaho/evidencias/atipicos.md)) y validar. Pentaho lee ficheros, una base de datos (`staging`) y un servicio web (Wikidata), y un job (`.kjb`) orquesta todas las transformaciones. [Cómo funciona el job](pentaho/evidencias/job.md).
+
+**Apartado 5.** El modelo usa 7 clases de schema.org: `Dataset`, `Observation`, `StatisticalVariable`, `Country`, `Person`, `Organization` y `PropertyValue`. Son 1.215 observaciones de 4 variables en 10 países y la UE-27. `scripts/comprobar_tripletas.py` comprueba el `.ttl` con 16 consultas SPARQL (C1 a C16), entre ellas que cada valor sea el mismo que en el CSV.
 
 ## Fuentes de datos
 
 | Fuente | Qué aporta | Hasta | Licencia |
 |---|---|---|---|
-| [GEM](https://www.gemconsortium.org/data), encuesta a adultos (APS) | Emprendimiento por persona (edad, sexo, estudios, sector) y por país | 2022 por persona, 2025 por país | ⚠️ Por confirmar |
-| [GEM](https://www.gemconsortium.org/data/key-nes), encuesta a expertos (NES) | Financiación, formación y políticas por país | 2025 | ⚠️ Por confirmar |
+| [GEM](https://www.gemconsortium.org/data), encuesta a adultos (APS) | Emprendimiento por persona (edad, sexo, estudios, sector) y por país | 2022 por persona, 2025 por país | No publica licencia. Lo citamos como fuente |
+| [GEM](https://www.gemconsortium.org/data/key-nes), encuesta a expertos (NES) | Financiación, formación y políticas por país | 2025 | No publica licencia. Lo citamos como fuente |
 | [Eurostat](https://ec.europa.eu/eurostat) | Autónomos por edad, sector y estudios, renta y pobreza por situación laboral, demografía de empresas, IA en empresas | 2025 | [CC BY 4.0](https://ec.europa.eu/eurostat/help/copyright-notice) |
 | [INE](https://www.ine.es) | EPA (autónomos por edad), salarios por edad, DIRCE y sociedades mercantiles | 2026 T3 | [CC BY 4.0](https://ine.es/dyngs/AYU/index.htm?cid=125) |
-| [Ministerio de Trabajo](https://www.mites.gob.es/es/estadisticas/mercado_trabajo/TAASS/welcome.htm) | Autónomos afiliados por edad, comunidad, antigüedad, altas y bajas | 09/2026 | ⚠️ Por confirmar |
-| [Seguridad Social](https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen) | Afiliados por comunidad, edad y régimen (RETA) | 10/2026 | ⚠️ Por confirmar |
+| [Ministerio de Trabajo](https://www.mites.gob.es/es/estadisticas/mercado_trabajo/TAASS/welcome.htm) | Autónomos afiliados por edad, comunidad, antigüedad, altas y bajas | 09/2026 | [Reutilización libre citando la fuente](https://www.mites.gob.es/ficheros/ministerio/datosabiertos/AVISO_LEGAL.pdf) (Ley 37/2007) |
+| [Seguridad Social](https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen) | Afiliados por comunidad, edad y régimen (RETA) | 10/2026 | [CC BY 4.0](https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen) |
 | [Banco Mundial](https://data.worldbank.org) | Autónomos, paro joven, empresas nuevas, PIB per cápita y crédito | 2025 | [CC BY 4.0](https://www.worldbank.org/en/about/legal/Permissions) |
 | [OCDE](https://www.oecd.org/en/data.html) | Altas, bajas y quiebras de empresas por trimestre | 2025 T2 | ⚠️ Por confirmar |
 | [Wikidata](https://www.wikidata.org) | Tabla de países para cruzar fuentes y enriquecer | — | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) |
 
 Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y su script de descarga.
-
-## Cómo responde al enunciado
-
-| Apartado | Peso | Dónde está | Estado |
-|---|---|---|---|
-| 1. Definir el proyecto (4W, objetivos, casos de uso, métricas) | 10 % | [`memoria/apartado-1.md`](memoria/apartado-1.md) | ✅ Revisado por el grupo (PR #18) |
-| 2. Necesidades de datos y selección de fuentes | 10 % | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md), `datos/originales/` | ✅ Revisado por el grupo (PR #20) |
-| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) | ✅ Conceptual (imagen), lógico y físico (modelo de Workbench con `staging` y `almacen`), bases creadas y cargadas |
-| 4. Limpieza, transformación y normalización con Pentaho | **20 %** | [`pentaho/`](pentaho/README.md) | ✅ Cuatro bloques limpios, unificados en `emprendimiento.csv` y cargados por `cargar_todo.kjb`, primero en `staging` y desde ahí en el almacén. Se puede relanzar sin duplicar. Pentaho lee ficheros, una BD (`staging`) y un servicio web (Wikidata). Qué tarea hace cada bloque, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
-| 5. Tripletas con schema.org | 15 % | `tripletas/`, guía en [`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf) | 🟡 Generador en `main`, con 7 clases y 8.368 tripletas que pasan C1 a C16. Apartado 5 de la memoria en la rama `memoria` |
-| 6. Dos visualizaciones | 10 % | `graficos/` | ⏳ |
-| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/` | 🟡 Apartados 1 a 4 en borrador (PR #27) |
-| 8. Repositorio reproducible, con licencia y referencias | 5 % | Este repositorio | 🟡 Licencia y referencias hechas. Reproducción desde cero comprobada el 07/12. Faltan las visualizaciones |
-| Exposición y defensa | 10 % | — | ⏳ |
-
-**Apartado 4.** Las siete tareas son obligatorias y cada una queda documentada, también las que no apliquen, con la comprobación hecha. Son corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer, detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año) y validar. Un trabajo (`.kjb`) orquesta todas las transformaciones.
-
-## Estructura
-
-```
-├── datos/
-│   ├── originales/<fuente>/   Cada fuente tal cual se descarga, sin tocar
-│   ├── intermedios/           Salidas de Pentaho que se regeneran (no se suben)
-│   ├── limpios/               Un CSV por bloque de limpieza, todos con el mismo formato
-│   └── unificado/             El CSV unificado que se carga en MySQL
-├── fichas/                    Una ficha por fuente y un índice (README.md)
-├── scripts/                   Descarga de cada fuente (el GEM, del .sav a CSV), validación de los .ktr, gráficos de atípicos, esquema conceptual y tripletas
-├── pentaho/
-│   ├── exploracion/           Un .ktr por fuente para ver los datos (F0)
-│   ├── evidencias/            Lo que hizo cada bloque en las tareas del Apartado 4 y sus gráficos de caja
-│   ├── EVIDENCIAS.md          Índice de las evidencias por bloque
-│   └── *.ktr, *.kjb           Integración, limpieza y carga, con rutas relativas
-├── sql/                       Modelo de Workbench y creación de las bases staging y almacen y del usuario apd
-├── tripletas/                 Datos en schema.org
-├── graficos/                  Visualizaciones
-├── memoria/                   Memoria en PDF
-├── docs/                      Diagrama de arquitectura, esquema conceptual, diccionario de medidas, las guías del grupo del 06/11 y del 19/11 como foto de esas fechas y la guía del A5 (en PDF, con su fuente LaTeX en `docs/guias/`), y el diagrama del modelo del A5 (`modelo_tripletas.tex`)
-├── DECISIONES.md              Decisiones del grupo con fecha y porqué
-└── README.md
-```
-
-`tripletas/` guarda el `.ttl` que genera `scripts/generar_tripletas.py`.
 
 ## Reproducir el trabajo
 
@@ -232,6 +183,31 @@ El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segu
 
 Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y salen iguales a los de `pentaho/evidencias/`. La memoria se compila con `pdflatex` desde `memoria/`, con `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
 
+## Estructura
+
+```
+├── datos/
+│   ├── originales/<fuente>/   Cada fuente tal cual se descarga, sin tocar
+│   ├── intermedios/           Salidas de Pentaho que se regeneran (no se suben)
+│   ├── limpios/               Un CSV por bloque de limpieza y las tres dimensiones, en formato largo
+│   └── unificado/             emprendimiento.csv, el CSV unificado que se carga en MySQL
+├── fichas/                    Una ficha por fuente (qué trae, años, columnas y problemas) y un índice
+├── scripts/                   Descarga de cada fuente, validación de los .ktr, gráficos de atípicos, esquema conceptual y tripletas
+├── pentaho/
+│   ├── exploracion/           Un .ktr por fuente para ver los datos antes de limpiar
+│   ├── evidencias/            Lo que hizo cada bloque en las tareas del Apartado 4, con capturas y gráficos
+│   ├── EVIDENCIAS.md          Índice de las evidencias
+│   └── *.ktr, cargar_todo.kjb Limpieza (f1), unificación (f2), carga (f3 y f4) y el job, con rutas relativas
+├── sql/                       Modelo de Workbench, scripts de las bases staging y almacen y del usuario apd
+├── tripletas/                 emprendimiento.ttl, los datos en schema.org
+├── graficos/                  Las visualizaciones del Apartado 6
+├── memoria/                   La memoria en LaTeX (main.tex y una sección por apartado) y la versión extendida de los apartados 1 y 2
+├── docs/                      Arquitectura, esquema conceptual, diccionario de medidas, diagrama del modelo del A5 y las guías del grupo (PDF y su LaTeX en docs/guias/)
+├── DECISIONES.md              Cada decisión del grupo, con su fecha y su porqué
+├── requirements.txt           Librerías de Python de los scripts
+└── LICENSE                    Licencia MIT del código
+```
+
 ## Reparto del trabajo
 
 | Persona | Bloque de limpieza |
@@ -245,10 +221,10 @@ Lo demás lo hicimos entre los cuatro. Eso incluye la exploración de fuentes, e
 
 ## Cómo trabajamos
 
-- **Exploración (F0).** Cada uno subió lo suyo a una carpeta con su nombre y el 06/11 se juntó todo por fuente. Las fuentes y sus fichas están en [`fichas/README.md`](fichas/README.md).
-- **Desde F1.** Nadie sube directo a `main`. Cada cambio entra por *pull request* revisada por otro compañero. Usamos pocas ramas y las reutilizamos. Cada apartado tiene la suya (`a5-<nombre>`, `memoria`), y los ajustes del README y de la organización del repo van siempre en `ajuste-repo`.
-- Cada decisión importante va a [`DECISIONES.md`](DECISIONES.md).
-- Sin contraseñas ni ficheros de más de 50 MB. GitHub rechaza los de más de 100 MB.
+- Nadie sube directo a `main`. Cada cambio entra por *pull request* y lo revisa otro compañero antes de juntarlo.
+- Cada decisión importante va a [`DECISIONES.md`](DECISIONES.md) con su fecha y su porqué, y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, a [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
+- Para el Apartado 5 escribimos una guía común con el modelo y una comprobación automática. Cada uno hizo su propio generador, los comparamos y nos quedamos con el más completo.
+- Sin contraseñas en el repositorio ni ficheros de más de 50 MB.
 
 ## Indicaciones del profesorado
 
@@ -261,21 +237,14 @@ Lo demás lo hicimos entre los cuatro. Eso incluye la exploración de fuentes, e
 | 30/10 | Todas las tareas del Apartado 4 son obligatorias. Si una no aplica, se justifica que se ha comprobado |
 | 06/11 | Pentaho también para orquestar. Un dato que falta se consigue o se renuncia a él. Quitar lo que no aporta al problema cuenta como redundancia. Basta con una técnica de características (un *split* ya cumple). Enriquecer es añadir variables valiosas, como la latitud y la longitud. Los atípicos se miran con al menos dos gráficos y la decisión se escribe. Validar rangos, formatos y dominios |
 | 13/11 | El trabajo `.kjb` es el punto 3 del Apartado 4 y es obligatorio. Se hace después de unificar, con un inicio, un *Set variables*, las transformaciones en orden y un fin. Los atípicos ya están cubiertos con la caja y el RIC, y mirar varias variables a la vez es opcional. Hay que explicar por qué la TEA calculada no cuadra con la publicada. Cerrar hasta el Apartado 4 antes de la memoria |
+| 06/12 | Revisión del borrador de la memoria (apartados 1 a 4). La pregunta principal y la P3 tienen que hablar de riesgos, no de si emprender «compensa», porque con nuestros datos no se puede medir. Dar el tamaño de la muestra del GEM en cada grupo. Poner en la memoria los gráficos de atípicos que justifican la decisión |
 
-## Calendario
+## Fechas
 
-| Fase | Qué | Fecha |
-|---|---|---|
-| F0 | Explorar las fuentes y ponerlas en común | 06/11 |
-| F1 | Apartados 1 y 2, diseño conceptual y criterios comunes de limpieza | 06/11 |
-| F2 | Limpieza por bloques, un `.ktr` cada uno en su rama | 07/11 a 12/11 |
-| F3 | CSV unificado, entre todos ✅ | 13/11 |
-| F4 | Trabajo `.kjb`, diseño lógico y físico, SQL y carga en MySQL ✅ | 13/11 a 20/11 |
-| F5 | Carga dentro del job y cerrar los Apartados 1 a 4 ✅ | 20/11 a 01/12 |
-| **F6** | Tripletas y visualizaciones, por rondas según la guía del A5 | 28/11 a 07/12 |
-| F7 | Memoria y repositorio | 05/12 a 11/12 |
-| | **Entrega** | **11/12** |
-| | Defensa, 30 minutos y hablamos los cuatro (hay que apuntarse con Gustavo) | 11/12 o 18/12 |
+| Qué | Fecha |
+|---|---|
+| Entrega (datos, código y memoria) | 11/12/2026 |
+| Exposición y defensa, 30 minutos, hablamos los cuatro | 18/12/2026, por la mañana |
 
 ## Licencia
 
