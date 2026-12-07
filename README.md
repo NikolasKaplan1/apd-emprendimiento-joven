@@ -212,7 +212,7 @@ Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_var
 ├── tripletas/                 emprendimiento.ttl, los datos en schema.org
 ├── graficos/                  Las visualizaciones del Apartado 6
 ├── memoria/                   La memoria en LaTeX (main.tex y una sección por apartado) y la versión extendida de los apartados 1 y 2
-├── docs/                      Arquitectura, esquema conceptual, diccionario de medidas, diagrama del modelo del A5 y las guías del grupo (PDF y su LaTeX en docs/guias/)
+├── docs/                      Arquitectura (PNG y su HTML editable), esquema conceptual, diccionario de medidas, diagrama del modelo del A5 y las guías del grupo (PDF y su LaTeX en docs/guias/)
 ├── DECISIONES.md              Cada decisión del grupo, con su fecha y su porqué
 ├── requirements.txt           Librerías de Python de los scripts
 └── LICENSE                    Licencia MIT del código
