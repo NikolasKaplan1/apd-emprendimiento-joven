@@ -21,19 +21,19 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 - **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
 - Capturas de Spoon de los cuatro bloques en sus evidencias.
-- Memoria de los apartados 1 a 5 escrita en LaTeX (rama `memoria`, PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12 y lo revisó el 06/12. Estamos recogiendo sus comentarios. Ya están la pregunta principal y la P3, que hablan de riesgos y no de si emprender «compensa», y el tamaño de la muestra de cada grupo del GEM, que en el A6 se verá como margen de error en cada TEA (ver [DECISIONES.md](DECISIONES.md)). En el A4 de la memoria están ya los dos gráficos de atípicos más importantes, el de caja de la TEA joven y el de consenso de los tres métodos.
+- Memoria de los apartados 1 a 5 escrita en LaTeX, en `memoria/` (PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12 y lo revisó el 06/12. Estamos recogiendo sus comentarios. Ya están la pregunta principal y la P3, que hablan de riesgos y no de si emprender «compensa», y el tamaño de la muestra de cada grupo del GEM, que en el A6 se verá como margen de error en cada TEA (ver [DECISIONES.md](DECISIONES.md)). En el A4 de la memoria están ya los dos gráficos de atípicos más importantes, el de caja de la TEA joven y el de consenso de los tres métodos.
 - Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
+- `requirements.txt` con las librerías de todos los scripts. Lo probamos en un entorno de Python nuevo y las tripletas salen idénticas (8.368, pasan C1 a C16).
 - **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Después añadimos un `schema:Dataset` con sus autores (`Person`) y sus organizaciones (`Organization`), y la comprobación pasa a C1 a C16. La guía ya lo recoge (modelo, mapeo y C16). El diagrama del modelo está en LaTeX en `docs/modelo_tripletas.tex` y es el mismo en la guía y en la memoria. Genera `tripletas/emprendimiento.ttl` con 8.368 tripletas y pasa C1 a C16.
 
 **Lo siguiente.**
 
 | # | Qué | Apartado |
 |---|---|---|
-| 1 | Dos visualizaciones que respondan a las preguntas | A6 |
-| 2 | Memoria: apartados 6 y 8, referencias y correcciones de la profesora | A7 |
-| 3 | `requirements.txt` con todas las librerías de los scripts, comprobado | A8 |
-| 4 | Ejecutar el job en un PC del laboratorio para comprobar que se reproduce | A8 |
-| 5 | Apuntarnos a un día de defensa (11/12 o 18/12) con Gustavo y preparar la presentación | Grupo |
+| 1 | Dos visualizaciones que respondan a las preguntas, con el margen de error de cada TEA | A6 |
+| 2 | Memoria: apartados 6 y 8 y referencias | A7 |
+| 3 | Ejecutar el job en un PC del laboratorio para comprobar que se reproduce | A8 |
+| 4 | Preparar la presentación de la defensa (18/12 por la mañana) | Grupo |
 
 Antes de empezar, `git checkout main && git pull`. Cada cambio entra por *pull request* (ver [Cómo trabajamos](#cómo-trabajamos)).
 
@@ -130,7 +130,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 ## Reproducir el trabajo
 
-**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3 para descargar las fuentes, comprobar los `.ktr` y dibujar los gráficos de atípicos (con matplotlib 3.10, `pip install matplotlib`). Los atípicos con varias variables necesitan además pandas y scikit-learn (`pip install pandas scikit-learn`), y las tripletas, rdflib (`pip install rdflib`).
+**Requisitos.** Pentaho Data Integration 10.2 con OpenJDK 17, MySQL 8 y Python 3. Las librerías de Python que usan los scripts (matplotlib, numpy, pandas, pyreadstat, rdflib y scikit-learn) se instalan con `pip install -r requirements.txt`.
 
 1. Clonar el repositorio.
    ```bash
@@ -143,7 +143,7 @@ Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y
 
 Para comprobar que cada `.ktr` lee todas las filas de su fichero, `python3 scripts/validar_ktr.py`.
 
-Para generar las tripletas, `python3 scripts/generar_tripletas.py`, y para comprobarlas (C1 a C16), `python3 scripts/comprobar_tripletas.py`. Los dos necesitan rdflib (`pip install rdflib`).
+Para generar las tripletas, `python3 scripts/generar_tripletas.py`, y para comprobarlas (C1 a C16), `python3 scripts/comprobar_tripletas.py`.
 
 ## Reparto del trabajo
 
