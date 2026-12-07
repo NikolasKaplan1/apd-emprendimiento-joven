@@ -128,6 +128,8 @@ Decisiones que salieron al abrir cada fuente en Spoon y ver qué fallaba.
 | 06/11/2026 | Acabada la puesta en común, se quitan las carpetas con nombre de `datasets_raw/` y todo se ordena por fuente. Los datos van a `datos/originales/<fuente>/`, las fichas a `fichas/`, los scripts a `scripts/` y los `.ktr` a `pentaho/`. | Es la estructura del README desde el principio. Con todo por fuente se encuentra cualquier dato sin saber quién lo subió. Después de mover se validaron otra vez los 14 `.ktr` (73 pasos, sin errores) |
 | 06/11/2026 | El `.gitignore` deja fuera solo los ficheros de más de 45 MB, uno a uno, en vez de todos los CSV de `datos/originales/` | Con la regla anterior no se habría subido ninguna fuente, y la decisión del 05/11 es subir las de menos de 45 MB |
 | 27/11/2026 | El README y estas decisiones dejan de mandar a las guías del grupo en PDF. Se quedan en `docs/` como foto de su fecha | Estaban desfasadas. Lo que vale está aquí, en las evidencias de `pentaho/` y en el diccionario de medidas, que se mantienen al día |
+| 01/12/2026 | Licencia MIT para el código y CC BY 4.0 para la documentación, la memoria y los datos elaborados por nosotros. Los datos originales mantienen la de su fuente | Lo comentamos con el profesor Gustavo. CC BY 4.0 deja reutilizar los datos y obliga a citar a quien los preparó, y para el código es más habitual MIT. Está en el [README](README.md#licencia) y en `LICENSE` |
+| 07/12/2026 | El GEM por persona (fichero mundial, 2015-2022) se baja con `scripts/descargar_gem_aps.py` desde la web del GEM, sin registro, y se pasa a CSV sin tocar ningún valor | Era la única fuente del job que no tenía script. Con él, el trabajo se rehace desde cero en un ordenador nuevo, y lo comprobamos así el 07/12 |
 
 ## Alcance y tripletas con schema.org (27/11)
 
@@ -153,10 +155,8 @@ Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que h
 ## Pendiente de decidir en grupo
 
 - El reparto de los apartados.
-- La licencia del repositorio. La propuesta es MIT para el código y CC BY 4.0 para la documentación y los datos elaborados.
 
 ## Pendiente de hacer
 
-- Confirmar el enlace de descarga de los CSV del GEM mundial.
 - Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
 - Confirmar la escala de las notas del GEM NES en su metodología.

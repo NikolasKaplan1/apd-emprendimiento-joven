@@ -32,10 +32,10 @@ Al explorar las fuentes planteamos cuatro preguntas más, que se quedan para amp
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/arquitectura-oscuro.png">
-  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM y Eurostat se descargan con scripts de Python a datos/originales. Pentaho limpia los cuatro bloques (f1), consultando Wikidata en directo, los unifica (f2) y los carga en MySQL, primero en staging (f3) y después en el almacén (f4), todo orquestado por el job cargar_todo.kjb. Con rdflib, el CSV unificado se publica como tripletas de schema.org.">
+  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM y Eurostat se descargan con scripts de Bash y Python a datos/originales, salvo el GEM por país, que se bajó a mano. El job cargar_todo.kjb consulta Wikidata y guarda la respuesta en datos/originales, o sigue con la copia guardada si falla. Después Pentaho limpia los cuatro bloques (f1), los unifica (f2) y los carga en MySQL, primero en staging (f3) y, tras vaciar el almacén, en el almacén (f4), todo orquestado por el job. Con rdflib, el CSV unificado se publica como tripletas de schema.org.">
 </picture>
 
-Las fuentes abiertas se descargan con scripts de Python y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata en directo, limpia los cuatro bloques (`f1_`), los unifica en un CSV (`f2_`) y lo carga en MySQL, primero en `staging` (`f3_`) y después en el almacén en estrella (`f4_`). Por último, `generar_tripletas.py` publica el CSV unificado como tripletas de schema.org con rdflib.
+Las fuentes abiertas se descargan con scripts (de Bash, y de Python el GEM por persona) y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata y, si responde, guarda la respuesta en `datos/originales/wikidata/`. Después limpia los cuatro bloques (`f1_`), los unifica en un CSV (`f2_`) y lo carga en MySQL, primero en `staging` (`f3_`) y después en el almacén en estrella (`f4_`). Por último, `generar_tripletas.py` publica el CSV unificado como tripletas de schema.org con rdflib.
 
 El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector se quedó fuera porque en el GEM solo viene en 2020. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
 
@@ -123,9 +123,9 @@ Son los únicos datos que necesita el job y que no están en GitHub, porque pesa
 python3 scripts/descargar_gem_aps.py
 ```
 
-Salen 8 líneas `OK`, una por año, y los CSV quedan en `datos/originales/gem_aps_persona_mundo/`. Son idénticos, byte a byte, a los que usamos en el trabajo.
+Salen 8 líneas `OK`, una por año, y los CSV quedan en `datos/originales/gem_aps_persona_mundo/`. Con las versiones de Python y de las librerías con las que lo probamos, salieron idénticos, byte a byte, a los que usamos en el trabajo. `requirements.txt` fija solo la versión mínima, así que con otras versiones podría cambiar algún detalle del formato.
 
-El resto de fuentes ya está en el repositorio. Cada una tiene su script de descarga en `scripts/` por si se quiere actualizar, y los cuatro ficheros grandes que solo se usaron para explorar están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
+El resto de fuentes ya está en el repositorio. Casi todas tienen su script de descarga en `scripts/` por si se quieren actualizar. La excepción es el GEM por país (`datos/originales/gem_indicadores_pais/`), que exportamos a mano desde [su web](https://www.gemconsortium.org/data/key-aps). Además, y los cuatro ficheros grandes que solo se usaron para explorar están en [`fichas/README.md`](fichas/README.md#ficheros-que-no-están-en-github).
 
 ### 3. Crear las bases de MySQL
 
@@ -164,8 +164,16 @@ El job consulta Wikidata, limpia, unifica, copia todo en `staging`, vacía el al
 | Comprobación | Cómo | Resultado esperado |
 |---|---|---|
 | Los CSV que genera el job son los del repositorio | `git status` | Ningún cambio en `datos/limpios/` ni en `datos/unificado/` |
-| Cada `.ktr` lee todas las filas de su fichero | `python3 scripts/validar_ktr.py` | `TODO CUADRA` |
+| Cada `.ktr` del job lee todas las filas de su fichero | `validar_ktr.py`, con el comando de debajo | `TODO CUADRA` |
 | El almacén está cargado | `SELECT COUNT(*) FROM almacen.hecho_emprendimiento;` en MySQL | 1.089 filas, las mismas que `datos/unificado/emprendimiento.csv` |
+
+`git status` sí enseña dos cambios esperados. `sql/crear_usuario.sql` lleva la contraseña del paso 3, que no se sube (`git restore sql/crear_usuario.sql` la quita). Y `datos/originales/wikidata/paises_europa.csv` cambia si Wikidata ha actualizado algún dato desde nuestra consulta, como la población.
+
+`validar_ktr.py` vuelve a ejecutar cada `.ktr` con `pan.sh` (por eso reescribe `datos/limpios/` con lo mismo) y compara sus filas con las del fichero. Se le pasan los cinco del job, porque sin argumentos valida también los de `pentaho/exploracion/`, que leen los ficheros grandes que no están en GitHub. Si Pentaho no está en `~/Aplicaciones/Pentaho`, se le da la ruta de `pan.sh` con `PENTAHO_PAN`:
+
+```bash
+PENTAHO_PAN=<ruta>/data-integration/pan.sh python3 scripts/validar_ktr.py f1_limpiar_gem_pais_territorio.ktr f1_limpiar_gem_persona.ktr f1_limpiar_pobreza.ktr f1_limpiar_autoempleo.ktr f2_unificar.ktr
+```
 
 ### 6. Generar y comprobar las tripletas
 
@@ -181,7 +189,7 @@ El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segu
 
 ### Gráficos de atípicos y memoria
 
-Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y salen iguales a los de `pentaho/evidencias/`. La memoria se compila con `pdflatex` desde `memoria/`, con `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
+Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y salen iguales a los de `pentaho/evidencias/`. La memoria se compila con `pdflatex` desde `memoria/`, con `mkdir -p build` (la carpeta no se sube) y después `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
 
 ## Estructura
 
