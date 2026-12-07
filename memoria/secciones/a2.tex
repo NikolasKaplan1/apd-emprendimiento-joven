@@ -37,7 +37,7 @@ Los sacamos de las propias preguntas y de lo que vimos en el Tema 4 sobre la adq
 Fuente oficial & Eurostat es la oficina estadística de la UE y el GEM, la encuesta de referencia sobre emprendimiento \\
 Tramo joven común & 20-29 en las tres fuentes. En \cp{ilc_iw01} los autónomos de 20-24 están vacíos en 59 de 121 filas, y los de 20-29 solo en 11 \\
 Comparable entre países & Eurostat y el GEM usan la misma metodología en todos. Las fuentes que solo traen España se quedan fuera \\
-Muestra representativa & La TEA se calcula ponderando con el peso de cada encuestado. Así sale la misma TEA de España que publica el GEM (6,15\,\% en 2019 y 5,96\,\% en 2022) \\
+Muestra representativa & La TEA se calcula ponderando con el peso de cada encuestado. Así sale la misma TEA de España que publica el GEM (6,15\,\% en 2019 y 5,96\,\% en 2022). Guardamos también los \cp{encuestados} de cada grupo, porque con pocos la TEA se mueve mucho. Los jóvenes de un sexo van de 104 a 2.849 por país y año, y en España nunca bajan de 1.490. En el apartado~\ref{sec:a6} cada TEA lleva su margen de error \\
 Calidad marcada en origen & Guardamos la bandera de Eurostat (\cp{u} poco fiable, \cp{b} ruptura de serie) en las columnas \cp{_fiable} y \cp{nota}, sin borrar el valor \\
 Licencia y privacidad & Eurostat es CC BY 4.0 y Wikidata CC0. La del GEM está \regla{por confirmar}. El GEM por persona es anónimo y el resto son agregados por país, así que no hay datos personales (RGPD) \\
 Reproducible & Cada fuente se baja con un script o con los pasos de su ficha, y se guarda sin tocar en \cp{datos/originales/} \\
@@ -109,6 +109,7 @@ Dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{f
 06/11 & Joven sin definir & Joven de 20 a 29 & Es el único tramo común a las tres fuentes \\
 27/11 & P1 frente a la UE & P1 frente a otros países de la UE & El GEM no publica media europea, y la de nuestros 9 países no sería la UE \\
 27/11 & P4 por país y comunidad & P4 solo por país & Las fuentes con comunidades solo traen España \\
+07/12 & ¿Le compensa a un joven emprender?, y P3, ¿le compensa ser autónomo? & Qué riesgos tiene emprender y para quién, y P3, diferencia de riesgo de pobreza entre autónomo y asalariado & Lo vimos con la revisión de la profesora. Con nuestros datos no se mide si compensa (no hay ingresos, inversión ni recuperación), pero sí cuánto se emprende y qué riesgo tiene \\
 \bottomrule
 \end{tabularx}
 \end{table}

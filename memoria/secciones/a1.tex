@@ -6,7 +6,7 @@
 
 \subsection{Temática y problema}
 
-Elegimos el \textbf{emprendimiento y el empleo joven}, dentro de economía y sociedad. Nos toca de cerca, y hay muchas fuentes abiertas que lo miran desde ángulos distintos, lo que obliga a integrarlas. El problema es este. \textbf{¿Le compensa a un joven emprender en España, comparado con otros países de la UE, y en qué situaciones?} Los datos existen, pero repartidos entre organismos, formatos y tramos de edad distintos, así que un joven decide por intuición.
+Elegimos el \textbf{emprendimiento y el empleo joven}, dentro de economía y sociedad. Nos toca de cerca, y hay muchas fuentes abiertas que lo miran desde ángulos distintos, lo que obliga a integrarlas. El problema es este. \textbf{¿Cómo es emprender joven en España frente a otros países de la UE, qué riesgos tiene y para quién?} Los datos existen, pero repartidos entre organismos, formatos y tramos de edad distintos, así que un joven decide por intuición.
 
 Como vimos en el Tema 4 al definir un proyecto centrado en los datos, un problema está bien acotado cuando se puede formular como preguntas que se responden con datos. Por eso lo bajamos a cuatro. \textbf{Joven} es siempre de 20 a 29 años, el único tramo que comparten las tres fuentes.
 
@@ -18,7 +18,7 @@ Como vimos en el Tema 4 al definir un proyecto centrado en los datos, un problem
 \tit{\#} & \tit{Pregunta} & \tit{Datos que la responden} \\
 \midrule
 P1 & ¿Se emprende más o menos en España que en otros países de la UE? & TEA del GEM, la publicada por país y la que calculamos desde cada persona encuestada \\
-P3 & ¿Le compensa a un joven ser autónomo? & Riesgo de pobreza de autónomos frente a asalariados (Eurostat \cp{ilc_iw01}) \\
+P3 & ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? & Riesgo de pobreza de autónomos frente a asalariados (Eurostat \cp{ilc_iw01}) \\
 P4 & ¿Cuánto autoempleo joven hay y dónde? & Autónomos y ocupados (Eurostat \cp{yth_empl_040} y \cp{lfsa_egaps}) y su tasa \\
 P5 & ¿Emprenden más los hombres o las mujeres? & Las mismas medidas, separadas por sexo \\
 \bottomrule
@@ -46,7 +46,7 @@ Why & El joven decide con datos de su edad y su sexo. Universidades y administra
 
 \subsection{Objetivos, casos de uso y métricas}
 
-El \textbf{objetivo general} es cuantificar si a un joven le compensa emprender en España frente a otros países de la UE entre 2015 y 2025, integrando fuentes abiertas en un almacén de datos. Cada objetivo específico tiene un caso de uso que lo justifica y una métrica que dice si se ha cumplido.
+El \textbf{objetivo general} es medir cuánto emprenden los jóvenes en España frente a otros países de la UE entre 2015 y 2025, qué riesgo de pobreza tiene ser autónomo y cómo cambia según el sexo, integrando fuentes abiertas en un almacén de datos. Cada objetivo específico tiene un caso de uso que lo justifica y una métrica que dice si se ha cumplido.
 
 \begin{table}[!htb]
 \centering\small
@@ -57,7 +57,7 @@ El \textbf{objetivo general} es cuantificar si a un joven le compensa emprender 
 \midrule
 O1 & Integrar GEM, Eurostat y Wikidata en MySQL con un proceso repetible & Un investigador consulta los datos ya limpios para reutilizarlos sin repetir la limpieza & Fuentes cargadas con un único job. Se cumple si entran todas con un clic \\
 O2 & Comparar cuánto se emprende en España con los otros 9 países (P1) & Un orientador universitario explica a sus estudiantes en qué contexto emprenderían & Puesto de España por TEA y diferencia en puntos con cada país, en cada año \\
-O3 & Cuantificar el riesgo de pobreza de autónomos frente a asalariados jóvenes (P3) & Un joven decide si le compensa arriesgarse & Brecha de pobreza (autónomos − asalariados de 20-29) en España y la UE-27 \\
+O3 & Cuantificar el riesgo de pobreza de autónomos frente a asalariados jóvenes (P3) & Un joven ve qué riesgo asume si se hace autónomo & Brecha de pobreza (autónomos − asalariados de 20-29) en España y la UE-27 \\
 O4 & Medir el peso del autoempleo joven por país (P4) & Una administración ve en un mapa si España necesita más ayudas & Tasa de autoempleo joven (autónomos ÷ ocupados × 100) en los 10 países y la UE-27 \\
 O5 & Comparar a hombres y mujeres (P5) & Un responsable de igualdad decide si las ayudas deben tener en cuenta el sexo & Brecha mujeres − hombres en TEA, autoempleo y pobreza \\
 O6 & Visualizar las respuestas y publicar datos como tripletas & Todos los anteriores & 4 de 4 preguntas respondidas en 2 visualizaciones \\

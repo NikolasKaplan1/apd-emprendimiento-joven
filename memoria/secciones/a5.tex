@@ -13,8 +13,10 @@ Para cada clase y propiedad comprobamos en schema.org que existe y que su domini
 
 \begin{figure}[H]
 \centering
+\colorlet{diagborde}{acento}\colorlet{diagfondo}{acento!7}\colorlet{diagtitulo}{acento}\colorlet{diagflecha}{acento!45!gris}%
+\newcommand{\anchodiagrama}{0.62\linewidth}%
 \input{../docs/modelo_tripletas}%
-\caption{Modelo de clases y propiedades. Los recuadros grises son recursos nuestros, la observación va con borde grueso y los recuadros discontinuos son recursos externos (Wikidata y valores de schema.org). Las flechas discontinuas solo aparecen en algunas observaciones, con su número entre paréntesis.}\label{fig:modelo-tripletas}
+\caption{Modelo de clases y propiedades de schema.org.}\label{fig:modelo-tripletas}
 \end{figure}
 
 La observación es el centro. Cada una dice qué variable mide, de qué país es, de qué año y cuánto vale, y si toca, de qué sexo es y si es poco fiable. La variable se define una sola vez, con su fuente y su fórmula en español e inglés. Cada país lleva su código ISO (y \cp{EL}, el de Eurostat, en Grecia). La marca de poco fiable es un solo recurso que comparten las 157 observaciones dudosas, y así no se pierde lo que dice Eurostat. El \cp{Dataset} es el envoltorio del conjunto, con título, licencia y años. Lo crean cuatro \cp{Person} de la UA, lo publica la UA y sus fuentes son Eurostat y el GEM, las tres como \cp{Organization}. Llega a las observaciones a través de sus variables y sus países, porque \cp{isPartOf} solo vale para obras y una observación no lo es.

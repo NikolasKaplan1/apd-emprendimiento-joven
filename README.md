@@ -7,7 +7,7 @@
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
-> **¿Le compensa a un joven emprender en España, comparado con Europa, y en qué situaciones?**
+> **¿Cómo es emprender joven en España frente a otros países de la UE, qué riesgos tiene y para quién?**
 
 Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eurostat y Wikidata) en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho. Después publicamos parte de los datos como tripletas con schema.org y respondemos a las preguntas con dos visualizaciones.
 
@@ -21,7 +21,7 @@ Hemos explorado nueve fuentes públicas, y la v1 integra tres de ellas (GEM, Eur
 - **El job `pentaho/cargar_todo.kjb` lo hace todo con un clic.** Consulta Wikidata en directo, limpia, unifica, copia todo en `staging`, vacía el almacén y lo carga leyendo de `staging`, en unos 23 segundos. Se lanzó dos veces seguidas y salen las mismas filas, sin duplicar ([`pentaho/evidencias/job.md`](pentaho/evidencias/job.md)).
 - Atípicos con varias variables (Isolation Forest, LOF y DBSCAN) y su tabla por tipo, en [`pentaho/evidencias/atipicos.md`](pentaho/evidencias/atipicos.md).
 - Capturas de Spoon de los cuatro bloques en sus evidencias.
-- Memoria de los apartados 1 a 5 escrita en LaTeX (rama `memoria`, PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12.
+- Memoria de los apartados 1 a 5 escrita en LaTeX (rama `memoria`, PR #27). El borrador de los apartados 1 a 4 se envió a la profesora el 03/12 y lo revisó el 06/12. Estamos recogiendo sus comentarios. Ya están la pregunta principal y la P3, que hablan de riesgos y no de si emprender «compensa», y el tamaño de la muestra de cada grupo del GEM, que en el A6 se verá como margen de error en cada TEA (ver [DECISIONES.md](DECISIONES.md)). En el A4 de la memoria están ya los dos gráficos de atípicos más importantes, el de caja de la TEA joven y el de consenso de los tres métodos.
 - Licencia decidida, MIT para el código y CC BY 4.0 para lo demás (ver [Licencia](#licencia)).
 - **Apartado 5.** Guía con el modelo de schema.org y el método ([`docs/guia_a5_03-12.pdf`](docs/guia_a5_03-12.pdf)). La comprobación común (`scripts/comprobar_tripletas.py`, C1 a C15) está revisada y congelada. Los cuatro generadores de la ronda 2, cada uno en su rama `a5-<nombre>`, pasan C1 a C15 y dan las mismas 1.215 observaciones. En la ronda 3 los comparamos y nos quedamos con el más completo, el que ya cumplía el contrato tal cual (Grecia con `EL` y las variables sin `identifier`). Lo dejamos más legible y ya está en `main`. Después añadimos un `schema:Dataset` con sus autores (`Person`) y sus organizaciones (`Organization`), y la comprobación pasa a C1 a C16. La guía ya lo recoge (modelo, mapeo y C16). El diagrama del modelo está en LaTeX en `docs/modelo_tripletas.tex` y es el mismo en la guía y en la memoria. Genera `tripletas/emprendimiento.ttl` con 8.368 tripletas y pasa C1 a C16.
 
@@ -42,7 +42,7 @@ Antes de empezar, `git checkout main && git pull`. Cada cambio entra por *pull r
 | # | Pregunta | Versión | Datos hasta |
 |---|---|---|---|
 | P1 | ¿Se emprende más o menos en España que en otros países de la UE? | v1 | 2025 |
-| P3 | ¿Le compensa a un joven ser autónomo? (riesgo de pobreza de autónomos frente a asalariados) | v1 | 2025 |
+| P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | v1 | 2025 |
 | P4 | ¿Cuánto autoempleo joven hay y dónde? | v1 | 2025 |
 | P5 | ¿Emprenden más los hombres o las mujeres? | v1 | 2025 |
 | P6 | ¿En qué sectores emprenden más los jóvenes? | v2 | 2025 |

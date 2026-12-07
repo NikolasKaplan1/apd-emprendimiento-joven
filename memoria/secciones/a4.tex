@@ -53,7 +53,21 @@ Es la validación que cruza las dos fuentes del GEM. Con un margen de una décim
 
 \subsection{Valores atípicos}\label{sec:a4-atipicos}
 
-Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72, como enseñan los gráficos de caja de cada bloque en \repo{pentaho/evidencias/}. Pero un país puede ser normal en cada medida y raro en la combinación. Por eso, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos.
+Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72 (figura~\ref{fig:caja}). Los gráficos de caja y de líneas de las demás medidas están en \repo{pentaho/evidencias/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{bloque-1_tea_calculada_caja.png}
+\caption{TEA calculada de los jóvenes por país, de 2015 a 2022. Ninguna caja llega a los límites en rojo, así que con una sola variable no hay atípicos.}\label{fig:caja}
+\end{figure}
+
+Pero un país puede ser normal en cada medida y raro en la combinación. Por eso, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{atipicos/atipicos_dispersion_consenso.png}
+\caption{Atípicos con varias variables, jóvenes de 2015 a 2022. Polonia 2022, con una TEA baja y la mayor pobreza de los autónomos, lo marcan los tres métodos. Lo que marca cada método por separado está en \protect\repo{pentaho/evidencias/atipicos/}.}\label{fig:consenso}
+\end{figure}
 
 \begin{table}[H]
 \centering\small
@@ -93,4 +107,4 @@ El job \repo{pentaho/cargar_todo.kjb} rehace todo, desde la consulta a Wikidata 
 \end{minipage}
 \end{figure}
 
-Lo lanzamos dos veces seguidas con \cp{kitchen.sh}. Las dos terminan bien en unos 18 segundos, el hecho tiene sus 1.089 filas y los CSV de \cp{datos/} salen idénticos a los del repositorio, así que el proceso es reproducible y no duplica nada.
+Lo lanzamos dos veces seguidas con \cp{kitchen.sh}. Las dos terminan bien, el hecho tiene sus 1.089 filas y los CSV de \cp{datos/} salen idénticos a los del repositorio, así que el proceso es reproducible y no duplica nada.

@@ -14,16 +14,16 @@ La elegimos el 16/10 frente a otra idea, la economía circular, por tres motivos
 
 ## 2. El problema
 
-> **¿Le compensa a un joven emprender en España, comparado con otros países de la Unión Europea, y en qué situaciones?**
+> **¿Cómo es emprender joven en España frente a otros países de la UE, qué riesgos tiene y para quién?**
 
-Hoy un joven que duda entre ser autónomo o asalariado no tiene dónde mirarlo. Los datos existen, pero están repartidos entre organismos distintos, en formatos distintos (SPSS, CSV de Eurostat, indicadores publicados en la web del GEM), con tramos de edad distintos y sin una vista que los junte. Sin juntarlos no se puede contestar a lo básico: si en España se emprende mucho o poco, si ser autónomo joven sale a cuenta o es más arriesgado, y si hombres y mujeres lo viven igual.
+Hoy un joven que duda entre ser autónomo o asalariado no tiene dónde mirarlo. Los datos existen, pero están repartidos entre organismos distintos, en formatos distintos (SPSS, CSV de Eurostat, indicadores publicados en la web del GEM), con tramos de edad distintos y sin una vista que los junte. Sin juntarlos no se puede contestar a lo básico: si en España se emprende mucho o poco, qué riesgo de pobreza tiene ser autónomo joven frente a asalariado, y si hombres y mujeres lo viven igual.
 
 El problema general lo bajamos a cuatro preguntas que forman la **v1** del proyecto, la que tiene que funcionar sí o sí.
 
 | # | Pregunta | Qué datos la responden | Años |
 |---|---|---|---|
 | P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA del GEM, calculada por nosotros desde cada persona encuestada y la publicada por país | 2015-2025 |
-| P3 | ¿Le compensa a un joven ser autónomo? | Riesgo de pobreza de autónomos frente a asalariados (Eurostat `ilc_iw01`) | 2015-2025 |
+| P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | Riesgo de pobreza de autónomos frente a asalariados (Eurostat `ilc_iw01`) | 2015-2025 |
 | P4 | ¿Cuánto autoempleo joven hay y dónde? | Autónomos y ocupados (Eurostat `yth_empl_040` y `lfsa_egaps`) y la tasa de autoempleo que sacamos de ellos | 2015-2025 |
 | P5 | ¿Emprenden más los hombres o las mujeres? | Las mismas medidas, separadas por sexo | 2015-2025 |
 
@@ -42,7 +42,7 @@ El problema general lo bajamos a cuatro preguntas que forman la **v1** del proye
 
 ## 4. Objetivos
 
-**Objetivo general.** Cuantificar si a un joven le compensa emprender en España frente a otros países de la UE entre 2015 y 2025, integrando fuentes abiertas en un almacén de datos.
+**Objetivo general.** Medir cuánto emprenden los jóvenes en España frente a otros países de la UE entre 2015 y 2025, qué riesgo de pobreza tiene ser autónomo y cómo cambia según el sexo, integrando fuentes abiertas en un almacén de datos.
 
 | # | Objetivo específico | Pregunta |
 |---|---|---|
@@ -59,7 +59,7 @@ Cada caso de uso dice quién usa el resultado, qué consulta y qué decide con �
 
 | # | Caso de uso | Quién (Who) | Objetivos |
 |---|---|---|---|
-| CU1 | **Como** joven de 20 a 29 años que duda entre hacerse autónomo o buscar trabajo, **quiero** ver el riesgo de pobreza de los autónomos de mi edad frente al de los asalariados, en España y en la UE-27, **para** decidir si me compensa arriesgarme | Joven | O3 |
+| CU1 | **Como** joven de 20 a 29 años que duda entre hacerse autónomo o buscar trabajo, **quiero** ver el riesgo de pobreza de los autónomos de mi edad frente al de los asalariados, en España y en la UE-27, **para** saber qué riesgo asumo si me hago autónomo | Joven | O3 |
 | CU2 | **Como** orientador del servicio de emprendimiento de una universidad, **quiero** comparar cuánto se emprende en España con otros países de la UE y cómo ha cambiado desde 2015, **para** explicar a los estudiantes en qué contexto emprenderían | Universidad | O2 |
 | CU3 | **Como** técnico de una administración de empleo, **quiero** ver en un mapa de Europa la tasa de autoempleo joven de cada país, **para** saber si España está por encima o por debajo y si hacen falta más ayudas | Administración | O4, O6 |
 | CU4 | **Como** responsable de políticas de igualdad, **quiero** comparar a mujeres y hombres jóvenes en emprendimiento y en riesgo de pobreza siendo autónomos, **para** decidir si las ayudas deben tener en cuenta el sexo | Administración | O5 |
