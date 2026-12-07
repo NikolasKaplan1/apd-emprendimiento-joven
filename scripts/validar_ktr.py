@@ -49,6 +49,14 @@ def esperado_de(paso, ktr, parametros):
 # dimensiones. Se comprueban con SELECT COUNT(*) (ver pentaho/evidencias/f3.md)
 todos = sorted(k for k in P.rglob("*.ktr") if not k.name.startswith(("f3_", "f4_")))
 elegidos = [k for k in todos if not sys.argv[1:] or k.name in sys.argv[1:]]
+# Un nombre mal escrito no se puede quedar sin validar y dar «TODO CUADRA»
+faltan = set(sys.argv[1:]) - {k.name for k in todos}
+if faltan:
+    sys.exit(f"No encuentro en pentaho/ (o es f3 o f4, que no se validan aquí): {', '.join(sorted(faltan))}")
+if not elegidos:
+    sys.exit("No hay ningún .ktr que validar")
+if not PAN.is_file():
+    sys.exit(f"No encuentro pan.sh en {PAN}. Pon su ruta en PENTAHO_PAN")
 todo_bien = True
 for ktr in elegidos:
     raiz = ET.parse(ktr).getroot()

@@ -22,6 +22,7 @@ datos/originales/eurostat/ilc_li04.csv
 datos/originales/ine/dirce_empresas_ccaa_actividad_estrato_73020.csv
 datos/originales/ocde/tie_altas_bajas_quiebras.csv
 datos/originales/gem_aps_persona_mundo/*.csv
+datos/originales/gem_aps_persona_mundo/*.csv.parcial
 
 # Salidas de Pentaho que se regeneran
 datos/intermedios/
