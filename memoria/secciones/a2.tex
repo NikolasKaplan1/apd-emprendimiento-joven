@@ -35,11 +35,11 @@ Los sacamos de las propias preguntas y de lo que vimos en el Tema 4 sobre la adq
 \tit{Requisito} & \tit{Cómo lo cumplimos} \\
 \midrule
 Fuente oficial & Eurostat es la oficina estadística de la UE y el GEM, la encuesta de referencia sobre emprendimiento \\
-Tramo joven común & 20-29 en las tres fuentes. En \cp{ilc_iw01} los autónomos de 20-24 están vacíos en 59 de 121 filas, y los de 20-29 solo en 11 \\
+Tramo joven común & 20-29 en el GEM y en Eurostat, las dos fuentes con edades. En \cp{ilc_iw01} los autónomos de 20-24 están vacíos en 59 de 121 filas, y los de 20-29 solo en 11 \\
 Comparable entre países & Eurostat y el GEM usan la misma metodología en todos. Las fuentes que solo traen España se quedan fuera \\
-Muestra representativa & La TEA se calcula ponderando con el peso de cada encuestado. Así sale la misma TEA de España que publica el GEM (6,15\,\% en 2019 y 5,96\,\% en 2022). Guardamos también los \cp{encuestados} de cada grupo, porque con pocos la TEA se mueve mucho. Los jóvenes de un sexo van de 104 a 2.849 por país y año, y en España nunca bajan de 1.490. En el apartado~\ref{sec:a6} cada TEA lleva su margen de error \\
+Muestra representativa & La TEA se calcula ponderando con el peso de cada encuestado. Así nuestra TEA de España (6,15\,\% en 2019 y 5,96\,\% en 2022) redondeada da la que publica el GEM (6,2 y 6,0). Guardamos también los \cp{encuestados} de cada grupo, porque con pocos la TEA se mueve mucho. Los jóvenes de un sexo van de 104 a 2.849 por país y año, y en España nunca bajan de 1.490. En el apartado~\ref{sec:a6} cada TEA lleva su margen de error \\
 Calidad marcada en origen & Guardamos la bandera de Eurostat (\cp{u} poco fiable, \cp{b} ruptura de serie) en las columnas \cp{_fiable} y \cp{nota}, sin borrar el valor \\
-Licencia y privacidad & Eurostat es CC BY 4.0 y Wikidata CC0. La del GEM está \regla{por confirmar}. El GEM por persona es anónimo y el resto son agregados por país, así que no hay datos personales (RGPD) \\
+Licencia y privacidad & Eurostat es CC BY 4.0 y Wikidata CC0. El GEM no publica licencia y lo citamos como fuente. El GEM por persona es anónimo y el resto son agregados por país, así que no hay datos personales (RGPD) \\
 Reproducible & Cada fuente se baja con un script o con los pasos de su ficha, y se guarda sin tocar en \cp{datos/originales/} \\
 \bottomrule
 \end{tabularx}
@@ -47,7 +47,7 @@ Reproducible & Cada fuente se baja con un script o con los pasos de su ficha, y 
 
 \subsection{Fuentes analizadas}
 
-Del 30/10 al 06/11 exploramos nueve fuentes y Wikidata. Las abrimos todas en Pentaho con un \cp{.ktr} de exploración, que leyó 4.879.654 filas sin perder ninguna. Sus fichas están en \repo{fichas/README.md}.
+Del 30/10 al 06/11 exploramos nueve fuentes, Wikidata incluida. Las abrimos todas en Pentaho con un \cp{.ktr} de exploración, que leyó 4.879.654 filas sin perder ninguna. Sus fichas están en \repo{fichas/README.md}.
 
 \begin{table}[!htb]
 \centering\small
@@ -93,7 +93,7 @@ Wikidata, países de Europa & Códigos, capital y coordenadas & 60 & 11 & 4 \\
 \end{tabularx}
 \end{table}
 
-Dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{fichero mundial} y no del de la UE, porque tiene los 8 años y en 2020, que está en los dos, da la misma TEA. Los autónomos jóvenes salen de \cp{yth_empl_040} y no de sumar tramos de \cp{lfsa_egaps}, porque dan el mismo número con 3 vacíos en vez de 43.
+Dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{fichero mundial} y no del de la UE, porque tiene los 8 años y en 2020, que está en los dos, da la misma TEA. Los autónomos jóvenes salen de \cp{yth_empl_040} y no de sumar tramos de \cp{lfsa_egaps}, porque dan el mismo número con 5 vacíos en vez de 58.
 
 \subsection{Cómo cambiaron las preguntas al ver los datos}
 
@@ -106,7 +106,7 @@ Dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{f
 \midrule
 06/11 & De 2019 a 2022 & De 2015 a 2025 & Encontramos el GEM por persona desde 2015, y la profesora pidió alargar con datos reales \\
 06/11 & Ocho preguntas & Cuatro en la versión 1 & P2 cuenta empresas y no personas, P6 solo tiene datos de 2020, y P7 y P8 pasan a versiones siguientes \\
-06/11 & Joven sin definir & Joven de 20 a 29 & Es el único tramo común a las tres fuentes \\
+06/11 & Joven sin definir & Joven de 20 a 29 & Es el único tramo común al GEM y a Eurostat \\
 27/11 & P1 frente a la UE & P1 frente a otros países de la UE & El GEM no publica media europea, y la de nuestros 9 países no sería la UE \\
 27/11 & P4 por país y comunidad & P4 solo por país & Las fuentes con comunidades solo traen España \\
 07/12 & ¿Le compensa a un joven emprender?, y P3, ¿le compensa ser autónomo? & Qué riesgos tiene emprender y para quién, y P3, diferencia de riesgo de pobreza entre autónomo y asalariado & Lo vimos con la revisión de la profesora. Con nuestros datos no se mide si compensa (no hay ingresos, inversión ni recuperación), pero sí cuánto se emprende y qué riesgo tiene \\

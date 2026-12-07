@@ -7,7 +7,7 @@
 
 Todo el proceso está en Pentaho Data Integration y se reparte en cuatro bloques de limpieza, uno por fuente (\cp{f1_limpiar_*}), una unificación (\cp{f2_unificar}) y dos cargas (\cp{f3_cargar_staging} y \cp{f4_cargar_almacen}). Con unos criterios comunes, cada bloque deja su CSV en \cp{datos/limpios/} con las mismas 11 columnas en formato largo, y así la integración que vimos en el Tema 5 se reduce a apilar y pivotar. Cada paso, con sus filas y capturas, está en \repo{pentaho/EVIDENCIAS.md}.
 
-Solo usamos Python en dos casos, porque Pentaho no los cubre. El GEM por persona viene en \cp{.sav} de SPSS, que Pentaho no lee, y \repo{scripts/gem_sav_a_csv.py} lo pasa a CSV sin tocar ningún valor. Los algoritmos de atípicos con varias variables tampoco existen en Pentaho (apartado~\ref{sec:a4-atipicos}).
+Solo usamos Python en tres casos, porque Pentaho no los cubre. El GEM por persona viene en \cp{.sav} de SPSS, que Pentaho no lee, y \repo{scripts/descargar_gem_aps.py} baja el fichero mundial y lo pasa a CSV sin tocar ningún valor. Los gráficos de caja (\repo{scripts/grafico_caja.py}) y los algoritmos de atípicos con varias variables tampoco existen en Pentaho (apartado~\ref{sec:a4-atipicos}).
 
 \subsection{Extraer, fusionar y seleccionar}
 
@@ -38,11 +38,11 @@ Seguimos las tareas del Tema 6 con la misma numeración en los cuatro bloques, y
 \midrule
 T1 Corregir errores & Unificamos los códigos de país (\cp{EL} → \cp{GR}, \cp{EU27_2020} → \cp{EU27}, nombres del GEM en inglés), los formatos que cambian entre años del GEM (\cp{2019.0}, sexo \cp{1.0}) y los tipos. En \cp{f2}, \emph{Get Fields} dejaba la TEA con 2 decimales y convertía las banderas de Eurostat en verdadero o falso, y lo corregimos a mano \\
 \fila T2 Valores que faltan & Un hueco se deja a nulo y nunca a 0 ni a la media, porque un valor inventado cambia las conclusiones. Las banderas \cp{u} de Eurostat pasan a \cp{fiable = no}. Si al sumar tramos de edad falta alguno, la suma queda vacía para no dar menos autónomos de los que hay \\
-T3 Redundancia & Fuera las columnas que no cambian o no usamos (en el GEM por persona, de más de 250 a 14). \cp{yth_empl_040} y \cp{lfsa_egaps} repiten los autónomos jóvenes. Las comparamos en Pentaho y de 363 combinaciones coinciden 305, 53 solo están en \cp{yth_empl_040} y ninguna es distinta, así que nos quedamos con una \\
+T3 Redundancia & Fuera las columnas que no cambian o no usamos (en el GEM por persona, de más de 250 a 14). \cp{yth_empl_040} y \cp{lfsa_egaps} repiten los autónomos jóvenes. Las comparamos en Pentaho y de 363 combinaciones coinciden 305, 53 solo están en \cp{yth_empl_040}, 5 están vacías en las dos y ninguna es distinta, así que nos quedamos con una \\
 \fila T4 Nuevas características & \emph{Binning} de la edad con \emph{Number range}, joven (20-29), adulto (30-64) y todos. TEA ponderada, $\Sigma(\text{peso} \times \text{TEA}) / \Sigma\,\text{peso} \times 100$, porque las tasas no se suman. Tasa de autoempleo derivada, autónomos entre ocupados por 100 (en España en 2024, 179,1 ÷ 2.993,0 × 100 = 5,98 \%) \\
 T5 Enriquecer & Como vimos en el Tema 8, añadimos de Wikidata la latitud y la longitud, la capital, el nombre en inglés y el identificador de cada país, que usan el A5 y el A6. En los otros tres bloques no hacía falta, porque sus datos ya traen todo lo que piden las preguntas \\
 \fila T6 Atípicos & Regla de 1,5 × RIC sobre el dato principal de cada bloque, con los límites calculados en Pentaho (\emph{Univariate statistics}). Ningún bloque tiene atípicos con una sola variable (apartado~\ref{sec:a4-atipicos}) \\
-T7 Validar & Rangos (porcentajes entre 0 y 100, latitudes), dominios (cada país está en la dimensión Territorio) y sumas (joven + adulto = todos en autoempleo). Las filas que no cumplen se apartan a un paso \cp{T7 fuera de rango}, que se queda en 0, y en el territorio una latitud imposible para el \cp{.ktr} con \emph{Abort} \\
+T7 Validar & Rangos (porcentajes entre 0 y 100, latitudes), dominios (cada país está en la dimensión Territorio) y sumas (joven + adulto = todos en autoempleo). Las filas que no cumplen se apartan al paso \cp{T7 fuera de rango}, que recibe 0 filas. En el territorio, una latitud fuera de $-90$ a 90 para el \cp{.ktr} con un paso \emph{Abort} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -61,7 +61,7 @@ Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por e
 \caption{TEA calculada de los jóvenes por país, de 2015 a 2022. Ninguna caja llega a los límites en rojo, así que con una sola variable no hay atípicos.}\label{fig:caja}
 \end{figure}
 
-Pero un país puede ser normal en cada medida y raro en la combinación. Por eso, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos.
+Pero un país puede ser normal en cada medida y raro en la combinación. Por eso, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos. Las de uno se explican en la tabla, pero no las tratamos como atípicos firmes.
 
 \begin{figure}[H]
 \centering
@@ -76,11 +76,11 @@ Pero un país puede ser normal en cada medida y raro en la combinación. Por eso
 \toprule
 \tit{Atípico} & \tit{Tipo del Tema 6} & \tit{Análisis} & \tit{Decisión} \\
 \midrule
-Polonia 2022 (3 métodos) & Extraordinario sin explicación & La pobreza de los autónomos jóvenes sube de 26,0 a 40,9 con 1.579 encuestados y dato fiable & Se mantiene y las conclusiones se comprueban con y sin él \\
-\fila Eslovaquia 2016, 2017, 2019 y 2020 & Grupo con un patrón distinto & Serie que sube y baja mucho, con muestras de 284 a 418 personas & Se analiza como grupo, avisando de la muestra \\
-Polonia 2015 y 2016 & Extraordinario sin explicación & Unos 330 encuestados, frente a más de 1.100 desde 2017 & Se mantiene y se avisa de la muestra pequeña \\
-\fila Alemania 2015 & Error de la fuente & Eurostat marca su pobreza como poco fiable y casi duplica la del año siguiente & Ya lleva \cp{fiable = no} y no se usa para concluir \\
-Grecia 2020 & Acontecimiento real & Pico de un solo año que vuelve a su nivel en 2021 & Se mantiene \\
+Polonia 2022 (3 métodos) & Extraordinario sin explicación & La pobreza de los autónomos jóvenes sube de 26,0 a 40,9 y Eurostat la da como fiable. Su TEA sale de 1.579 encuestados, así que tampoco es ruido de la muestra & Se mantiene y las conclusiones se comprueban con y sin él \\
+\fila Eslovaquia 2020 (2), 2016, 2017 y 2019 (1) & Grupo con un patrón distinto & Serie que sube y baja mucho, con muestras de 284 a 418 personas & Se analiza como grupo, avisando de la muestra \\
+Polonia 2016 (2) y 2015 (1) & Extraordinario sin explicación & Unos 330 encuestados, frente a más de 1.100 desde 2017 & Se mantiene y se avisa de la muestra pequeña \\
+\fila Alemania 2015 (1, solo LOF) & Error de la fuente & Eurostat marca su pobreza como poco fiable y casi duplica la del año siguiente & Ya lleva \cp{fiable = no} y no se usa para concluir \\
+Grecia 2020 (1) & Acontecimiento real & Pico de un solo año que vuelve a su nivel en 2021 & Se mantiene \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -101,7 +101,7 @@ El job \repo{pentaho/cargar_todo.kjb} rehace todo, desde la consulta a Wikidata 
 \item La ruta del proyecto se guarda una vez en una variable, así que el job funciona en el ordenador de cualquiera del grupo.
 \item El bloque del territorio va el primero, porque el GEM por persona valida sus países contra \cp{territorio.csv}.
 \item Las flechas solo siguen si el paso va bien. Si una transformación falla, el job se para y no unifica datos a medias.
-\item Wikidata se baja a una carpeta intermedia. Si la consulta falla, la entrada \emph{HTTP} deja el fichero vacío, y así el job sigue con la copia buena después de avisar en el log.
+\item Wikidata se baja a una carpeta intermedia. Solo si la consulta va bien se copia a \cp{datos/originales/wikidata/}. Si falla, el job lo avisa en el log y sigue con la copia que ya había.
 \item Antes de cargar se vacía el almacén, primero el hecho y luego las dimensiones, al revés que las claves foráneas. Sin esto, la segunda ejecución falla con clave duplicada.
 \end{itemize}
 \end{minipage}
