@@ -1,0 +1,184 @@
+% =====================================================================
+% Memoria del trabajo final de APD · Emprender siendo joven en España
+% Clase KOMA-Script (scrartcl) con un diseño sobrio de informe técnico.
+% Compila con pdflatex (también en Overleaf y Prism):
+%   latexmk -pdf -outdir=build main.tex
+% Cada apartado está en secciones/aN.tex. Las capturas se leen del repo
+% (pentaho/evidencias, docs, graficos) y no se copian.
+% =====================================================================
+\documentclass[
+  paper=a4, fontsize=10pt, parskip=half-, headings=small,
+  numbers=noenddot, captions=tableheading, toc=flat
+]{scrartcl}
+
+% ---------- idioma y fuentes ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands,es-nosectiondot]{babel}  % sin atajos: chocan con KOMA
+\usepackage{charter}                       % texto
+\usepackage[scale=0.92]{tgheros}          % títulos, tablas y pies
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{÷}{\ensuremath{\div}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{·}{\,\ensuremath{\cdot}\,}
+\renewcommand{\ttdefault}{lmtt}   % monoespaciada sin ligaduras
+
+% ---------- página ----------
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm,headsep=0.8cm]{geometry}
+\usepackage[table]{xcolor}
+\definecolor{acento}{HTML}{1F4E79}   % único color del documento
+\definecolor{tinta}{HTML}{1A1A1A}
+\definecolor{gris}{HTML}{5F6B76}
+\definecolor{grisclaro}{HTML}{F3F5F7}
+\definecolor{aviso}{HTML}{B54708}    % solo para lo pendiente
+
+% ---------- títulos ----------
+\addtokomafont{disposition}{\sffamily\color{acento}}
+\addtokomafont{section}{\Large\bfseries}
+\addtokomafont{subsection}{\large\bfseries}
+\addtokomafont{subsubsection}{\normalsize\bfseries}
+\renewcommand*{\sectionformat}{\thesection\hspace{0.7em}}
+\renewcommand*{\subsectionformat}{\textcolor{gris}{\thesubsection}\hspace{0.6em}}
+\RedeclareSectionCommand[beforeskip=-1.6\baselineskip, afterskip=0.6\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=-1.0\baselineskip, afterskip=0.3\baselineskip]{subsection}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\makeatletter
+\AddtoDoHook{heading/preinit/section}{\Needspace{10\baselineskip}\@gobble}
+\AddtoDoHook{heading/preinit/subsection}{\Needspace{6\baselineskip}\@gobble}
+\makeatother
+
+% ---------- cabecera y pie ----------
+\usepackage[headsepline=0.4pt]{scrlayer-scrpage}
+\usepackage{lastpage}
+\clearpairofpagestyles
+\automark{section}
+\setkomafont{pageheadfoot}{\sffamily\footnotesize\color{gris}}
+\setkomafont{pagenumber}{\sffamily\footnotesize\color{gris}}
+\setkomafont{headsepline}{\color{gris!40}}
+\ihead{Emprender siendo joven en España frente a Europa}
+\ohead{\leftmark}
+\ifoot{Adquisición y Preparación de Datos · Universidad de Alicante}
+\ofoot{\pagemark\ de \pageref*{LastPage}}
+
+% ---------- tablas ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\aboverulesep}{0.3ex}
+\setlength{\belowrulesep}{0.5ex}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tit}[1]{\textsf{\bfseries\color{acento}#1}}   % cabecera de columna
+\newcommand{\fila}{\rowcolor{grisclaro}}                      % fila alterna, gris muy suave
+% Todas las tablas van en letra de palo, un punto más pequeña
+\AtBeginEnvironment{tabularx}{\sffamily\small}
+
+% ---------- figuras y pies ----------
+\usepackage{graphicx}
+\graphicspath{{../pentaho/evidencias/}{../docs/}{../graficos/}}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[section]{placeins}   % las figuras flotantes no pasan a la sección siguiente
+\usepackage[font={small,sf},labelfont={bf,color=acento},labelsep=period,skip=4pt]{caption}
+\usepackage{subcaption}
+\newcommand{\captura}[2][0.9\linewidth]{%
+  \IfFileExists{#2}{{\setlength{\fboxsep}{0pt}\fcolorbox{gris!30}{white}{\includegraphics[width=#1,height=0.5\textheight,keepaspectratio]{#2}}}}{%
+    \fcolorbox{aviso}{aviso!8}{\parbox[c][2.5cm][c]{0.8\linewidth}{\centering\sffamily\textcolor{aviso}{\bfseries FALTA LA IMAGEN}\\[2pt]\texttt{\detokenize{#2}}}}}}
+
+% ---------- recuadros: una raya a la izquierda y un título, sin fondos fuertes ----------
+\usepackage[most]{tcolorbox}
+\tcbset{
+  recuadro/.style={enhanced, breakable, frame hidden, interior hidden, sharp corners,
+    borderline west={2pt}{0pt}{#1}, left=10pt, right=0pt, top=1pt, bottom=1pt,
+    before skip=0.7\baselineskip, after skip=0.7\baselineskip,
+    fonttitle=\sffamily\small\bfseries, coltitle=#1, attach title to upper, after title={.\ }}
+}
+\newtcolorbox{decision}[1]{recuadro=acento, title={Decisión · #1}}
+\newtcolorbox{nota}[1]{recuadro=gris, title={#1}}
+\newtcolorbox{problema}[1]{recuadro=aviso, title={#1}}
+
+% ---------- texto ----------
+\newcommand{\cp}[1]{\texttt{\detokenize{#1}}}            % nombres de archivo, columnas y pasos
+\newcommand{\regla}[1]{\textcolor{aviso}{\bfseries #1}}  % lo que falta confirmar
+\usepackage{enumitem}
+\setlist{itemsep=0.1em,topsep=0.2em}
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{2em}   % evita líneas que se salen por los nombres en monoespaciada
+\raggedbottom
+
+% ---------- código ----------
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize, keywordstyle=\color{acento}\bfseries,
+  commentstyle=\color{gris}\itshape, frame=leftline, framerule=2pt, rulecolor=\color{acento},
+  xleftmargin=10pt, breaklines=true, columns=fullflexible, showstringspaces=false}
+
+% ---------- enlaces y metadatos ----------
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Emprender siendo joven en España frente a Europa},
+  pdfauthor={Germán Hurtado Rodríguez, Nikolas Moses Kaplan, Rares Andrei Mocanu, Alejandro Párraga Sánchez},
+  pdfsubject={Adquisición y Preparación de Datos, Universidad de Alicante},
+  pdfkeywords={emprendimiento joven, almacén de datos, ETL, Pentaho, GEM, Eurostat, datos abiertos},
+  pdflang={es-ES}, pdfdisplaydoctitle=true, bookmarksnumbered=true,
+  colorlinks=true, linkcolor=acento, urlcolor=acento, citecolor=acento
+}
+\newcommand{\repourl}{https://github.com/NikolasKaplan1/apd-emprendimiento-joven}
+\newcommand{\repo}[1]{\href{\repourl/blob/main/#1}{\cp{#1}}}
+
+% ---------- índice ----------
+\setkomafont{sectionentry}{\sffamily\bfseries\color{acento}}
+\RedeclareSectionCommand[tocentryformat=\sffamily]{subsection}
+
+\begin{document}
+
+% =====================================================================
+\begin{titlepage}
+\sffamily
+\noindent{\color{acento}\rule{\linewidth}{3pt}}\par
+\vspace{0.4cm}
+{\small\color{gris}\MakeUppercase{Universidad de Alicante} · Grado en Ingeniería en Inteligencia Artificial\\
+Adquisición y Preparación de Datos · Curso 2026-2027}
+
+\vspace{5.5cm}
+
+{\color{gris}\large Trabajo final de la asignatura}\par
+\vspace{0.3cm}
+{\color{acento}\fontsize{30}{36}\selectfont\bfseries Emprender siendo joven\\[2pt] en España frente a Europa\par}
+\vspace{0.6cm}
+{\color{tinta}\large Integración del GEM, Eurostat y Wikidata en un almacén de datos\\ con Pentaho y MySQL, de 2015 a 2025\par}
+
+\vfill
+
+\begin{tabular}{@{}p{3cm}@{}l@{}}
+\textcolor{gris}{Autores} & Germán Hurtado Rodríguez \\
+ & Nikolas Moses Kaplan \\
+ & Rares Andrei Mocanu \\
+ & Alejandro Párraga Sánchez \\[8pt]
+\textcolor{gris}{Fecha} & Diciembre de 2026 \\[8pt]
+\textcolor{gris}{Repositorio} & \url{\repourl} \\
+\end{tabular}
+
+\vspace{0.6cm}
+\noindent{\color{gris!40}\rule{\linewidth}{0.4pt}}\par
+{\small\color{gris} Los datos, los \cp{.ktr} y \cp{.kjb} de Pentaho, los scripts SQL, las capturas y todas las decisiones están en el repositorio. Cuando algo no cabe en estas páginas, lo enlazamos allí.}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\input{secciones/a1}
+\input{secciones/a2}
+\input{secciones/a3}
+\input{secciones/a4}
+\input{secciones/a5}
+\input{secciones/a6}
+\input{secciones/a8}
+
+\end{document}

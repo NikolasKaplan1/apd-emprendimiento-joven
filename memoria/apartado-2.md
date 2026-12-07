@@ -9,7 +9,7 @@ Cada pregunta de la v1 pide un dato distinto. Lo que tienen en común es que tie
 | Pregunta | Qué dato hace falta | Tipo de dato | Nivel de detalle |
 |---|---|---|---|
 | P1 · ¿Se emprende más o menos en España que en otros países de la UE? | Personas que están montando un negocio (TEA) | Tasa, en % de adultos | Por persona, para calcularla con la edad que queramos, y por país, para compararla con la oficial |
-| P3 · ¿Le compensa a un joven ser autónomo? | Riesgo de pobreza de autónomos y de asalariados | Tasa, en % | Por país, con tramo joven |
+| P3 · ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | Riesgo de pobreza de autónomos y de asalariados | Tasa, en % | Por país, con tramo joven |
 | P4 · ¿Cuánto autoempleo joven hay y dónde? | Autónomos y ocupados | Recuento, en miles de personas | Por país, con tramo joven |
 | P5 · ¿Emprenden más los hombres o las mujeres? | Los mismos datos, separados por sexo | Las mismas | Con hombre, mujer y total |
 | Todas | Una lista de países con códigos que sirvan para cruzar fuentes y con datos para enriquecer (capital, coordenadas, identificador) | Tabla de referencia | Un país por fila |
@@ -39,7 +39,7 @@ Antes de elegir fuentes nos pusimos unos requisitos. Una fuente que no los cumpl
 | **Separado por sexo** | Lo pide la P5 | Las tres fuentes del hecho traen hombre, mujer y total |
 | **Comparable entre países** | P1, P3 y P4 comparan España con otros países | Eurostat y el GEM usan la misma metodología en todos los países. Las fuentes que solo traen España (INE, Ministerio, Seguridad Social) se quedan fuera de la v1 por eso |
 | **Cobertura temporal larga** | Hay que ver cómo cambia cada medida, con la COVID en medio | De 2015 a 2025 en Eurostat y en el GEM por país, y de 2015 a 2022 en el GEM por persona |
-| **Muestra representativa** | Una tasa sacada de una encuesta sin pesos no representa al país | El GEM por persona trae el peso de cada encuestado (`weight`), y la TEA se calcula ponderada. Con los pesos sale la misma TEA de España que publica el GEM (6,15 % en 2019, 5,19 % en 2020, 5,52 % en 2021 y 5,96 % en 2022) |
+| **Muestra representativa** | Una tasa sacada de una encuesta sin pesos no representa al país | El GEM por persona trae el peso de cada encuestado (`weight`), y la TEA se calcula ponderada. Con los pesos sale la misma TEA de España que publica el GEM (6,15 % en 2019, 5,19 % en 2020, 5,52 % en 2021 y 5,96 % en 2022). Guardamos también los `encuestados` de cada grupo, porque con pocos la TEA se mueve mucho: con 111 mujeres jóvenes (Eslovenia, 2020), una sola persona más cambia la TEA casi un punto. Los jóvenes de un sexo van de 104 a 2.849 encuestados por país y año (mediana, unos 215), y en España nunca bajan de 1.490. En el Apartado 6 cada TEA lleva su margen de error |
 | **Calidad marcada en origen** | Hay que saber qué valores son poco fiables, sin borrarlos | Eurostat marca cada valor con una bandera (`u` = poco fiable, `b` = ruptura de serie…). La guardamos en las columnas `_fiable` y `nota` |
 | **Licencia que deje reutilizar** | Vamos a publicar los datos limpios como tripletas (Apartado 5) | Eurostat es CC BY 4.0 y Wikidata CC0. La del GEM está **por confirmar** (ver más abajo) |
 | **Sin datos personales** | RGPD y principios CARE del Tema 4 | El GEM por persona no trae nombres ni nada que identifique a nadie, solo respuestas codificadas y anónimas. El resto son datos agregados por país |
@@ -105,7 +105,7 @@ Un ejemplo de lo que dan juntos. En 2024, el 22,7 % de los autónomos jóvenes d
 
 ## 6. Cómo cambiaron las preguntas al ver los datos
 
-El enunciado avisa de que puede tocar redefinir las preguntas para ajustarlas a los datos disponibles. Nos pasó cinco veces. Todas las decisiones están en [`DECISIONES.md`](../DECISIONES.md).
+El enunciado avisa de que puede tocar redefinir las preguntas para ajustarlas a los datos disponibles. Nos pasó seis veces. Todas las decisiones están en [`DECISIONES.md`](../DECISIONES.md).
 
 | Fecha | Antes | Después | Por qué |
 |---|---|---|---|
@@ -114,6 +114,7 @@ El enunciado avisa de que puede tocar redefinir las preguntas para ajustarlas a 
 | 06/11 | Joven sin definir | Joven = 20-29 | Es el único tramo común a las tres fuentes. Las edades reales de cada grupo, en el [diccionario de medidas](../docs/diccionario_medidas.md#edad-real-de-cada-grupo) |
 | 27/11 | P1, «¿…que en la UE?» | P1, «¿…que en otros países de la UE?» | El GEM no publica una media europea, así que no hay TEA de la UE-27. Hacer nosotros la media de los 9 países no sería la UE, porque faltan 18 |
 | 27/11 | P4 por países y comunidades autónomas | P4 solo por países | Las fuentes con comunidades (INE, Ministerio, Seguridad Social) solo traen España y no se pueden comparar con otros países. Si entra la comunidad como dimensión, será en la v2 y solo para España |
+| 07/12 | «¿Le compensa a un joven emprender…?» y P3, «¿Le compensa a un joven ser autónomo?» | «¿Cómo es emprender joven…, qué riesgos tiene y para quién?» y P3, «¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado?» | Lo vimos con la revisión de la profesora. Con nuestros datos no se puede medir si emprender compensa, porque haría falta saber ingresos, inversión o tiempo de recuperación. Sí se mide cuánto se emprende (P1 y P4), qué riesgo de pobreza tiene ser autónomo (P3) y para quién (P5) |
 
 ## 7. Problemas al conseguir los datos
 

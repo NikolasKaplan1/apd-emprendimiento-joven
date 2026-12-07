@@ -26,7 +26,7 @@ Los scripts se lanzan **desde la raíz del repositorio** (por ejemplo, `bash scr
 |---|---|---|
 | ¿Se emprende más o menos en España que en otros países de la UE? (P1) | GEM `gem_indicadores_pais` y GEM por persona · Banco Mundial `SL.EMP.SELF.ZS` | 2025 |
 | ¿Sobreviven las empresas? (P2) | Eurostat `bd_size`, `bd_l_form` · INE `dirce_empresas_antiguedad_estrato_3953` · Ministerio `AUT-12` | 2024-2026 |
-| **¿Le compensa a un joven ser autónomo?** (P3) | Eurostat **`ilc_iw01`** (pobreza de autónomos y asalariados de 16-29) · INE `ees_salario_medio_sexo_edad_28189` · INE sábados, domingos y noches · Ministerio `AUT-11` | 2024-2026 |
+| **¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado?** (P3) | Eurostat **`ilc_iw01`** (pobreza de autónomos y asalariados de 16-29) · INE `ees_salario_medio_sexo_edad_28189` · INE sábados, domingos y noches · Ministerio `AUT-11` | 2024-2026 |
 | ¿Cuántos jóvenes son autónomos? (P4) | Ministerio `AUT-9` · INE `epa_ocupados_situacion_edad_65129` · Eurostat `yth_empl_040` · GEM por persona | 2026 |
 | Hombres y mujeres (P5) | Casi todas tienen sexo · INE `dirce_persona_fisica_sexo_estrato_30156` | 2025-2026 |
 | ¿En qué sectores? (P6) | Eurostat `lfsa_esgan2` (15-24 por sector) · Ministerio `AUT-9` | 2025-2026 |

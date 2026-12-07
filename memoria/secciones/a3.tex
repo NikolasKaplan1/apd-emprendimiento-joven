@@ -1,0 +1,82 @@
+% =====================================================================
+% Apartado 3 · Diseñar e implementar el almacén de datos
+% Fuente: DECISIONES.md, docs/diccionario_medidas.md, pentaho/evidencias/f3.md y sql/
+% =====================================================================
+\section{Diseñar e implementar el almacén de datos}\label{sec:a3}
+
+Diseñamos el almacén antes de terminar la limpieza, porque después de hablarlo con la profesora vimos que es el almacén el que marca qué columnas tiene que sacar cada fuente. Seguimos los tres niveles de clase, conceptual, lógico y físico, y todas las decisiones están en \repo{DECISIONES.md}.
+
+\subsection{Diseño conceptual}
+
+Lo hicimos con las cuatro etapas de Kimball que practicamos en el Taller 1. El \textbf{proceso} que modelamos es la situación emprendedora y laboral de la población de 18 a 64 años en España, en otros 9 países de la UE y en la UE-27, de 2015 a 2025. Las empresas, con sus altas y bajas, se quedan para una versión siguiente.
+
+\begin{figure}[H]
+\centering
+\captura[0.66\linewidth]{../docs/esquema_conceptual.png}
+\caption{Esquema conceptual. Un hecho, tres dimensiones y ocho medidas.}\label{fig:conceptual}
+\end{figure}
+
+\begin{decision}{Granularidad}
+Una fila es un \textbf{territorio × año × perfil}, donde el perfil junta sexo y grupo de edad. Eurostat solo publica datos ya agregados por país, así que es el nivel más fino que comparten todas las fuentes. El GEM por persona se agrupa a ese nivel para que todo quepa en un solo hecho, como nos pidió la profesora el 23/10. Salen 11 territorios × 11 años × 9 perfiles, es decir, 1.089 filas.
+\end{decision}
+
+Las \textbf{dimensiones} responden a lo que comparan las preguntas. Territorio sirve a la P1 y la P4, y Perfil a la P4 y la P5. Territorio guarda los tres códigos con los que cada fuente nombra al país, que son los que hay que integrar, y el identificador de Wikidata con las coordenadas, que usan el A5 y el A6. Tiempo tiene la única jerarquía, Año → Periodo, para ver si la COVID cambió algo.
+
+Para las \textbf{medidas} aplicamos la aditividad que vimos en el Tema 2. Las tasas no se suman, y la de todos los jóvenes no es la suma de la de hombres y la de mujeres. Por eso los totales (\cp{total} y \cp{todos}) se guardan ya calculados como un perfil más, y la regla de las consultas es filtrar el perfil y nunca sumar entre perfiles. Autónomos y ocupados son semiaditivas, porque se suman entre países pero no entre años. La unidad, la fuente y el motivo de cada hueco están en \repo{docs/diccionario_medidas.md}.
+
+\subsection{Diseño lógico}
+
+Como vimos en el Tema 3, el conceptual se pasa a un \textbf{esquema en estrella}, con la tabla \cp{hecho_emprendimiento} en el centro y \cp{dim_territorio}, \cp{dim_tiempo} y \cp{dim_perfil} alrededor. No normalizamos nada en copo de nieve, porque las dimensiones tienen 11, 11 y 9 filas y separar el periodo del año solo añadiría una unión más.
+
+\begin{figure}[H]
+\centering
+\captura[0.6\linewidth]{../sql/modelo_almacen.png}
+\caption{Modelo lógico en MySQL Workbench. El hecho apunta a cada dimensión con una relación de uno a muchos.}\label{fig:logico}
+\end{figure}
+
+La clave primaria del hecho es la granularidad, \cp{(pais, anio, sexo, grupo_edad)}, así que una fila repetida da error al cargar. Cada medida de Eurostat lleva al lado una columna \cp{_fiable} (\cp{si} o \cp{no}), para no perder el aviso de dato poco fiable que pone la fuente.
+
+\begin{decision}{Claves naturales y no autogeneradas}
+El Tema 3 recomienda claves autogeneradas en las dimensiones. Usamos los códigos naturales (\cp{ES}, \cp{2022}, \cp{mujer}, \cp{joven}) porque son estables, las dimensiones son muy pequeñas y así el hecho se carga tal cual sale de la unificación, sin buscar identificadores en cada fila.
+\end{decision}
+
+\subsection{Diseño físico e implementación}
+
+El sistema gestor es \textbf{MySQL 8.4} con tablas InnoDB, que hacen cumplir las claves foráneas. Seguimos el método del Taller 2. El modelo de Workbench (\repo{sql/modelo_almacen.mwb}) genera con \emph{Forward Engineering} los scripts de creación, que están en el repositorio y no copiamos aquí.
+
+\begin{table}[H]
+\centering\small
+\caption{Bases y scripts de creación.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{3.9cm} L}
+\toprule
+\tit{Base} & \tit{Script} & \tit{Qué guarda} \\
+\midrule
+\cp{staging} & \repo{sql/crear_staging.sql} & 8 tablas sin claves. Los cuatro CSV limpios en formato largo, con fuente, tramo de edad y bandera, y las dimensiones y el hecho de la unificación \\
+\cp{almacen} & \repo{sql/crear_almacen.sql} & La estrella, 4 tablas con las tres claves foráneas \\
+Las dos & \repo{sql/crear_usuario.sql} & El usuario \cp{apd}, con permisos solo sobre estas dos bases \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los tipos se eligieron con los valores reales. Antes de cargar comprobamos que el valor más largo de cada columna cabe en su tipo, porque MySQL trabaja en modo estricto. Las medidas admiten \cp{NULL}, ya que un dato que la fuente no publica se deja vacío y nunca a 0. La \cp{tea_calculada} guarda 6 decimales para poder compararla con la publicada.
+
+El almacén se llena con el job de Pentaho, que copia los CSV en \cp{staging} y carga la estrella leyendo de \cp{staging} (apartado~\ref{sec:a4}). Con \cp{SELECT COUNT(*)} salen 11 territorios, 11 años, 9 perfiles y 1.089 filas en el hecho. Comparamos el hecho con el CSV unificado, columna a columna, y no hay ninguna celda distinta. Las celdas con dato de cada medida son las del diccionario.
+
+\subsection{Decisiones de diseño}
+
+\begin{table}[H]
+\centering\small
+\caption{Principales decisiones del almacén. Las demás están en \protect\repo{DECISIONES.md}.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.6cm} L}
+\toprule
+\tit{Decisión} & \tit{Por qué} \\
+\midrule
+Un solo hecho con tres dimensiones & Después de comentarlo con la profesora el 23/10, empezamos por lo más sencillo que responde a las cuatro preguntas. El sector se quedó fuera porque el GEM solo lo trae en 2020 \\
+Joven de 20 a 29, adulto de 30 a 64 y todos & Es el único tramo joven de todas las fuentes. En \cp{ilc_iw01} los autónomos de 20 a 24 están vacíos en 59 de 121 filas. \cp{todos} es 20-64 en autoempleo y 18-64 en el resto, y \cp{nota_edad} lo avisa \\
+Territorio sin jerarquía & Nuestros 10 países no suman la UE-27 (968,4 mil autónomos jóvenes en 2024 frente a 2.084,7 mil), así que la UE-27 es un territorio más, marcado con \cp{es_agregado} \\
+Dos bases, \cp{staging} y \cp{almacen} & La profesora nos pidió un almacén intermedio. En \cp{staging} se conserva de dónde sale cada número, y el almacén solo se llena desde ahí \\
+Prefijos \cp{stg_}, \cp{dim_} y \cp{hecho_} & Es la convención del Taller 2 y deja ver el papel de cada tabla \\
+Usuario \cp{apd} y contraseña fuera del repositorio & Mínimo privilegio. Si la contraseña se filtra, solo quedan expuestas las dos bases del trabajo \\
+\bottomrule
+\end{tabularx}
+\end{table}

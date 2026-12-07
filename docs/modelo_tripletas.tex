@@ -1,0 +1,64 @@
+% Diagrama del modelo de tripletas (A5). Lo usan la guía del A5 y la memoria.
+% Necesita tikz con positioning y arrows.meta, y los colores tinta, gris y grisclaro.
+% Por defecto sale en gris (la guía). La memoria define antes los colores diag*
+% y \anchodiagrama para darle su azul y su tamaño.
+\ifcsname\string\color@diagborde\endcsname\else\colorlet{diagborde}{tinta}\fi
+\ifcsname\string\color@diagfondo\endcsname\else\colorlet{diagfondo}{grisclaro}\fi
+\ifcsname\string\color@diagtitulo\endcsname\else\colorlet{diagtitulo}{tinta}\fi
+\ifcsname\string\color@diagflecha\endcsname\else\colorlet{diagflecha}{gris}\fi
+\providecommand{\anchodiagrama}{\linewidth}
+\noindent\resizebox{\anchodiagrama}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  caja/.style={align=center, inner sep=3pt, text width=#1},
+  nuestro/.style={caja=#1, draw=diagborde, fill=diagfondo, line width=0.6pt, rounded corners=1.5pt},
+  central/.style={caja=#1, draw=diagborde, fill=white, line width=1.3pt, rounded corners=1.5pt},
+  externo/.style={caja=#1, draw=gris, dashed},
+  id/.style={},
+  flecha/.style={-{Stealth[length=2mm]}, diagflecha, line width=0.6pt},
+  opcional/.style={flecha, dashed},
+  etq/.style={fill=white, inner sep=1pt, font=\sffamily\scriptsize, text=tinta},
+]
+\newcommand{\clase}[1]{\textcolor{diagtitulo}{\textbf{#1}}}
+\newcommand{\ident}[1]{{\ttfamily\scriptsize #1}}
+\node[nuestro=3.5cm] (DS) at (1.9,7.2) {\clase{Dataset} (1)\\ \ident{conjunto:\\emprendimiento\_joven}\\ \textit{name, description, license,\\ temporalCoverage, url}};
+\node[nuestro=3.1cm] (P)  at (8.2,8.6) {\clase{Person} (4)\\ \ident{persona:rares\_mocanu}\\ \textit{name}};
+\node[nuestro=3.1cm] (O)  at (14.4,7.2) {\clase{Organization} (3)\\ \ident{organizacion:ua, eurostat, gem}\\ \textit{name, url}};
+\node[nuestro=3.1cm] (SV) at (8.2,5.3) {\clase{StatisticalVariable} (4)\\ \ident{var:tasa\_autoempleo}\\ \textit{name, description,\\ measurementMethod}};
+\node[nuestro=3.1cm] (C)  at (8.2,3.2) {\clase{Country} (10)\\ \ident{pais:ES}\\ \textit{name, identifier}};
+\node[externo=3.1cm] (WD) at (14.4,3.2) {\clase{Wikidata}\\ \ident{wd:Q29} (España)};
+\node[central=3.5cm] (OB) at (1.9,1.4) {\clase{Observation} (1.215)\\ \ident{obs:ES-2022-mujer-\\joven-tasa\_autoempleo}\\ \textit{observationDate, value, unitText}};
+\node[externo=3.1cm] (UE) at (8.2,1.3) {\clase{Wikidata}\\ \ident{wd:Q458} (UE)};
+\node[externo=3.1cm] (SX) at (8.2,-0.2) {\clase{schema.org}\\ \ident{Female, Male}};
+\node[nuestro=3.1cm] (M)  at (8.2,-1.9) {\clase{PropertyValue} (1)\\ \ident{marca:poco\_fiable}\\ \textit{name \ident{"fiable"}, value false}};
+
+\draw[flecha] (DS.north east) -- node[etq, pos=0.5] {creator} (P.west);
+\draw[flecha] (P.east) -- node[etq, pos=0.5] {affiliation} (O.north west);
+\draw[flecha] (DS.east) -- node[etq, pos=0.5] {publisher, sourceOrganization} (O.west);
+\draw[flecha] (DS.south east) -- node[etq, pos=0.55] {variableMeasured} (SV.north west);
+\draw[flecha] (DS.south) to[out=-60, in=180] node[etq, pos=0.45] {spatialCoverage} (C.west);
+\draw[flecha] (OB.north east) -- node[etq, pos=0.4] {variableMeasured} (SV.south west);
+\draw[flecha] (OB.east) to[out=20, in=200] node[etq, pos=0.7] {observationAbout} (C.south west);
+\draw[opcional] (OB.east) -- node[etq, pos=0.55] {observationAbout (83)} (UE.west);
+\draw[opcional] (OB.south east) -- node[etq, pos=0.55] {measurementQualifier (788)} (SX.west);
+\draw[opcional] (OB.south) |- node[etq, pos=0.75] {additionalProperty (157)} (M.west);
+\draw[flecha, line width=1pt] (C.east) -- node[etq] {owl:sameAs (10)} (WD.west);
+% Leyenda, abajo a la derecha
+\begin{scope}[shift={(12.35,-0.35)}, font=\sffamily\scriptsize, local bounding box=leyenda]
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=diagtitulo] at (0,0.55) {Leyenda};
+\draw[draw=diagborde, fill=diagfondo, line width=0.6pt, rounded corners=1pt] (0,0) rectangle (0.6,0.3);
+\node[anchor=west] at (0.75,0.15) {Recurso nuestro, con su clase y cuántos hay};
+\draw[draw=diagborde, fill=white, line width=1.3pt, rounded corners=1pt] (0,-0.5) rectangle (0.6,-0.2);
+\node[anchor=west] at (0.75,-0.35) {La clase central};
+\draw[draw=gris, dashed] (0,-1.0) rectangle (0.6,-0.7);
+\node[anchor=west] at (0.75,-0.85) {Recurso externo};
+\draw[flecha] (0,-1.35) -- (0.6,-1.35);
+\node[anchor=west] at (0.75,-1.35) {Propiedad};
+\draw[opcional] (0,-1.85) -- (0.6,-1.85);
+\node[anchor=west, align=left] at (0.75,-1.85) {Solo en algunas observaciones\\(cuántas, entre paréntesis)};
+\end{scope}
+% El marco se ajusta solo al contenido de la leyenda
+\path (leyenda.south west) ++(-0.2,-0.15) coordinate (ley1) (leyenda.north east) ++(0.2,0.12) coordinate (ley2);
+\draw[gris!45, rounded corners=2pt] (ley1) rectangle (ley2);
+\end{tikzpicture}%
+}%

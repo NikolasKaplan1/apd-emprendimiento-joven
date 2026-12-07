@@ -6,7 +6,7 @@ Estadísticas oficiales de la UE. Se descargan con `scripts/descargar_eurostat.s
 
 | Fichero | Qué trae | Periodo | Para qué nos sirve |
 |---|---|---|---|
-| `ilc_iw01` | Riesgo de pobreza de quien trabaja, por edad (16-29, 18-24, 25-29…) y por asalariado (`SAL`) o autónomo (`NSAL`) | 2015-2025 | ¿Le compensa a un joven ser autónomo? (P3) |
+| `ilc_iw01` | Riesgo de pobreza de quien trabaja, por edad (16-29, 18-24, 25-29…) y por asalariado (`SAL`) o autónomo (`NSAL`) | 2015-2025 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? (P3) |
 | `ilc_di05` | Renta media y mediana de asalariados y no asalariados | 2015-2025 | Renta propia frente a ajena (P3). Sin tramo joven, la edad más baja es 16-64 |
 | `ilc_li04` | Riesgo de pobreza por situación de actividad | 2015-2025 | Igual que `ilc_di05`, sin tramo joven |
 | `lfsa_esgan2` | Autónomos por sector (secciones NACE), sexo y edad (15-24…) | 2015-2025 | En qué sectores emprenden los jóvenes (P6), más reciente que el GEM por persona |

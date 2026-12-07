@@ -26,3 +26,6 @@ datos/originales/gem_aps_persona_mundo/*.csv
 # Salidas de Pentaho que se regeneran
 datos/intermedios/
 *.log
+
+# Compilación de la memoria en LaTeX
+memoria/build/
