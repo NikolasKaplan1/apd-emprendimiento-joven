@@ -56,13 +56,16 @@ for ktr in elegidos:
                   for p in raiz.findall("info/parameters/parameter")}
     pasos = {p.findtext("name"): esperado_de(p, ktr, parametros) for p in raiz.iter("step")}
     salida = subprocess.run([str(PAN), f"-file={ktr}", "-level=Basic"],
-                            capture_output=True, text=True, timeout=1800).stdout
+                            capture_output=True, text=True, errors="replace", timeout=1800).stdout
+    # Pentaho escribe el resumen en el idioma de cada ordenador: se aceptan inglés y español.
     hechos = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(
-        r" - (.+?)\.0 - Finished processing \(I=\d+, O=\d+, R=\d+, W=(\d+), U=\d+, E=(\d+)\)", salida)}
+        r" - (.+?)\.0 - (?:Finished processing|Procesamiento finalizado)"
+        r" \(I=\d+, O=\d+, R=\d+, W=(\d+), U=\d+, E=(\d+)\)", salida)}
     # Un paso que no recibe ninguna fila (la salida de errores de un validador sin errores)
-    # no escribe «Finished processing», solo «ended successfully, processed 0 lines».
-    for m in re.finditer(r" - Step (.+?)\.0 ended successfully, processed 0 lines", salida):
-        hechos.setdefault(m.group(1), (0, 0))
+    # no escribe ese resumen, solo «ended successfully, processed 0 lines».
+    for m in re.finditer(r" - (?:Step (.+?)\.0 ended successfully, processed 0 lines"
+                         r"|Los procesos (.+?)\.0 han finalizado correctamente, se han procesado 0 l)", salida):
+        hechos.setdefault(m.group(1) or m.group(2), (0, 0))
     for nombre, esperado in pasos.items():
         escritas, errores = hechos.get(nombre, (None, None))
         bien = escritas is not None and errores == 0 and (esperado is None or escritas == esperado)

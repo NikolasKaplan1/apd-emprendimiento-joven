@@ -145,7 +145,7 @@ Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas d
 mysql -u root -p < sql/crear_usuario.sql
 ```
 
-La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`, que se pueden cambiar en el mismo archivo.
+La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`. Son parámetros del job con ese valor por defecto, que tapa lo que se ponga en `kettle.properties`, así que para cambiarlos se pasan al lanzarlo (paso 4).
 
 ### 4. Ejecutar el job
 
@@ -154,6 +154,8 @@ Desde la terminal, con la ruta de la carpeta `data-integration` de Pentaho:
 ```bash
 <ruta>/data-integration/kitchen.sh -file="$PWD/pentaho/cargar_todo.kjb"
 ```
+
+Si MySQL no está en `localhost:3306` o el usuario no es `apd`, se añade cada valor con `-param:`, por ejemplo `-param:DB_HOST=otro_servidor -param:DB_PORT=3307`.
 
 También se puede abrir `pentaho/cargar_todo.kjb` en Spoon y pulsar *Run*. Spoon lee `kettle.properties` solo al arrancar, así que si estaba abierto hay que cerrarlo del todo (*File → Exit*).
 
@@ -189,7 +191,7 @@ El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segu
 
 ### Gráficos de atípicos y memoria
 
-Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y salen iguales a los de `pentaho/evidencias/`. La memoria se compila con `pdflatex` desde `memoria/`, con `mkdir -p build` (la carpeta no se sube) y después `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
+Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y dan las mismas tablas que `pentaho/evidencias/`. Las imágenes pueden cambiar unos píxeles según la versión de matplotlib, sin que se note a la vista. La memoria se compila con `pdflatex` desde `memoria/`, con `mkdir -p build` (la carpeta no se sube) y después `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
 
 ## Estructura
 

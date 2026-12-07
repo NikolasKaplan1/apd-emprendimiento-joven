@@ -45,7 +45,7 @@ for t in "${TABLAS[@]}"; do
   read -r id nombre <<< "$t"
   if curl -sfL -m 300 --cacert "$TMP/bundle.pem" -o "$TMP/$id.csv" "https://www.ine.es/jaxiT3/files/t/csv_bdsc/$id.csv"; then
     mv "$TMP/$id.csv" "$DESTINO/${nombre}_${id}.csv"
-    echo "OK  ${nombre}_${id}.csv  $(wc -l < "$DESTINO/${nombre}_${id}.csv") filas"
+    echo "OK  ${nombre}_${id}.csv  $(( $(wc -l < "$DESTINO/${nombre}_${id}.csv") - 1 )) filas sin la cabecera"
   else
     echo "ERR $id"
     fallos=$((fallos + 1))
