@@ -1,0 +1,214 @@
+\input{preambulo}
+\newcommand{\cabecera}{Apartado 6 · Visualizaciones}
+\hypersetup{pdftitle={Apartado 6 · Visualizaciones}}
+\begin{document}
+
+\encabezado{Apartado 6. Visualizaciones}{Documento complementario de la memoria: requisitos, decisiones, comprobación y organización del trabajo}{Versión del 7 de diciembre de 2026}
+
+Este documento prepara el Apartado 6 igual que hicimos con el 5: reúne lo que piden el enunciado y los profesores, lo que ya está decidido, lo que queda por decidir, cómo comprobamos que las gráficas dicen la verdad y cómo nos organizamos los cuatro. Se lee entero antes de empezar.
+
+\section{Objetivo y alcance}
+
+El enunciado pide dos visualizaciones que respondan a las preguntas del Apartado 1. Hasta ahora las respuestas están en el almacén y en las tripletas, pero solo se ven con consultas. El objetivo es que cualquiera las vea de un vistazo.
+
+Las preguntas son las cuatro del Apartado 1, siempre para jóvenes de 20 a 29 años:
+
+\begin{table}[H]
+\centering
+\caption{Preguntas que tienen que responder las visualizaciones.}
+\begin{tabularx}{\linewidth}{@{}P{0.8cm} L P{4.4cm}@{}}
+\toprule
+\tit{Id} & \tit{Pregunta} & \tit{Medida} \\
+\midrule
+P1 & ¿Se emprende más o menos en España que en otros países de la UE? & \cp{tea_calculada} \\
+\fila P3 & ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? & \cp{pobreza_autonomos} y \cp{pobreza_asalariados} \\
+P4 & ¿Cuánto autoempleo joven hay y dónde? & \cp{tasa_autoempleo} \\
+\fila P5 & ¿Emprenden más los hombres o las mujeres? & Las mismas, por sexo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En el Apartado 1 nos pusimos como métrica del objetivo O6 responder \textbf{las 4 preguntas con las 2 visualizaciones}. Si no lo conseguimos, hay que cambiar esa métrica en la memoria y explicar por qué (pregunta abierta P-A).
+
+\section{Requisitos del enunciado y de los profesores}
+
+\begin{xltabular}{\linewidth}{@{}P{0.8cm} L P{3.6cm}@{}}
+\caption{Requisitos del Apartado 6.}\\
+\toprule
+\tit{Id} & \tit{Requisito} & \tit{Origen} \\
+\midrule
+\endhead
+R1 & Dos visualizaciones que respondan a las preguntas del Apartado 1 & Enunciado \\
+\fila R2 & Pueden ser mapas, gráficas o líneas de tiempo, con código propio o con servicios de terceros (APIs) & Enunciado \\
+R3 & El Apartado 6 se piensa junto con el 5: qué parte de los datos se representa y qué visualizaciones salen de ahí. Se pueden hacer con código a partir de los datos en schema.org & Conversación con el profesor, 20/11 \\
+\fila R4 & Dos visualizaciones como mínimo. Una visualización es una gráfica o un mapa. Los ejemplos de clase son solo ejemplos & Clase del 27/11 \\
+R5 & Dos caminos: Wikidata (sin código) o Python con Pandas. En la pizarra: SPARQL, Pandas y Wikidata & Clase del 27/11 \\
+\fila R6 & Para el mapa, partir de la consulta del mapa de miembros de GLAM Labs y pasarle nuestros países de Wikidata & Revisión de la propuesta, 27/11 \\
+R7 & Con dos basta: un mapa que responda a una de las cuatro preguntas y una gráfica de cómo cambia el valor en el tiempo & Revisión del borrador, 04/12 \\
+\fila R8 & Elegir el gráfico según el objetivo (ranking, comparativa, correlación, evolución), el público y el uso & Tema 9, D20 a D25 \\
+R9 & Evitar los cuatro problemas: demasiados datos, color (daltonismo), sobrecarga y gráfico engañoso & Tema 9, D26 a D29, y clase del 27/11 \\
+\fila R10 & Cada TEA lleva su margen de error al 95\,\%, dibujado como barra & Corrección de la profesora al A2, D90 (07/12) \\
+R11 & El repositorio incluye las visualizaciones y su código, en \cp{graficos/} & Enunciado, Apartado 8 \\
+\bottomrule
+\end{xltabular}
+
+\section{Conceptos que usamos}
+
+\paragraph{Objetivo y gráfico.} En el Tema 9 cada objetivo tiene su gráfico: un \textbf{ranking} se ve con barras ordenadas, una \textbf{comparativa} con barras agrupadas, una \textbf{correlación} con un diagrama de dispersión y una \textbf{evolución} con líneas o puntos por año. Primero se decide qué pregunta responde la visualización y después el gráfico.
+
+\paragraph{Mapa en Wikidata.} En el servicio de consultas de Wikidata (\cp{query.wikidata.org}), una consulta que empieza por \texttt{\#defaultView:Map} dibuja un punto por resultado en la coordenada de \cp{wdt:P625}. Los puntos se pueden agrupar en capas de colores con una variable \cp{?layer}. Con \texttt{VALUES (?pais ?valor) \{ (wd:Q29 5.63) \dots \}} metemos nuestros datos en la consulta, y Wikidata pone el mapa y las coordenadas. Lo probamos el 27/11 con España.
+
+\paragraph{Margen de error de la TEA.} La TEA de un grupo sale de los encuestados de ese grupo, y con pocos encuestados una persona más la mueve mucho. El margen al 95\,\% es $\pm 1{,}96\sqrt{p(1-p)/n}$, con $p$ la TEA en tanto por uno y $n$ el número de encuestados (\cp{encuestados}). Dos ejemplos de nuestros datos:
+
+\begin{table}[H]
+\centering
+\caption{Margen de error en dos grupos.}
+\begin{tabularx}{\linewidth}{@{}L P{2cm} P{2cm} P{2.4cm}@{}}
+\toprule
+\tit{Grupo} & \tit{TEA} & \tit{$n$} & \tit{Margen} \\
+\midrule
+Eslovenia 2020, mujeres jóvenes & 2,7\,\% & 111 & $\pm 3{,}0$ puntos \\
+\fila España 2022, hombres jóvenes & 4,5\,\% & 2.849 & $\pm 0{,}8$ puntos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Si las barras de dos países se solapan, no podemos decir que en uno se emprenda más que en el otro. La fórmula supone una muestra sin pesos, y con los pesos del GEM el margen real es algo mayor. Lo decimos en la memoria. \cp{encuestados} no está en las tripletas, así que el margen se calcula con \cp{emprendimiento.csv}.
+
+\section{Lo que ya está decidido}
+
+\begin{xltabular}{\linewidth}{@{}P{0.8cm} L P{3.6cm}@{}}
+\caption{Decisiones que no se vuelven a discutir.}\\
+\toprule
+\tit{Id} & \tit{Decisión} & \tit{Por qué} \\
+\midrule
+\endhead
+V1 & \textbf{Mapa de Europa} con la tasa de autoempleo joven de los 10 países (P4) & Caso de uso de O4 en el A1 (una administración lo ve en un mapa), D75 y R7 \\
+\fila V2 & \textbf{Gráfica de valor en el tiempo}, de 2015 a 2025 & R7 \\
+D1 & El mapa se hace en Wikidata, con la consulta de GLAM Labs y \cp{VALUES} & R5 y R6 \\
+\fila D2 & Los datos salen de \cp{tripletas/emprendimiento.ttl} con SPARQL (\cp{rdflib}), y se comparan con \cp{emprendimiento.csv} antes de dibujar & R3. Así las visualizaciones usan el Apartado 5 \\
+D3 & Los valores poco fiables (los que llevan la marca en las tripletas) se dibujan distintos y se explica en la leyenda & Están marcados desde el A4 y en las tripletas (C8). Se señalan, no se esconden \\
+\fila D4 & Los años sin dato quedan como hueco, sin unir la línea & Los vacíos son de la fuente, no de la limpieza (A4) \\
+D5 & Toda TEA lleva su margen de error (R10) & D90 \\
+\fila D6 & La UE-27 (\cp{wd:Q458}) es la referencia: en el mapa va en el pie, y en la gráfica, como línea & No es un país y no tiene un punto propio en el mapa \\
+\bottomrule
+\end{xltabular}
+
+\section{Preguntas abiertas}
+
+Se responden en la fase 1, al poner en común los bocetos. Cada uno trae su respuesta con su porqué.
+
+\begin{xltabular}{\linewidth}{@{}P{0.8cm} L L@{}}
+\caption{Preguntas para la fase 1.}\\
+\toprule
+\tit{Id} & \tit{Pregunta} & \tit{Lo que hay que tener en cuenta} \\
+\midrule
+\endhead
+P-A & ¿Cómo cubrimos P1, P3 y P5 con V2? ¿O cambiamos la métrica de O6? & Una gráfica con todo cae en la sobrecarga (R9). Se pueden poner dos paneles con el mismo eje de años, o separar el mapa por sexo para cubrir P5 \\
+\fila P-B & ¿Qué año y qué valor lleva el mapa? & En 2025 hay tasa para los 10 países y la UE-27 (de 2,7\,\% en Alemania a 14,4\,\% en Eslovaquia). Decidir los tramos de color de \cp{?layer} y si se muestra el valor al pulsar el punto \\
+P-C & ¿Qué países entran en V2? & Los 10 a la vez son demasiados (R9). Por ejemplo, España y la UE-27 destacadas y el resto en gris \\
+\fila P-D & ¿Cómo se ve la bajada de la pobreza de los autónomos de España en 2025 (22,7\,\% a 10,4\,\%)? & No es atípica (DECISIONES, 13/11) y Eurostat no le pone bandera, pero el lector la verá. Una nota en el pie \\
+P-E & ¿Qué colores? & Que se distingan con daltonismo (R9) y que el mismo color signifique lo mismo en las dos visualizaciones \\
+\bottomrule
+\end{xltabular}
+
+Para tenerlo en cuenta en P-A: la TEA solo llega hasta 2022, la UE-27 no tiene TEA y en 2018 a 2022 hay 9 países con TEA por sexo, no 10. En la pobreza de los autónomos, la UE-27 tiene 5 años de 11 marcados como poco fiables.
+
+\section{Comprobación de las visualizaciones}
+
+Como en el A5, la comprobación se escribe antes que el código y se congela al acabar la fase 1. Una visualización está terminada cuando cumple todas.
+
+\begin{xltabular}{\linewidth}{@{}P{0.8cm} P{3.6cm} L@{}}
+\caption{Comprobaciones y resultado esperado.}\\
+\toprule
+\tit{Id} & \tit{Qué se comprueba} & \tit{Resultado esperado} \\
+\midrule
+\endhead
+K1 & Ejecución & Un solo comando desde la raíz genera las imágenes en \cp{graficos/}, sin errores \\
+\fila K2 & Valores frente al CSV & Los valores sacados del \cp{.ttl} coinciden uno a uno con \cp{emprendimiento.csv}. El programa termina con «Todo cuadra» o con un código de error \\
+K3 & Países del mapa & Salen los 10 países, cada uno en su sitio y con su valor \\
+\fila K4 & Comprobación a mano & Tres valores mirados en la imagen: ES 2025 \cp{tasa_autoempleo} 5,63 y ES 2024 \cp{pobreza_autonomos} 22,7 y \cp{pobreza_asalariados} 8,3 \\
+K5 & Poco fiables y huecos & Los poco fiables se ven distintos y los años sin dato quedan como hueco (D3 y D4) \\
+\fila K6 & Margen de error & Eslovenia 2020 mujeres $\pm 3{,}0$ y España 2022 hombres $\pm 0{,}8$, si salen en la gráfica \\
+K7 & Lectura & Título con la pregunta, ejes con unidades, leyenda y fuente (Eurostat o GEM) \\
+\fila K8 & Gráfico honesto & El eje empieza en 0 o se avisa, y no se mezclan escalas distintas en el mismo eje \\
+K9 & Respuesta & Cada visualización dice qué pregunta responde y la respuesta en una frase, que es la que va a la memoria \\
+\bottomrule
+\end{xltabular}
+
+\section{Organización del trabajo}
+
+Seguimos el método del A5: los cuatro hacemos la propuesta por separado con la misma especificación, y después nos quedamos con la mejor o combinamos partes. Así cualquiera puede explicar el apartado en la defensa. El calendario es corto porque la memoria tiene que estar en \cp{main} antes del 10/12.
+
+\begin{xltabular}{\linewidth}{@{}P{2.6cm} L P{2.2cm}@{}}
+\caption{Fases del trabajo.}\\
+\toprule
+\tit{Fase} & \tit{Qué se hace} & \tit{Cuándo} \\
+\midrule
+\endhead
+0 · Preparación & Leer este documento y el Tema 9 (D20 a D29). Crear la rama \cp{a6-<nombre>} desde \cp{main}. Abrir la consulta de GLAM Labs (\cp{w.wiki/4Zyx}) y entenderla & 07/12 \\
+\fila 1 · Diseño & Cada uno dibuja a mano V1 y V2 (qué pregunta, qué gráfico, ejes, colores) y responde P-A a P-E. Se ponen en común, se cierran las respuestas y se congela la comprobación & 08/12 \\
+2 · Implementación & Cada uno programa su propuesta en su rama, con un límite de dos horas. Si no lo consigue, apunta qué ha probado y dónde se ha quedado & 08/12 y 09/12 \\
+\fila 3 · Comparación & Cada uno explica su propuesta en dos minutos sin leer, revisa la de otro y se elige con los criterios de abajo & 09/12 \\
+4 · Cierre & \emph{Pull request} a \cp{main} revisada por alguien que no la haya escrito, Apartado 6 de la memoria y README al día & 09/12 \\
+\bottomrule
+\end{xltabular}
+
+\begin{table}[H]
+\centering
+\caption{Criterios de comparación, de 0 a 2.}
+\begin{tabularx}{\linewidth}{@{}P{4.2cm} L@{}}
+\toprule
+\tit{Criterio} & \tit{Qué se mira} \\
+\midrule
+1 · Pasa la comprobación & K1 a K9, sin cambiarlas (obligatorio) \\
+\fila 2 · Responde a la pregunta & Se entiende la respuesta sin leer el texto \\
+3 · Gráfico adecuado & El que corresponde al objetivo (Tema 9, D20 a D25) \\
+\fila 4 · Sin los cuatro problemas & Volumen, color, sobrecarga y gráfico engañoso (D26 a D29) \\
+5 · Calidad del código & Legible, comentado y ejecutable con un comando \\
+\fila 6 · Explicación & El autor lo explica en dos minutos sin leer \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Como en el A5, nadie hace \emph{commits} directamente en \cp{main} y, si alguien necesita una librería que no esté en \cp{requirements.txt}, lo consulta antes con el grupo.
+
+\section{Dónde va cada cosa en el repositorio}
+
+\begin{table}[H]
+\centering
+\caption{Ficheros del Apartado 6.}
+\begin{tabularx}{\linewidth}{@{}L L@{}}
+\toprule
+\tit{Contenido} & \tit{Ubicación} \\
+\midrule
+Imágenes de las dos visualizaciones & \cp{graficos/} \\
+\fila Programa de V2 (y de los datos de V1) & \cp{scripts/}, con el nombre que se decida en la fase 1 \\
+Consulta del mapa, su enlace corto y una captura & \cp{graficos/} \\
+\fila Texto del apartado en la memoria & \cp{memoria/secciones/a6.tex} \\
+Decisiones & \repo{DECISIONES.md} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Estado a 7 de diciembre}
+
+\begin{table}[H]
+\centering
+\caption{Estado del apartado.}
+\begin{tabularx}{\linewidth}{@{}L P{3cm}@{}}
+\toprule
+\tit{Tarea} & \tit{Estado} \\
+\midrule
+Requisitos reunidos y decisiones V1, V2 y D1 a D6 & Hecho (07/12) \\
+\fila Consulta de Wikidata con \cp{VALUES} probada con España & Hecho (27/11) \\
+Preguntas P-A a P-E respondidas y comprobación congelada & Pendiente \\
+\fila Propuestas de los cuatro & Pendiente \\
+Comparación, PR a \cp{main} y Apartado 6 de la memoria & Pendiente \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La entrega final es el 11 de diciembre.
+
+\end{document}

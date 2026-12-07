@@ -50,7 +50,7 @@ Estado a 07/12/2026.
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | Apartado 3 | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) y el [diccionario de medidas](docs/diccionario_medidas.md) | ✅ |
 | 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) | ✅ |
 | 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) | ✅ |
-| 6. Visualizar | 10 % | Apartado 6 | `graficos/` | ⏳ En curso |
+| 6. Visualizar | 10 % | Apartado 6 | `graficos/` y la [guía del apartado](docs/guia_a6_07-12.pdf) | ⏳ En curso |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) | 🟡 Apartados 1 a 5 hechos, con las correcciones de la profesora y la revisión del grupo, y referencias añadidas. Faltan el 6 y el 8, y ajustarla a 10 páginas (hoy los apartados 1 a 5 ocupan 11) |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio | 🟡 Reproducción desde cero comprobada, licencia y referencias. Falta su apartado en la memoria |
 | Exposición y defensa | 10 % | | | ⏳ 18/12 por la mañana |
