@@ -70,7 +70,7 @@ Estado a 07/12/2026.
 | [Ministerio de Trabajo](https://www.mites.gob.es/es/estadisticas/mercado_trabajo/TAASS/welcome.htm) | Autónomos afiliados por edad, comunidad, antigüedad, altas y bajas | 09/2026 | [Reutilización libre citando la fuente](https://www.mites.gob.es/ficheros/ministerio/datosabiertos/AVISO_LEGAL.pdf) (Ley 37/2007) |
 | [Seguridad Social](https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen) | Afiliados por comunidad, edad y régimen (RETA) | 10/2026 | [CC BY 4.0](https://datos.gob.es/es/catalogo/e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen) |
 | [Banco Mundial](https://data.worldbank.org) | Autónomos, paro joven, empresas nuevas, PIB per cápita y crédito | 2025 | [CC BY 4.0](https://www.worldbank.org/en/about/legal/Permissions) |
-| [OCDE](https://www.oecd.org/en/data.html) | Altas, bajas y quiebras de empresas por trimestre | 2025 T2 | ⚠️ Por confirmar |
+| [OCDE](https://www.oecd.org/en/data.html) | Altas, bajas y quiebras de empresas por trimestre | 2025 T2 | [Sin licencia abierta](https://www.oecd.org/en/about/terms-conditions.html) para los datos. Se pueden usar y consultar, con las restricciones de sus metadatos. Solo la usamos para explorar y la citamos como fuente |
 | [Wikidata](https://www.wikidata.org) | Tabla de países para cruzar fuentes y enriquecer | — | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) |
 
 Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y su script de descarga.
