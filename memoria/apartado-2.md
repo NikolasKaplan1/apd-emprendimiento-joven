@@ -49,7 +49,7 @@ Estos requisitos son los que después se comprueban con las métricas de los dat
 
 ## 3. Fuentes que analizamos
 
-En la exploración (del 30/10 al 06/11) miramos nueve fuentes públicas y Wikidata. Cada una tiene una **ficha** en [`fichas/`](../fichas/README.md) con qué trae cada fichero, sus años, sus columnas, su licencia y los problemas que vimos al abrirla. Cada fuente la abrimos en Pentaho con un `.ktr` de exploración y comprobamos con `scripts/validar_ktr.py` que Pentaho leía todas las filas (4.879.654 filas en 58 pasos, sin perder ninguna).
+En la exploración (del 30/10 al 06/11) miramos nueve fuentes públicas y Wikidata. Cada una tiene una **ficha** en [`fichas/`](../fichas/README.md) con qué trae cada fichero, sus años, sus columnas, su licencia y los problemas que vimos al abrirla. Cada fuente la abrimos en Pentaho con los `.ktr` de exploración de [`pentaho/exploracion/`](../pentaho/exploracion/).
 
 | Fuente | Qué aporta | Hasta | Ámbito | Licencia | Decisión |
 |---|---|---|---|---|---|

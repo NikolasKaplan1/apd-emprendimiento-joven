@@ -27,7 +27,7 @@ Fusionar fuentes & Con \emph{Stream lookup}, \cp{yth_empl_040} con \cp{lfsa_egap
 
 \subsection{Las tareas obligatorias de limpieza}
 
-Seguimos las tareas del Tema 6 con la misma numeración en los cuatro bloques, y cada paso que hace una tarea lleva delante su número (\cp{T2 suma incompleta a nulo}). Los que no lo llevan solo leen o escriben.
+Seguimos las tareas del Tema 6 con la misma numeración en los cuatro bloques, y cada paso que hace una tarea lleva delante su número (\cp{T2 suma incompleta a nulo}). Los pasos auxiliares, como los filtros, las ordenaciones o los cambios de formato, no lo llevan.
 
 \begin{table}[H]
 \centering\small
@@ -40,7 +40,7 @@ T1 Corregir errores & Unificamos los códigos de país (\cp{EL} → \cp{GR}, \cp
 \fila T2 Valores que faltan & Un hueco se deja a nulo y nunca a 0 ni a la media, porque un valor inventado cambia las conclusiones. Las banderas \cp{u} de Eurostat pasan a \cp{fiable = no}. Si al sumar tramos de edad falta alguno, la suma queda vacía para no dar menos autónomos de los que hay \\
 T3 Redundancia & Fuera las columnas que no cambian o no usamos (en el GEM por persona, de más de 250 a 14). \cp{yth_empl_040} y \cp{lfsa_egaps} repiten los autónomos jóvenes. Las comparamos en Pentaho y de 363 combinaciones coinciden 305, 53 solo están en \cp{yth_empl_040}, 5 están vacías en las dos y ninguna es distinta, así que nos quedamos con una \\
 \fila T4 Nuevas características & \emph{Binning} de la edad con \emph{Number range}, joven (20-29), adulto (30-64) y todos. TEA ponderada, $\Sigma(\text{peso} \times \text{TEA}) / \Sigma\,\text{peso} \times 100$, porque las tasas no se suman. Tasa de autoempleo derivada, autónomos entre ocupados por 100 (en España en 2024, 179,1 ÷ 2.993,0 × 100 = 5,98 \%) \\
-T5 Enriquecer & Como vimos en el Tema 8, añadimos de Wikidata la latitud y la longitud, la capital, el nombre en inglés y el identificador de cada país. El A5 usa el identificador y los nombres, y las coordenadas quedan para el mapa del A6. En los otros tres bloques no hacía falta, porque sus datos ya traen todo lo que piden las preguntas \\
+T5 Enriquecer & Como vimos en el Tema 8, añadimos de Wikidata la latitud y la longitud, la capital, el nombre en inglés y el identificador de cada país. El A5 usa el identificador y los nombres, y las coordenadas se guardan en Territorio. En el A6, el mapa de Folium las toma de Territorio y el de Wikidata, de la propia Wikidata. En los otros tres bloques no hacía falta, porque sus datos ya traen todo lo que piden las preguntas \\
 \fila T6 Atípicos & Regla de 1,5 × RIC sobre el dato principal de cada bloque, con los límites calculados en Pentaho (\emph{Univariate statistics}). Ningún bloque tiene atípicos con una sola variable (apartado~\ref{sec:a4-atipicos}) \\
 T7 Validar & Rangos (porcentajes entre 0 y 100, latitudes), dominios (cada país está en la dimensión Territorio) y sumas (joven + adulto = todos en autoempleo). Las filas que no cumplen se apartan a un paso propio (\cp{T7 fuera de rango} en pobreza y autoempleo, \cp{T7 filas no validas} en el GEM por persona), que recibe 0 filas. En el territorio, una latitud fuera de $-90$ a 90 detiene el \cp{.ktr} con un paso \emph{Abort} \\
 \bottomrule
