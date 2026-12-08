@@ -29,7 +29,7 @@ python3 scripts/descargar_gem_aps.py
 
 El GEM publica cada año en [gemconsortium.org/data/sets?id=aps](https://www.gemconsortium.org/data/sets?id=aps) como un zip con un `.sav`, **sin registro**. El script baja los 8 zip (unos 200 MB), pasa cada `.sav` a CSV tal cual con `pyreadstat` y lo guarda con el nombre que busca `pentaho/f1_limpiar_gem_persona.ktr` (parámetro `DATA_DIR`). El de 2018 trae textos en `latin1` y el script lo lee así. Tarda unos 7 minutos.
 
-**Comprobación hecha (07/12/2026).** Los 8 CSV que genera son idénticos, byte a byte, a los que usamos en el trabajo, así que el job da los mismos resultados.
+**Comprobación hecha (07/12/2026).** Con las versiones de Python y de las librerías con las que lo probamos, los 8 CSV que genera son idénticos, byte a byte, a los que usamos en el trabajo, así que el job da los mismos resultados.
 
 | Año | Fichero | Encuestados | De España | Países |
 |---|---|---|---|---|
