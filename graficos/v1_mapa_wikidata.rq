@@ -1,0 +1,24 @@
+#defaultView:Map
+# Autoempleo joven (20-29 años) en 2025, en % de los ocupados jóvenes. Fuente: Eurostat (yth_empl_040 y lfsa_egaps)
+# UE-27 (referencia, no sale en el mapa): 6,48 %
+# Proyecto: https://github.com/NikolasKaplan1/apd-emprendimiento-joven
+SELECT ?pais ?paisLabel ?autoempleo (SAMPLE(?coordenadas) AS ?coord) (SAMPLE(?bandera) AS ?imagen) ?layer WHERE {
+  VALUES (?pais ?tasa ?autoempleo) {
+    (wd:Q183 2.74 "2,74 %")
+    (wd:Q34 2.95 "2,95 %")
+    (wd:Q215 5.6 "5,60 %")
+    (wd:Q29 5.63 "5,63 %")
+    (wd:Q32 6.64 "6,64 % (poco fiable)")
+    (wd:Q224 6.69 "6,69 %")
+    (wd:Q55 6.74 "6,74 %")
+    (wd:Q36 10.71 "10,71 %")
+    (wd:Q41 10.88 "10,88 %")
+    (wd:Q214 14.36 "14,36 %")
+  }
+  ?pais wdt:P625 ?coordenadas .
+  OPTIONAL { ?pais wdt:P41 ?bandera . }
+  BIND(IF(?tasa < 5, "menos del 5 %", IF(?tasa <= 10, "del 5 al 10 %", "más del 10 %")) AS ?layer)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}
+GROUP BY ?pais ?paisLabel ?autoempleo ?tasa ?layer
+ORDER BY ?tasa
