@@ -12,7 +12,7 @@ Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en 
 
 Exploramos nueve fuentes públicas y elegimos tres, el GEM, Eurostat y Wikidata, que integramos en un almacén de datos en MySQL. La limpieza, la transformación y la carga se hacen con Pentaho en un solo job. El almacén compara a España con 9 países de la UE (y con la UE-27 en las medidas de Eurostat) de 2015 a 2025, en 1.089 filas. Después publicamos los datos como 8.368 tripletas de schema.org y respondemos a las preguntas con dos visualizaciones.
 
-Todo se puede reproducir desde cero con los pasos de [Reproducir el trabajo](#reproducir-el-trabajo), y da exactamente los mismos ficheros que hay en este repositorio.
+Todo se puede reproducir desde cero con los pasos de [Reproducir el trabajo](#reproducir-el-trabajo), y con las versiones con las que lo probamos da los mismos ficheros que hay en este repositorio.
 
 ## Preguntas
 
@@ -20,7 +20,7 @@ La pregunta principal se reparte en cuatro preguntas, cada una con datos detrás
 
 | # | Pregunta | Datos |
 |---|---|---|
-| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA del GEM, 2015-2022 por persona y hasta 2025 por país |
+| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA joven calculada con el GEM por persona, de 2015 a 2022. La publicada por país, de 18 a 64 años, sirve para comprobarla |
 | P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | Riesgo de pobreza de Eurostat (`ilc_iw01`), hasta 2025 |
 | P4 | ¿Cuánto autoempleo joven hay y dónde? | Autoempleo de Eurostat (`lfsa_egaps`, `yth_empl_040`), hasta 2025 |
 | P5 | ¿Emprenden más los hombres o las mujeres? | TEA del GEM y autoempleo de Eurostat por sexo |
@@ -82,11 +82,11 @@ Estado a 08/12/2026.
 | [OCDE](https://www.oecd.org/en/data.html) | Altas, bajas y quiebras de empresas por trimestre | 2025 T2 | [Sin licencia abierta](https://www.oecd.org/en/about/terms-conditions.html) para los datos. Se pueden usar y consultar, con las restricciones de sus metadatos. Solo la usamos para explorar y la citamos como fuente |
 | [Wikidata](https://www.wikidata.org) | Tabla de países para cruzar fuentes y enriquecer | — | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) |
 
-Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y su script de descarga.
+Cada fuente tiene su ficha (qué trae, años, columnas y problemas detectados) y casi todas tienen su script de descarga. La excepción es el GEM por país, que exportamos a mano.
 
 ## Reproducir el trabajo
 
-Todo el proceso se puede repetir desde cero en otro ordenador y da exactamente los mismos datos que hay en este repositorio. Lo comprobamos el 07/12/2026 en Ubuntu 26.04, siguiendo estos pasos tal cual. Los comandos se escriben en una terminal, desde la raíz del repositorio salvo que se diga otra cosa.
+Todo el proceso se puede repetir desde cero en otro ordenador y da los mismos datos que hay en este repositorio. Lo comprobamos el 07/12/2026 en Ubuntu 26.04, siguiendo estos pasos tal cual. Los comandos se escriben en una terminal, desde la raíz del repositorio salvo que se diga otra cosa.
 
 ### Lo que hace falta
 
@@ -138,20 +138,20 @@ El resto de fuentes ya está en el repositorio. Casi todas tienen su script de d
 
 ### 3. Crear las bases de MySQL
 
-Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
+Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. En Ubuntu, `root` entra sin contraseña con `sudo mysql`, que es lo que usan los tres comandos de este paso. En otros sistemas se cambia por `mysql -u root -p`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
 
 ```bash
-mysql -u root -p < sql/crear_staging.sql
+sudo mysql < sql/crear_staging.sql
 ```
 
 ```bash
-mysql -u root -p < sql/crear_almacen.sql
+sudo mysql < sql/crear_almacen.sql
 ```
 
 Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas dos bases. Antes de crearlo, se cambian las dos `CAMBIA_ESTA_CLAVE` de `sql/crear_usuario.sql` por la contraseña que se quiera. Ese cambio no se sube. Si el usuario ya existía, el script le pone la contraseña nueva, así que no hay que borrarlo antes.
 
 ```bash
-mysql -u root -p < sql/crear_usuario.sql
+sudo mysql < sql/crear_usuario.sql
 ```
 
 La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`. Son parámetros del job con ese valor por defecto, que tapa lo que se ponga en `kettle.properties`, así que para cambiarlos se pasan al lanzarlo (paso 4).
@@ -178,7 +178,7 @@ El job consulta Wikidata, limpia, unifica, copia todo en `staging`, vacía el al
 | Cada `.ktr` del job lee todas las filas de su fichero | `validar_ktr.py`, con el comando de debajo | `TODO CUADRA` |
 | El almacén está cargado | `SELECT COUNT(*) FROM almacen.hecho_emprendimiento;` en MySQL | 1.089 filas, las mismas que `datos/unificado/emprendimiento.csv` |
 
-`git status` sí enseña dos cambios esperados. `sql/crear_usuario.sql` lleva la contraseña del paso 3, que no se sube (`git restore sql/crear_usuario.sql` la quita). Y `datos/originales/wikidata/paises_europa.csv` cambia si Wikidata ha actualizado algún dato desde nuestra consulta, como la población.
+`git status` sí enseña dos cambios esperados. `sql/crear_usuario.sql` lleva la contraseña del paso 3, que no se sube (`git restore sql/crear_usuario.sql` la quita). Y `datos/originales/wikidata/paises_europa.csv` cambia si Wikidata ha actualizado algún dato desde nuestra consulta, como la población. Si lo que cambia es la capital, las coordenadas o el nombre de algún país, también cambia `datos/limpios/territorio.csv`.
 
 `validar_ktr.py` vuelve a ejecutar cada `.ktr` con `pan.sh` (por eso reescribe `datos/limpios/` con lo mismo) y compara sus filas con las del fichero. Se le pasan los cinco del job, porque sin argumentos valida también los de `pentaho/exploracion/`, que leen los ficheros grandes que no están en GitHub. Si Pentaho no está en `~/Aplicaciones/Pentaho`, se le da la ruta de `pan.sh` con `PENTAHO_PAN`:
 
@@ -196,7 +196,7 @@ python3 scripts/generar_tripletas.py
 python3 scripts/comprobar_tripletas.py
 ```
 
-El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segundo pasa las 16 comprobaciones del contrato del Apartado 5 (C1 a C16) y termina con `Todo cuadra.`. El `.ttl` sale idéntico al del repositorio.
+El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segundo pasa las comprobaciones del contrato del Apartado 5 (C1 a C16, de las que la C12 solo enseña el total de tripletas) y termina con `Todo cuadra.`. El `.ttl` sale idéntico al del repositorio.
 
 ### 7. Generar las visualizaciones
 
@@ -234,7 +234,8 @@ Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_var
 ├── docs/                      Arquitectura (PNG y su HTML editable), esquema conceptual, diccionario de medidas, diagrama del modelo del A5 y las guías del grupo (PDF y su LaTeX en docs/guias/)
 ├── DECISIONES.md              Cada decisión del grupo, con su fecha y su porqué
 ├── requirements.txt           Librerías de Python de los scripts y del cuaderno
-└── LICENSE                    Licencia MIT del código
+├── LICENSE                    Licencia MIT del código
+└── LICENSE-datos              Licencia CC BY 4.0 de los datos, la documentación y la memoria
 ```
 
 ## Reparto del trabajo
@@ -282,7 +283,7 @@ Usamos dos licencias, según lo que sea cada cosa. Las dos dejan usar, copiar y 
 | Qué | Licencia |
 |---|---|
 | Código (`scripts/`, `pentaho/`, `sql/` y el programa de las tripletas) | [MIT](LICENSE) |
-| Datos elaborados por nosotros (`datos/limpios/`, `datos/unificado/`, las tripletas y los gráficos), documentación y memoria | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
+| Datos elaborados por nosotros (`datos/limpios/`, `datos/unificado/`, las tripletas y los gráficos), documentación y memoria | [CC BY 4.0](LICENSE-datos) |
 | Datos originales (`datos/originales/`) | La de su fuente, en la tabla de fuentes |
 
 Elegimos CC BY 4.0 después de comentarlo con el profesor Gustavo, porque permite reutilizar los datos y obliga a citar a quien los preparó, que es el espíritu de los datos abiertos con los que trabajamos. Para el código preferimos MIT, porque Creative Commons no recomienda sus licencias para software y MIT es la habitual en código abierto.

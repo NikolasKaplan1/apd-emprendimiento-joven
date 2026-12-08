@@ -1,5 +1,7 @@
 # Sistema
 .DS_Store
+__pycache__/
+*.bak
 
 # Entorno virtual de Python (rdflib para el A5)
 .venv/

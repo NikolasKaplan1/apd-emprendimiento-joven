@@ -33,7 +33,7 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 | `f1_limpiar_autoempleo` | Bloque 3. Autónomos, ocupados y tasa de autoempleo de 2015 a 2025, de `lfsa_egaps` y `yth_empl_040`. Suma los tramos de edad, compara las dos fuentes (tarea de redundancia) y marca los atípicos | `autoempleo.csv` (3.267 filas) |
 | `f1_limpiar_gem_pais_territorio` | Bloque 4. TEA publicada por el GEM de 2015 a 2025 y dimensión Territorio, enriquecida con Wikidata (coordenadas, nombre en inglés, capital e identificador) | `gem_pais.csv` (108 filas) y `territorio.csv` (11) |
 
-## Unificación (F3)
+## Unificación (F2)
 
 | `.ktr` | Qué hace | Salida |
 |---|---|---|
@@ -43,9 +43,9 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 
 | `.kjb` | Qué hace |
 |---|---|
-| `cargar_todo` | Consulta Wikidata con una entrada *HTTP* (SPARQL) y guarda la respuesta como fuente original. Si no hay red, sigue con la copia guardada. Después lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, copia todo en `staging` con `f3_cargar_staging`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lo carga desde `staging` con `f4_cargar_almacen`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o con `kitchen.sh -file=pentaho/cargar_todo.kjb`. Detalle en [`evidencias/job.md`](evidencias/job.md) |
+| `cargar_todo` | Consulta Wikidata con una entrada *HTTP* (SPARQL) y guarda la respuesta como fuente original. Si no hay red, sigue con la copia guardada. Después lanza en orden `f1_limpiar_gem_pais_territorio`, `f1_limpiar_gem_persona`, `f1_limpiar_pobreza`, `f1_limpiar_autoempleo` y `f2_unificar`, copia todo en `staging` con `f3_cargar_staging`, vacía el almacén con una entrada SQL (el hecho y luego las dimensiones) y lo carga desde `staging` con `f4_cargar_almacen`. Un *Set variables* guarda la carpeta del job en `DIR_PENTAHO` y cada transformación se llama con `${DIR_PENTAHO}/…ktr`. Se ejecuta en Spoon o, desde la raíz del repositorio, con `kitchen.sh -file="$PWD/pentaho/cargar_todo.kjb"`. Detalle en [`evidencias/job.md`](evidencias/job.md) |
 
-## Carga en MySQL (F4)
+## Carga en MySQL (F3 y F4)
 
 | `.ktr` | Qué hace | Salida |
 |---|---|---|
@@ -54,7 +54,7 @@ Un `.ktr` por bloque, que lee sus fuentes, las limpia de una tirada y escribe un
 
 ## Comprobación
 
-`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. A 13/11/2026 son **18 `.ktr` (13 de exploración, 4 de limpieza y `f2_unificar`) y 241 pasos, todo cuadra y sin errores**. Los `.ktr` que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
+`python3 scripts/validar_ktr.py`, desde la raíz del repositorio, ejecuta cada `.ktr` con `pan.sh` y compara, paso a paso, las filas que lee Pentaho con las que tiene el fichero. Para el job se le pasan los cinco `.ktr` que limpian y unifican, como en el paso 5 de «Reproducir el trabajo» del [README](../README.md). Sin argumentos valida también los de `exploracion/`, y los que leen ficheros grandes necesitan descargarlos antes (ver [`fichas/README.md`](../fichas/README.md)). Si Pentaho no está en `~/Aplicaciones/Pentaho`, la ruta de `pan.sh` se da con `PENTAHO_PAN`. Un paso que no recibe ninguna fila, como la salida de errores de un *Data validator* sin errores, cuenta como correcto.
 
 Los dos gráficos de atípicos de cada bloque (tarea T6) se dibujan con `scripts/grafico_caja.py`, porque Pentaho no hace gráficos de caja. Por ejemplo, `python3 scripts/grafico_caja.py datos/limpios/autoempleo.csv tasa_autoempleo --bloque 3`. Calcula los percentiles con el mismo método que *Univariate statistics* de Pentaho, así que sus límites de 1,5 × RIC son los de la T6 de cada bloque, y guarda las imágenes en `evidencias/`.
 

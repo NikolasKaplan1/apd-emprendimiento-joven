@@ -1,0 +1,16 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Germán Hurtado Rodríguez, Nikolas Moses Kaplan, Rares Andrei Mocanu, Alejandro Párraga Sánchez
+
+Esta licencia se aplica a los datos elaborados por nosotros (datos/limpios/, datos/unificado/,
+tripletas/ y los gráficos), a la documentación (docs/, fichas/ y los README) y a la memoria (memoria/).
+El código (scripts/, pentaho/ y sql/) tiene la licencia MIT del fichero LICENSE.
+
+Los datos de datos/originales/ son de sus fuentes y mantienen su propia licencia, que está en la
+tabla de fuentes del README.
+
+Se pueden copiar, redistribuir, adaptar y usar, también con fines comerciales, siempre que se cite
+a los autores, se enlace la licencia y se indique si se han hecho cambios.
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
+Resumen: https://creativecommons.org/licenses/by/4.0/deed.es
