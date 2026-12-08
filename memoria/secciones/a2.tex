@@ -56,7 +56,7 @@ Del 30/10 al 06/11 exploramos nueve fuentes, Wikidata incluida. Las abrimos toda
 \toprule
 \tit{Fuente} & \tit{Decisión} & \tit{Por qué} \\
 \midrule
-GEM, encuesta a adultos & \textcolor{acento}{\bfseries Versión 1} & TEA por persona hasta 2022 y por país hasta 2025 (P1 y P5) \\
+GEM, encuesta a adultos & \textcolor{acento}{\bfseries Versión 1} & TEA por persona hasta 2022 (P1 y P5) y por país hasta 2025, para comprobarla \\
 Eurostat & \textcolor{acento}{\bfseries Versión 1} & Autónomos, ocupados y pobreza con tramo joven y sexo, hasta 2025 (P3 a P5) \\
 Wikidata & \textcolor{acento}{\bfseries Versión 1} & Códigos para cruzar fuentes y datos para enriquecer \\
 GEM, encuesta a expertos & Más adelante & Sirve para P8 (financiación), pero falta confirmar la escala de las notas \\
@@ -71,7 +71,7 @@ Otras tres no llegaron a tener ficha. El informe \emph{Doing Business} se cerró
 
 \subsection{Datos ficticios}
 
-\textbf{No usamos ninguno.} El GEM por persona acaba en 2022 y podríamos haber interpolado 2023 a 2025, pero la profesora nos dijo el 30/10 que el análisis se reduce a los años con datos. Para 2023 a 2025 la P1 se responde con la TEA que publica el GEM por país, que es real. Cuando falta un dato, la celda se queda vacía y su motivo está en \repo{docs/diccionario_medidas.md}.
+\textbf{No usamos ninguno.} El GEM por persona acaba en 2022 y podríamos haber interpolado 2023 a 2025, pero la profesora nos dijo el 30/10 que el análisis se reduce a los años con datos. Por eso la P1 se responde de 2015 a 2022. La TEA que publica el GEM por país llega a 2025, pero es de 18 a 64 años y no solo de jóvenes, así que la usamos para comprobar la nuestra. Cuando falta un dato, la celda se queda vacía y su motivo está en \repo{docs/diccionario_medidas.md}.
 
 \subsection{Conjuntos de datos elegidos}
 
@@ -93,7 +93,7 @@ Wikidata, países de Europa & Códigos, capital y coordenadas & 60 & 11 & 4 \\
 \end{tabularx}
 \end{table}
 
-Dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{fichero mundial} y no del de la UE, porque tiene los 8 años y en 2020, que está en los dos, da la misma TEA. Los autónomos jóvenes salen de \cp{yth_empl_040} y no de sumar tramos de \cp{lfsa_egaps}, porque dan el mismo número con 5 vacíos en vez de 58.
+En dos casos, dos fuentes daban lo mismo y elegimos una. El GEM por persona sale del \textbf{fichero mundial} y no del de la UE, porque tiene los 8 años y en 2020, el año que comparamos, da la misma TEA. Los autónomos jóvenes salen de \cp{yth_empl_040} y no de sumar tramos de \cp{lfsa_egaps}, porque dan el mismo número con 5 vacíos en vez de 58.
 
 \subsection{Cómo cambiaron las preguntas al ver los datos}
 

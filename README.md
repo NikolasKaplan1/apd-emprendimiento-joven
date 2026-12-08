@@ -19,7 +19,7 @@ La pregunta principal se reparte en cuatro preguntas, cada una con datos detrás
 
 | # | Pregunta | Datos |
 |---|---|---|
-| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA del GEM, 2015-2022 por persona y hasta 2025 por país |
+| P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA joven calculada con el GEM por persona, de 2015 a 2022. La publicada por país, de 18 a 64 años, sirve para comprobarla |
 | P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | Riesgo de pobreza de Eurostat (`ilc_iw01`), hasta 2025 |
 | P4 | ¿Cuánto autoempleo joven hay y dónde? | Autoempleo de Eurostat (`lfsa_egaps`, `yth_empl_040`), hasta 2025 |
 | P5 | ¿Emprenden más los hombres o las mujeres? | TEA del GEM y autoempleo de Eurostat por sexo |

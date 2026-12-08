@@ -19,6 +19,7 @@ Las decisiones de la exploración (F0) se revisaron en la puesta en común del 0
 | 05/11/2026 | Alargar el análisis hasta 2025-2026 con fuentes que tengan datos reales, sin interpolar | Lo sugirió la profesora el 30/10 |
 | 05/11/2026 | No usar los indicadores *Doing Business* del Banco Mundial (días y coste de abrir una empresa) | El Banco Mundial cerró ese informe en 2021 |
 | 27/11/2026 | P1 pasa de «¿…que en la UE?» a «¿…que en otros países de la UE?». España se compara con los 9 países, y la UE-27 entera solo se usa en las medidas de Eurostat (autoempleo y pobreza) | Al revisar el A1 vimos que la pregunta prometía algo que el almacén no tiene. El GEM no publica una media europea, así que la TEA de `EU27` está vacía. Hacer nosotros la media de los 9 no sería la UE, porque faltan 18 países y habría que ponderar por población |
+| 08/12/2026 | La P1 se responde solo con la TEA joven que calculamos desde el GEM por persona, de 2015 a 2022. La TEA que publica el GEM por país (hasta 2025) se queda en el almacén para comprobar la nuestra | La publicada es de 18 a 64 años y no tiene un valor joven, así que no responde a una pregunta sobre jóvenes. Alargar la P1 a 2025 con ella mezclaría dos medidas distintas, y la profesora nos dijo el 30/10 que el análisis se reduce a los años con datos |
 
 ## Diseño del almacén y limpieza (propuesta del 06/11)
 

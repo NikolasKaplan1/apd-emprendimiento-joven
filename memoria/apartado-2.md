@@ -79,7 +79,7 @@ El GEM no pregunta todos los años en todos los países. Nos quedamos con los de
 
 **No usamos ningún dato ficticio.** Todo lo que hay en el almacén sale de una fuente real, y cuando falta un dato la celda se queda vacía con su motivo explicado en el [diccionario de medidas](../docs/diccionario_medidas.md).
 
-Lo pensamos en un caso concreto. El GEM por persona acaba en 2022, porque se publica con unos tres años de retraso. Se podían inventar los años 2023 a 2025 interpolando, pero la profesora dijo el 30/10 que lo veía difícil y que, si no hay datos recientes, el análisis se reduce a los años que sí los tienen. Así lo hicimos. Para 2023-2025 la P1 se responde con la TEA que publica el GEM por país, que es un dato real.
+Lo pensamos en un caso concreto. El GEM por persona acaba en 2022, porque se publica con unos tres años de retraso. Se podían inventar los años 2023 a 2025 interpolando, pero la profesora dijo el 30/10 que lo veía difícil y que, si no hay datos recientes, el análisis se reduce a los años que sí los tienen. Así lo hicimos, y la P1 se responde de 2015 a 2022. La TEA que publica el GEM por país llega a 2025, pero es de 18 a 64 años y no solo de jóvenes, así que la usamos para comprobar la nuestra.
 
 ## 5. Conjuntos de datos elegidos
 
