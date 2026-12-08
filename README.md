@@ -41,7 +41,7 @@ El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en
 
 ## Cómo responde al enunciado
 
-Estado a 07/12/2026.
+Estado a 08/12/2026.
 
 | Apartado | Peso | Memoria | En el repositorio | Estado |
 |---|---|---|---|---|
@@ -129,20 +129,20 @@ El resto de fuentes ya está en el repositorio. Casi todas tienen su script de d
 
 ### 3. Crear las bases de MySQL
 
-Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. En Ubuntu, `root` entra sin contraseña, así que en los tres comandos de este paso se usa `sudo mysql` en vez de `mysql -u root -p`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
+Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. En Ubuntu, `root` entra sin contraseña con `sudo mysql`, que es lo que usan los tres comandos de este paso. En otros sistemas se cambia por `mysql -u root -p`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
 
 ```bash
-mysql -u root -p < sql/crear_staging.sql
+sudo mysql < sql/crear_staging.sql
 ```
 
 ```bash
-mysql -u root -p < sql/crear_almacen.sql
+sudo mysql < sql/crear_almacen.sql
 ```
 
 Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas dos bases. Antes de crearlo, se cambian las dos `CAMBIA_ESTA_CLAVE` de `sql/crear_usuario.sql` por la contraseña que se quiera. Ese cambio no se sube. Si el usuario ya existía, el script le pone la contraseña nueva, así que no hay que borrarlo antes.
 
 ```bash
-mysql -u root -p < sql/crear_usuario.sql
+sudo mysql < sql/crear_usuario.sql
 ```
 
 La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`. Son parámetros del job con ese valor por defecto, que tapa lo que se ponga en `kettle.properties`, así que para cambiarlos se pasan al lanzarlo (paso 4).
