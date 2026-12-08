@@ -25,11 +25,21 @@ openssl x509 -inform DER -in "$TMP/accomp.crt" -out "$TMP/accomp.pem"
 openssl verify -CAfile "$CA" "$TMP/accomp.pem" > /dev/null || { echo "El certificado de la FNMT no es válido"; exit 1; }
 cat "$CA" "$TMP/accomp.pem" > "$TMP/bundle.pem"
 
-curl -sf -m 60 --cacert "$TMP/bundle.pem" -o "$TMP/web.htm" "$WEB"
-grep -oE 'https://www\.mites\.gob\.es/estadisticas/AUT/AUT_[0-9]{2}_[0-9]{4}\.xlsx' "$TMP/web.htm" | sort -u |
+curl -sf -m 60 --cacert "$TMP/bundle.pem" -o "$TMP/web.htm" "$WEB" || { echo "No se pudo bajar la web del Ministerio"; exit 1; }
+urls=$(grep -oE 'https://www\.mites\.gob\.es/estadisticas/AUT/AUT_[0-9]{2}_[0-9]{4}\.xlsx' "$TMP/web.htm" | sort -u || true)
+[ -n "$urls" ] || { echo "No encuentro enlaces a los Excel en la web"; exit 1; }
+
+fallos=0
 while read -r url; do
   f=$(basename "$url")
   # Se renombra a AUT_AAAA_MM para que el orden alfabético sea el cronológico
   mm=${f:4:2}; aaaa=${f:7:4}
-  curl -sf -m 120 --cacert "$TMP/bundle.pem" -o "$TMP/$f" "$url" && mv "$TMP/$f" "$DESTINO/AUT_${aaaa}_${mm}.xlsx" && echo "OK  AUT_${aaaa}_${mm}.xlsx"
-done
+  if curl -sf -m 120 --cacert "$TMP/bundle.pem" -o "$TMP/$f" "$url" && [ "$(head -c 2 "$TMP/$f")" = "PK" ]; then
+    mv "$TMP/$f" "$DESTINO/AUT_${aaaa}_${mm}.xlsx"
+    echo "OK  AUT_${aaaa}_${mm}.xlsx"
+  else
+    echo "ERR $f"
+    fallos=$((fallos + 1))
+  fi
+done <<< "$urls"
+[ "$fallos" -eq 0 ] || { echo "$fallos ficheros sin descargar"; exit 1; }
