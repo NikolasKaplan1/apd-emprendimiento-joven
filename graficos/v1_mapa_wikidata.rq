@@ -1,0 +1,18 @@
+#defaultView:Map
+SELECT ?pais ?nombre ?autoempleo ?coordenadas ?bandera ?layer ?rgb WHERE {
+  VALUES (?pais ?nombre ?autoempleo ?tasa ?layer ?rgb) {
+    (wd:Q183 "Alemania" "2,74 %" 2.74 "1 · Menos del 5 %" "F4A300")
+    (wd:Q34 "Suecia" "2,95 %" 2.95 "1 · Menos del 5 %" "F4A300")
+    (wd:Q215 "Eslovenia" "5,60 %" 5.6 "2 · Del 5 al 10 %" "D55E00")
+    (wd:Q29 "España" "5,63 %" 5.63 "2 · Del 5 al 10 %" "D55E00")
+    (wd:Q32 "Luxemburgo" "6,64 %" 6.64 "4 · Poco fiable según Eurostat" "999999")
+    (wd:Q224 "Croacia" "6,69 %" 6.69 "2 · Del 5 al 10 %" "D55E00")
+    (wd:Q55 "Países Bajos" "6,74 %" 6.74 "2 · Del 5 al 10 %" "D55E00")
+    (wd:Q36 "Polonia" "10,71 %" 10.71 "3 · Más del 10 %" "6B1D00")
+    (wd:Q41 "Grecia" "10,88 %" 10.88 "3 · Más del 10 %" "6B1D00")
+    (wd:Q214 "Eslovaquia" "14,36 %" 14.36 "3 · Más del 10 %" "6B1D00")
+  }
+  ?pais wdt:P625 ?coordenadas .
+  OPTIONAL { ?pais wdt:P41 ?bandera . }
+}
+ORDER BY ?tasa
