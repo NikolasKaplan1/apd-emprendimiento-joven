@@ -4,6 +4,7 @@
 ![Pentaho](https://img.shields.io/badge/ETL-Pentaho%2010.2-f39c12)
 ![MySQL](https://img.shields.io/badge/Almacén-MySQL%208-4479a1)
 ![schema.org](https://img.shields.io/badge/RDF-schema.org-a31f34)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/NikolasKaplan1/apd-emprendimiento-joven/main?labpath=graficos%2Fvisualizaciones.ipynb)
 
 Trabajo en grupo de **Adquisición y Preparación de Datos** (3.º del Grado en Ingeniería en Inteligencia Artificial, Universidad de Alicante, curso 2026-2027).
 
@@ -41,7 +42,7 @@ El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en
 
 ## Cómo responde al enunciado
 
-Estado a 08/12/2026.
+Estado a 10/12/2026.
 
 | Apartado | Peso | Memoria | En el repositorio | Estado |
 |---|---|---|---|---|
@@ -50,7 +51,7 @@ Estado a 08/12/2026.
 | 3. Almacén de datos (conceptual, lógico y físico) | 15 % | Apartado 3 | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) y el [diccionario de medidas](docs/diccionario_medidas.md) | ✅ |
 | 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) | ✅ |
 | 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) | ✅ |
-| 6. Visualizar | 10 % | Apartado 6 | `graficos/` y la [guía del apartado](docs/guia_a6_07-12.pdf) | ⏳ En curso |
+| 6. Visualizar | 10 % | Apartado 6 | [`graficos/visualizaciones.ipynb`](graficos/visualizaciones.ipynb), con el mapa y la gráfica, y la [guía del apartado](docs/guia_a6_07-12.pdf) | 🟡 Las cuatro propuestas comparadas y juntadas en un cuaderno. Falta su apartado en la memoria |
 | 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) | 🟡 Apartados 1 a 5 hechos, con las correcciones de la profesora y la revisión del grupo, y referencias añadidas. Faltan el 6 y el 8, y ajustarla a 10 páginas (hoy los apartados 1 a 5 ocupan 11) |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio | 🟡 Reproducción desde cero comprobada, licencia y referencias. Falta su apartado en la memoria |
 | Exposición y defensa | 10 % | | | ⏳ 18/12 por la mañana |
@@ -58,6 +59,18 @@ Estado a 08/12/2026.
 **Apartado 4.** Las siete tareas se hacen en Pentaho y cada una queda documentada en las evidencias de su bloque, también las que no aplican, con la comprobación hecha: corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer (Wikidata), detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año, y un [análisis con varias variables](pentaho/evidencias/atipicos.md)) y validar. Pentaho lee ficheros, una base de datos (`staging`) y un servicio web (Wikidata), y un job (`.kjb`) orquesta todas las transformaciones. [Cómo funciona el job](pentaho/evidencias/job.md).
 
 **Apartado 5.** El modelo usa 7 clases de schema.org: `Dataset`, `Observation`, `StatisticalVariable`, `Country`, `Person`, `Organization` y `PropertyValue`. Son 1.215 observaciones de 4 variables en 10 países y la UE-27. `scripts/comprobar_tripletas.py` comprueba el `.ttl` con 16 consultas SPARQL (C1 a C16), entre ellas que cada valor sea el mismo que en el CSV.
+
+**Apartado 6.** Las dos visualizaciones salen de las tripletas con SPARQL, después de comprobar que dicen lo mismo que el CSV, y están en un cuaderno, [`graficos/visualizaciones.ipynb`](graficos/visualizaciones.ipynb), que explica cada paso. Cada uno hizo su propuesta en su rama con las mismas comprobaciones (K1 a K9 de la [guía](docs/guia_a6_07-12.pdf)), y el cuaderno junta lo mejor de las cuatro (`DECISIONES.md`, 10/12). Las respuestas a las cuatro preguntas, calculadas con los datos, están en [`graficos/respuestas.md`](graficos/respuestas.md).
+
+**V1** es un mapa del autoempleo joven en 2025 (P4), hecho de las dos formas que vimos en clase: en Wikidata, a partir de la consulta de GLAM Labs con nuestros datos en `VALUES` ([consulta](graficos/v1_mapa_wikidata.rq) y [enlace que abre el mapa](graficos/v1_mapa_wikidata.url)), y con Folium ([mapa interactivo](graficos/v1_mapa_folium.html)). Los dos usan los mismos colores, aptos para daltonismo, y marcan aparte el valor poco fiable de Luxemburgo.
+
+| V1 en Wikidata | V1 en Folium (el tamaño también crece con la tasa) |
+|---|---|
+| ![Mapa del autoempleo joven en Wikidata](graficos/v1_mapa_wikidata.png) | ![Mapa del autoempleo joven en Folium](graficos/v1_mapa_folium.png) |
+
+**V2** es una gráfica de tres paneles con un panel por pregunta: el riesgo de pobreza de autónomos y asalariados de 2015 a 2025 (P3), la TEA joven de España con su margen de error frente al resto de países (P1) y la de hombres y mujeres (P5). La bajada de la pobreza de los autónomos de España en 2025 la comprobamos en el fichero original de Eurostat antes de dibujarla (apartado 5.1 del cuaderno).
+
+![Riesgo de pobreza y emprendimiento de los jóvenes, 2015-2025](graficos/v2_evolucion.png)
 
 ## Fuentes de datos
 
@@ -189,6 +202,16 @@ python3 scripts/comprobar_tripletas.py
 
 El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segundo pasa las comprobaciones del contrato del Apartado 5 (C1 a C16, de las que la C12 solo enseña el total de tripletas) y termina con `Todo cuadra.`. El `.ttl` sale idéntico al del repositorio.
 
+### 7. Generar las visualizaciones
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace graficos/visualizaciones.ipynb
+```
+
+Ejecuta el cuaderno del Apartado 6 de arriba abajo. Comprueba que las tripletas y el CSV dicen lo mismo y escribe en `graficos/` la consulta y el enlace del mapa de Wikidata, el mapa de Folium, la gráfica V2 y las respuestas. Acaba con `Todo cuadra: K1 a K9 se cumplen.`, y si algo no cuadra se para con un error. Las dos capturas de los mapas se hacen a mano, porque los mapas se dibujan en el navegador.
+
+También se puede abrir sin instalar nada con el botón **launch binder** de arriba. [Binder](https://mybinder.org) es un servicio gratuito que copia el repositorio, instala las librerías de `requirements.txt` y abre el cuaderno en el navegador, listo para ejecutar. Es lo que propone el Tema 9 para que otros puedan repetir un cuaderno. La primera vez tarda unos minutos en prepararse, y solo funciona con el repositorio público.
+
 ### Gráficos de atípicos y memoria
 
 Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y dan las mismas tablas que `pentaho/evidencias/`. Las imágenes pueden cambiar unos píxeles según la versión de matplotlib, sin que se note a la vista. La memoria se compila con `pdflatex` desde `memoria/`, con `mkdir -p build` (la carpeta no se sube) y después `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
@@ -210,11 +233,11 @@ Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_var
 │   └── *.ktr, cargar_todo.kjb Limpieza (f1), unificación (f2), carga (f3 y f4) y el job, con rutas relativas
 ├── sql/                       Modelo de Workbench, scripts de las bases staging y almacen y del usuario apd
 ├── tripletas/                 emprendimiento.ttl, los datos en schema.org
-├── graficos/                  Las visualizaciones del Apartado 6
+├── graficos/                  El cuaderno del Apartado 6 y lo que genera: consulta y enlace de Wikidata, mapa de Folium, gráfica V2 y respuestas
 ├── memoria/                   La memoria en LaTeX (main.tex y una sección por apartado) y la versión extendida de los apartados 1 y 2
 ├── docs/                      Arquitectura (PNG y su HTML editable), esquema conceptual, diccionario de medidas, diagrama del modelo del A5 y las guías del grupo (PDF y su LaTeX en docs/guias/)
 ├── DECISIONES.md              Cada decisión del grupo, con su fecha y su porqué
-├── requirements.txt           Librerías de Python de los scripts
+├── requirements.txt           Librerías de Python de los scripts y del cuaderno
 ├── LICENSE                    Licencia MIT del código
 └── LICENSE-datos              Licencia CC BY 4.0 de los datos, la documentación y la memoria
 ```

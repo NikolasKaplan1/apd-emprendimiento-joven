@@ -1,0 +1,24 @@
+#defaultView:Map
+# ¿Cuánto autoempleo joven hay y dónde? (P4)
+# Jóvenes de 20 a 29 años que trabajan por su cuenta, en % de los ocupados, 2025. Fuente: Eurostat (yth_empl_040 y lfsa_egaps)
+# Referencia UE-27 (no es un país y no sale en el mapa): 6,48 %
+# Los VALUES los genera graficos/visualizaciones.ipynb desde tripletas/emprendimiento.ttl
+# Basada en la consulta del mapa de miembros de GLAM Labs (w.wiki/4Zyx)
+SELECT ?pais ?nombre ?autoempleo (SAMPLE(?coordenadas) AS ?coord) (SAMPLE(?bandera) AS ?imagen) ?layer ?rgb ?tasa WHERE {
+  VALUES (?pais ?nombre ?tasa ?autoempleo ?layer ?rgb) {
+    (wd:Q183 "Alemania" 2.74 "2,74 % (menos del 5 %)" "menos del 5 %" "FDE725")
+    (wd:Q34 "Suecia" 2.95 "2,95 % (menos del 5 %)" "menos del 5 %" "FDE725")
+    (wd:Q215 "Eslovenia" 5.6 "5,60 % (del 5 al 10 %)" "del 5 al 10 %" "21918C")
+    (wd:Q29 "España" 5.63 "5,63 % (del 5 al 10 %)" "del 5 al 10 %" "21918C")
+    (wd:Q32 "Luxemburgo" 6.64 "6,64 % (del 5 al 10 %), poco fiable según Eurostat" "poco fiable según Eurostat" "999999")
+    (wd:Q224 "Croacia" 6.69 "6,69 % (del 5 al 10 %)" "del 5 al 10 %" "21918C")
+    (wd:Q55 "Países Bajos" 6.74 "6,74 % (del 5 al 10 %)" "del 5 al 10 %" "21918C")
+    (wd:Q36 "Polonia" 10.71 "10,71 % (más del 10 %)" "más del 10 %" "440154")
+    (wd:Q41 "Grecia" 10.88 "10,88 % (más del 10 %)" "más del 10 %" "440154")
+    (wd:Q214 "Eslovaquia" 14.36 "14,36 % (más del 10 %)" "más del 10 %" "440154")
+  }
+  ?pais wdt:P625 ?coordenadas .
+  OPTIONAL { ?pais wdt:P41 ?bandera . }
+}
+GROUP BY ?pais ?nombre ?tasa ?autoempleo ?layer ?rgb
+ORDER BY ?tasa
