@@ -98,9 +98,9 @@ Todo el proceso se puede repetir desde cero en otro ordenador y da los mismos da
 | Programa | Versión | Para qué |
 |---|---|---|
 | Pentaho Data Integration | 10.2 | Limpiar, unificar y cargar (Spoon y `kitchen.sh`) |
-| Java (OpenJDK) | 17, la que pide Pentaho 10.2. También funciona con la 25 | Arrancar Pentaho |
-| MySQL | 8 (probado con 8.4) | Las bases `staging` y `almacen` |
-| Python | 3 (probado con 3.14) | Descargas, gráficos y tripletas |
+| Java (OpenJDK) | 17, la que pide Pentaho 10.2. También funciona con la 21 y la 25 | Arrancar Pentaho |
+| MySQL | 8 (probado con 8.0 y 8.4) | Las bases `staging` y `almacen` |
+| Python | 3 (probado con 3.13 y 3.14) | Descargas, gráficos y tripletas |
 | Git | Cualquiera | Clonar el repositorio |
 
 El driver de MySQL ya viene en la carpeta `lib` de Pentaho 10.2.
@@ -143,23 +143,29 @@ El resto de fuentes ya está en el repositorio. Casi todas tienen su script de d
 
 ### 3. Crear las bases de MySQL
 
-Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. En Ubuntu, `root` entra sin contraseña con `sudo mysql`, que es lo que usan los tres comandos de este paso. En otros sistemas se cambia por `mysql -u root -p`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
+Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. Los tres comandos de este paso usan `sudo mysql -u root -p`, que vale para los dos casos que nos hemos encontrado. Con el MySQL de los paquetes de Ubuntu, `root` entra por el usuario del sistema y, cuando pide la contraseña, se pulsa Intro sin escribir nada. Con el MySQL Community Server de Oracle, `root` tiene contraseña y se escribe esa. Sin `-u root -p`, el de Oracle da `ERROR 1045 Access denied`, y sin `sudo`, el de Ubuntu da `ERROR 1698`. Con el de Oracle salen dos contraseñas seguidas: primero la de tu usuario de Linux (la de `sudo`) y después la de `root` de MySQL. En Windows no hay `sudo`, así que los tres comandos se escriben sin él (`mysql -u root -p < sql/...`). Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
 
 ```bash
-sudo mysql < sql/crear_staging.sql
+sudo mysql -u root -p < sql/crear_staging.sql
 ```
 
 ```bash
-sudo mysql < sql/crear_almacen.sql
+sudo mysql -u root -p < sql/crear_almacen.sql
 ```
 
 Pentaho entra con un usuario propio, `apd`, que solo tiene permisos sobre esas dos bases. Antes de crearlo, se cambian las dos `CAMBIA_ESTA_CLAVE` de `sql/crear_usuario.sql` por la contraseña que se quiera. Ese cambio no se sube. Si el usuario ya existía, el script le pone la contraseña nueva, así que no hay que borrarlo antes.
 
 ```bash
-sudo mysql < sql/crear_usuario.sql
+sudo mysql -u root -p < sql/crear_usuario.sql
 ```
 
-La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`. Son parámetros del job con ese valor por defecto, que tapa lo que se ponga en `kettle.properties`, así que para cambiarlos se pasan al lanzarlo (paso 4).
+La misma contraseña se pone en `~/.kettle/kettle.properties`, con una línea `DB_PASS=la_contraseña`. Ese archivo es de cada ordenador y no está en el repositorio (en Windows, `C:\Users\<usuario>\.kettle\kettle.properties`). `.kettle` es una carpeta oculta de la carpeta personal, que en el explorador de archivos se ve con Ctrl+H. Si ya existe, la contraseña que tiene se ve así:
+
+```bash
+grep DB_PASS ~/.kettle/kettle.properties
+```
+
+El job usa además `DB_HOST=localhost`, `DB_PORT=3306` y `DB_USER=apd`. Son parámetros del job con ese valor por defecto, que tapa lo que se ponga en `kettle.properties`, así que para cambiarlos se pasan al lanzarlo (paso 4).
 
 ### 4. Ejecutar el job
 
@@ -183,7 +189,7 @@ El job consulta Wikidata, limpia, unifica, copia todo en `staging`, vacía el al
 | Cada `.ktr` del job lee todas las filas de su fichero | `validar_ktr.py`, con el comando de debajo | `TODO CUADRA` |
 | El almacén está cargado | `SELECT COUNT(*) FROM almacen.hecho_emprendimiento;` en MySQL | 1.089 filas, las mismas que `datos/unificado/emprendimiento.csv` |
 
-`git status` sí enseña dos cambios esperados. `sql/crear_usuario.sql` lleva la contraseña del paso 3, que no se sube (`git restore sql/crear_usuario.sql` la quita). Y `datos/originales/wikidata/paises_europa.csv` cambia si Wikidata ha actualizado algún dato desde nuestra consulta, como la población. Si lo que cambia es la capital, las coordenadas o el nombre de algún país, también cambia `datos/limpios/territorio.csv`.
+`git status` sí enseña dos cambios esperados en este paso (los del paso 7 están al final de ese paso). `sql/crear_usuario.sql` lleva la contraseña del paso 3, que no se sube (`git restore sql/crear_usuario.sql` la quita). Y `datos/originales/wikidata/paises_europa.csv` cambia si Wikidata ha actualizado algún dato desde nuestra consulta, como la población. Si lo que cambia es la capital, las coordenadas o el nombre de algún país, también cambia `datos/limpios/territorio.csv`.
 
 `validar_ktr.py` vuelve a ejecutar cada `.ktr` con `pan.sh` (por eso reescribe `datos/limpios/` con lo mismo) y compara sus filas con las del fichero. Se le pasan los cinco del job, porque sin argumentos valida también los de `pentaho/exploracion/`, que leen los ficheros grandes que no están en GitHub. Si Pentaho no está en `~/Aplicaciones/Pentaho`, se le da la ruta de `pan.sh` con `PENTAHO_PAN`:
 
@@ -209,7 +215,23 @@ El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segu
 jupyter nbconvert --to notebook --execute --inplace graficos/visualizaciones.ipynb
 ```
 
-Ejecuta el cuaderno del Apartado 6 de arriba abajo. Comprueba que las tripletas y el CSV dicen lo mismo y escribe en `graficos/` la consulta y el enlace del mapa de Wikidata, el mapa de Folium, la gráfica V2 y las respuestas. Acaba con `Todo cuadra: K1 a K9 se cumplen.`, y si algo no cuadra se para con un error. Las dos capturas de los mapas se hacen a mano, porque los mapas se dibujan en el navegador.
+Ejecuta el cuaderno del Apartado 6 de arriba abajo. Comprueba que las tripletas y el CSV dicen lo mismo y escribe en `graficos/` la consulta y el enlace del mapa de Wikidata, el mapa de Folium, la gráfica V2 y las respuestas. En la terminal acaba con una línea `Writing` y los bytes escritos, sin más. Eso quiere decir que ha cuadrado, porque si algo no cuadra se para con un error. El mensaje final, `Todo cuadra: K1 a K9 se cumplen.`, queda escrito dentro del cuaderno y se ve al abrirlo. Las dos capturas de los mapas se hacen a mano, porque los mapas se dibujan en el navegador.
+
+Al abrir el cuaderno después de ejecutarlo así, Jupyter no dibuja el mapa de Folium, porque el cuaderno no está marcado como de confianza. Se marca con este comando, o se abre `graficos/v1_mapa_folium.html` en el navegador:
+
+```bash
+jupyter trust graficos/visualizaciones.ipynb
+```
+
+El mapa de Wikidata no está en el cuaderno. Se abre con `graficos/v1_mapa_wikidata.url`.
+
+Después de este paso, `git status` enseña tres cambios más que también son esperados, y ninguno cambia lo que se ve:
+
+| Archivo | Por qué cambia |
+|---|---|
+| `graficos/v1_mapa_folium.html` | Folium pone identificadores aleatorios a cada elemento del mapa |
+| `graficos/v2_evolucion.png` | Cambian unos pocos píxeles según el ordenador |
+| `graficos/visualizaciones.ipynb` | Lleva dentro el mapa y la gráfica, que cambian igual, y la versión de Python con la que se ejecutó |
 
 También se puede abrir sin instalar nada con el botón **launch binder** de arriba. [Binder](https://mybinder.org) es un servicio gratuito que copia el repositorio, instala las librerías de `requirements.txt` y abre el cuaderno en el navegador, listo para ejecutar. Es lo que propone el Tema 9 para que otros puedan repetir un cuaderno. La primera vez tarda unos minutos en prepararse, y solo funciona con el repositorio público.
 
