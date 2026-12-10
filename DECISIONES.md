@@ -164,11 +164,9 @@ Lo que se decidió al cerrar el alcance y al preparar el Apartado 5 con lo que h
 | 10/12/2026 | Las cuatro propuestas pasan todas las comprobaciones con las mismas cifras. Nos quedamos con un solo cuaderno, `graficos/visualizaciones.ipynb`, que junta lo mejor de las cuatro: la explicación paso a paso, los dos mapas (Wikidata y Folium) con los mismos colores, el enlace que abre el mapa de Wikidata ya dibujado, la gráfica en tres paneles con la distancia sombreada y el puesto de España cada año, la comprobación de la bajada de 2025, las notas al pie con las definiciones y las respuestas calculadas con los datos y guardadas en `graficos/respuestas.md` | Cada propuesta resolvía bien una parte. Un cuaderno, como en el ejemplo del profesor, deja la explicación junto al código y se abre en Binder sin instalar nada. Los paneles de P1 y P5 comparten escala, porque son la misma medida y con escalas distintas la misma distancia parecería distinta |
 | 10/12/2026 | En el mapa de Wikidata fijamos los colores con `?rgb` (los mismos de Folium) y Luxemburgo va en una capa gris propia, con su tramo escrito al pulsar el punto | Por defecto Wikidata pone verde y rojo, que se confunden con el daltonismo más común. En Wikidata no se puede cambiar el borde del punto, así que el valor poco fiable solo se puede distinguir con otra capa |
 
-## Pendiente de decidir en grupo
+## Lo que se quedó sin hacer
 
-- El reparto de los apartados.
+Las dos cosas son de fuentes que no entraron en el almacén, así que no cambian ningún resultado.
 
-## Pendiente de hacer
-
-- Reintentar la encuesta SAFE del BCE (financiación de pymes). La API devolvía error 503 el 05/11.
-- Confirmar la escala de las notas del GEM NES en su metodología.
+- La encuesta SAFE del BCE (financiación de pymes) no se pudo descargar, porque la API devolvía error 503 el 05/11. Serviría para la P8.
+- No confirmamos en la metodología del GEM NES la escala de sus notas.

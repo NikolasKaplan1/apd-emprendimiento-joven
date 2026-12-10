@@ -215,7 +215,7 @@ También se puede abrir sin instalar nada con el botón **launch binder** de arr
 
 ### Gráficos de atípicos y memoria
 
-Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py`, con `scripts/grafico_caja.py`, que explica su uso con `--help`, y con `python3 scripts/grafico_pesos.py`, que rehace los gráficos de pesos del bloque 1. Dan las mismas tablas que `pentaho/evidencias/`. Las imágenes pueden cambiar unos píxeles según la versión de matplotlib, sin que se note a la vista. La memoria se compila con `pdflatex` desde `memoria/`, con `mkdir -p build` (la carpeta no se sube) y después `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
+Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_variables.py` y con `scripts/grafico_caja.py`, que explica su uso con `--help`, y dan las mismas tablas que `pentaho/evidencias/`. Los dos gráficos de pesos del bloque 1 se rehacen con `python3 scripts/grafico_pesos.py`, que necesita los ocho CSV del GEM por persona del [paso 2](#2-descargar-el-gem-por-persona) (unos 1,2 GB). Las imágenes pueden cambiar unos píxeles según la versión de matplotlib, sin que se note a la vista. La memoria se compila con `pdflatex` desde `memoria/`, con `mkdir -p build` (la carpeta no se sube) y después `pdflatex -output-directory=build main.tex` dos veces para que salga el índice.
 
 ## Estructura
 
