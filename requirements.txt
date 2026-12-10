@@ -4,3 +4,5 @@ pandas>=2.2
 pyreadstat>=1.2
 rdflib>=7.0
 scikit-learn>=1.5
+nbconvert>=7.16
+ipykernel>=6.29

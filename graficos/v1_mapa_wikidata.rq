@@ -1,0 +1,20 @@
+#defaultView:Map
+# Autoempleo joven (20-29 años) en 2025, % de ocupados. Fuente: Eurostat (lfsa_egaps). UE-27: 6,48 %
+# Generada por graficos/visualizaciones.ipynb desde tripletas/emprendimiento.ttl
+SELECT ?pais ?nombre ?autoempleo ?coordenadas ?bandera ?layer ?rgb WHERE {
+  VALUES (?pais ?nombre ?autoempleo ?tasa ?layer ?rgb) {
+    (wd:Q183 "Alemania" "2,74 %" 2.74 "1 · Menos del 5 %" "C6DBEF")
+    (wd:Q34 "Suecia" "2,95 %" 2.95 "1 · Menos del 5 %" "C6DBEF")
+    (wd:Q215 "Eslovenia" "5,60 %" 5.6 "2 · Del 5 al 10 %" "6BAED6")
+    (wd:Q29 "España" "5,63 %" 5.63 "2 · Del 5 al 10 %" "6BAED6")
+    (wd:Q32 "Luxemburgo" "6,64 % · poco fiable según Eurostat" 6.64 "2 · Del 5 al 10 % (poco fiable)" "999999")
+    (wd:Q224 "Croacia" "6,69 %" 6.69 "2 · Del 5 al 10 %" "6BAED6")
+    (wd:Q55 "Países Bajos" "6,74 %" 6.74 "2 · Del 5 al 10 %" "6BAED6")
+    (wd:Q36 "Polonia" "10,71 %" 10.71 "3 · 10 % o más" "08519C")
+    (wd:Q41 "Grecia" "10,88 %" 10.88 "3 · 10 % o más" "08519C")
+    (wd:Q214 "Eslovaquia" "14,36 %" 14.36 "3 · 10 % o más" "08519C")
+  }
+  ?pais wdt:P625 ?coordenadas .
+  OPTIONAL { ?pais wdt:P41 ?bandera . }
+}
+ORDER BY ?tasa
