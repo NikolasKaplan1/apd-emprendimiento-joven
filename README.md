@@ -42,19 +42,20 @@ El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en
 
 ## Cómo responde al enunciado
 
-Estado a 10/12/2026.
+La tabla relaciona cada apartado del enunciado con su sección de la memoria y con los ficheros del repositorio que lo desarrollan.
 
-| Apartado | Peso | Memoria | En el repositorio | Estado |
-|---|---|---|---|---|
-| 1. Definir el proyecto (4W, objetivos, casos de uso y métricas) | 10 % | Apartado 1 | [`memoria/apartado-1.md`](memoria/apartado-1.md), versión extendida | ✅ |
-| 2. Necesidades de datos y selección de fuentes | 10 % | Apartado 2 | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md) y `datos/originales/` | ✅ |
-| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | Apartado 3 | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) y el [diccionario de medidas](docs/diccionario_medidas.md) | ✅ |
-| 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) | ✅ |
-| 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) | ✅ |
-| 6. Visualizar | 10 % | Apartado 6 | [`graficos/visualizaciones.ipynb`](graficos/visualizaciones.ipynb), con el mapa y la gráfica, y la [guía del apartado](docs/guia_a6_07-12.pdf) | ✅ |
-| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) | 🟡 Completa, con los apartados 6 y 8 y ajustada a 10 páginas de contenido (13 con portada, índice y referencias). Lo que no cabe se enlaza al repositorio. En revisión del grupo |
-| 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio | ✅ |
-| Exposición y defensa | 10 % | | | ⏳ 18/12 por la mañana |
+| Apartado | Peso | Memoria | En el repositorio |
+|---|---|---|---|
+| 1. Definir el proyecto (4W, objetivos, casos de uso y métricas) | 10 % | Apartado 1 | [`memoria/apartado-1.md`](memoria/apartado-1.md), versión extendida |
+| 2. Necesidades de datos y selección de fuentes | 10 % | Apartado 2 | [`memoria/apartado-2.md`](memoria/apartado-2.md), [`fichas/`](fichas/README.md) y `datos/originales/` |
+| 3. Almacén de datos (conceptual, lógico y físico) | 15 % | Apartado 3 | [`docs/esquema_conceptual.png`](docs/esquema_conceptual.png), [`sql/`](sql/) y el [diccionario de medidas](docs/diccionario_medidas.md) |
+| 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
+| 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) |
+| 6. Visualizar | 10 % | Apartado 6 | [`graficos/visualizaciones.ipynb`](graficos/visualizaciones.ipynb), con el mapa y la gráfica, y la [guía del apartado](docs/guia_a6_07-12.pdf) |
+| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) |
+| 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio |
+
+La exposición y defensa (10 %) está prevista para el 18/12/2026.
 
 **Apartado 4.** Las siete tareas se hacen en Pentaho y cada una queda documentada en las evidencias de su bloque, también las que no aplican, con la comprobación hecha: corregir errores, gestionar faltantes, reducir la redundancia, crear características nuevas, enriquecer (Wikidata), detectar y tratar atípicos (con un gráfico de caja y uno de líneas por año, y un [análisis con varias variables](pentaho/evidencias/atipicos.md)) y validar. Pentaho lee ficheros, una base de datos (`staging`) y un servicio web (Wikidata), y un job (`.kjb`) orquesta todas las transformaciones. [Cómo funciona el job](pentaho/evidencias/job.md).
 
