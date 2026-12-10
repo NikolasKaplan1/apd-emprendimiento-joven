@@ -4,7 +4,7 @@
 # Referencia UE-27 (no es un país y no sale en el mapa): 6,48 %
 # Los VALUES los genera graficos/visualizaciones.ipynb desde tripletas/emprendimiento.ttl
 # Basada en la consulta del mapa de miembros de GLAM Labs (w.wiki/4Zyx)
-SELECT ?pais ?nombre ?autoempleo (SAMPLE(?coordenadas) AS ?coord) (SAMPLE(?bandera) AS ?imagen) ?layer ?rgb WHERE {
+SELECT ?pais ?nombre ?autoempleo (SAMPLE(?coordenadas) AS ?coord) (SAMPLE(?bandera) AS ?imagen) ?layer ?rgb ?tasa WHERE {
   VALUES (?pais ?nombre ?tasa ?autoempleo ?layer ?rgb) {
     (wd:Q183 "Alemania" 2.74 "2,74 % (menos del 5 %)" "menos del 5 %" "FDE725")
     (wd:Q34 "Suecia" 2.95 "2,95 % (menos del 5 %)" "menos del 5 %" "FDE725")
