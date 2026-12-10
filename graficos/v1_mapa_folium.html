@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_e3644e70d4391d39f2c66d9e31a8d5f4 {
+                #map_87d0b5d0dd6379e82d1f8763494c3b8b {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -261,21 +261,21 @@
 <div style="position: fixed; bottom: 24px; left: 24px; z-index: 9999; background: white;
             padding: 10px 12px; border: 1px solid #999; font: 13px sans-serif; line-height: 1.5;">
   <b>¿Cuánto autoempleo joven hay y dónde? (2025)</b><br>
-  % de jóvenes de 20 a 29 años ocupados que trabajan por su cuenta<br>
-  <span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:#FDE725;border:1px solid #333;margin-right:6px"></span>menos del 5 %<br><span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:#21918C;border:1px solid #333;margin-right:6px"></span>del 5 al 10 %<br><span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:#440154;border:1px solid #333;margin-right:6px"></span>más del 10 %<br>
-  <span style="display:inline-block;width:12px;height:12px;border-radius:6px;border:2px dashed #333;margin-right:6px"></span>poco fiable según Eurostat<br>
+  % de los jóvenes de 20 a 29 años ocupados que trabajan por su cuenta<br>
+  <span style="display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;background:#FDE725;border:1px solid #333"></span>menos del 5 %<br><span style="display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;background:#21918C;border:1px solid #333"></span>del 5 al 10 %<br><span style="display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;background:#440154;border:1px solid #333"></span>más del 10 %<br>
+  <span style="display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;border:2px dashed #333"></span>poco fiable según Eurostat<br>
   El tamaño del círculo también crece con la tasa<br>
   Referencia UE-27: 6,48 % · Fuente: Eurostat (yth_empl_040 y lfsa_egaps)
 </div>
     
-            <div class="folium-map" id="map_e3644e70d4391d39f2c66d9e31a8d5f4" ></div>
+            <div class="folium-map" id="map_87d0b5d0dd6379e82d1f8763494c3b8b" ></div>
         
 </body>
 <script>
     
     
-            var map_e3644e70d4391d39f2c66d9e31a8d5f4 = L.map(
-                "map_e3644e70d4391d39f2c66d9e31a8d5f4",
+            var map_87d0b5d0dd6379e82d1f8763494c3b8b = L.map(
+                "map_87d0b5d0dd6379e82d1f8763494c3b8b",
                 {
                     center: [50.0, 12.0],
                     crs: L.CRS.EPSG3857,
@@ -292,7 +292,7 @@
 
         
     
-            var tile_layer_74d16ef76576cb52aedd73d326b03564 = L.tileLayer(
+            var tile_layer_73b2027f06dc54d9575020199ef9b255 = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -309,33 +309,33 @@
             );
         
     
-            tile_layer_74d16ef76576cb52aedd73d326b03564.addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            tile_layer_73b2027f06dc54d9575020199ef9b255.addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-            var circle_marker_57f77652eb2e58e4ec50c5f53463b966 = L.circleMarker(
+            var circle_marker_a31d79a2d96205f8229419468e7119ad = L.circleMarker(
                 [51.0, 10.0],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDE725", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.014000000000001, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_deb9be3e364219390cfe31d5f14ad056 = L.popup({
+        var popup_da8697f6190d33ab9e4843104532b2e7 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_aecdd92ce4a8f83c1ab92c0dcba53f64 = $(`<div id="html_aecdd92ce4a8f83c1ab92c0dcba53f64" style="width: 100.0%; height: 100.0%;"><b>Alemania</b><br>Autoempleo joven 2025: <b>2,74 %</b><br>Tramo: menos del 5 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>3,11 %</td></tr><tr><td>2016</td><td style='text-align:right'>3,01 %</td></tr><tr><td>2017</td><td style='text-align:right'>2,96 %</td></tr><tr><td>2018</td><td style='text-align:right'>2,76 %</td></tr><tr><td>2019</td><td style='text-align:right'>2,78 %</td></tr><tr><td>2020</td><td style='text-align:right'>2,69 %</td></tr><tr><td>2021</td><td style='text-align:right'>2,51 %</td></tr><tr><td>2022</td><td style='text-align:right'>2,52 %</td></tr><tr><td>2023</td><td style='text-align:right'>2,70 %</td></tr><tr><td>2024</td><td style='text-align:right'>2,58 %</td></tr><tr><td>2025</td><td style='text-align:right'>2,74 %</td></tr></table></div>`)[0];
-                popup_deb9be3e364219390cfe31d5f14ad056.setContent(html_aecdd92ce4a8f83c1ab92c0dcba53f64);
+                var html_0d383e35c03da71fba33e24625c207d7 = $(`<div id="html_0d383e35c03da71fba33e24625c207d7" style="width: 100.0%; height: 100.0%;"><b>Alemania</b><br>Autoempleo joven 2025: <b>2,74 %</b><br>Tramo: menos del 5 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>3,11 %</td></tr><tr><td>2016</td><td style='text-align:right'>3,01 %</td></tr><tr><td>2017</td><td style='text-align:right'>2,96 %</td></tr><tr><td>2018</td><td style='text-align:right'>2,76 %</td></tr><tr><td>2019</td><td style='text-align:right'>2,78 %</td></tr><tr><td>2020</td><td style='text-align:right'>2,69 %</td></tr><tr><td>2021</td><td style='text-align:right'>2,51 %</td></tr><tr><td>2022</td><td style='text-align:right'>2,52 %</td></tr><tr><td>2023</td><td style='text-align:right'>2,70 %</td></tr><tr><td>2024</td><td style='text-align:right'>2,58 %</td></tr><tr><td>2025</td><td style='text-align:right'>2,74 %</td></tr></table></div>`)[0];
+                popup_da8697f6190d33ab9e4843104532b2e7.setContent(html_0d383e35c03da71fba33e24625c207d7);
             
         
 
-        circle_marker_57f77652eb2e58e4ec50c5f53463b966.bindPopup(popup_deb9be3e364219390cfe31d5f14ad056)
+        circle_marker_a31d79a2d96205f8229419468e7119ad.bindPopup(popup_da8697f6190d33ab9e4843104532b2e7)
         ;
 
         
     
     
-            circle_marker_57f77652eb2e58e4ec50c5f53463b966.bindTooltip(
+            circle_marker_a31d79a2d96205f8229419468e7119ad.bindTooltip(
                 `<div>
                      Alemania: 2,74 %
                  </div>`,
@@ -345,30 +345,30 @@
             );
         
     
-            var circle_marker_b34d8f4c2f8926ea98b61bf6a095b949 = L.circleMarker(
+            var circle_marker_36ab94a83186d4a16ac8f481a8e8c602 = L.circleMarker(
                 [61.0, 15.0],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDE725", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.245000000000001, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_a414a1eb1357262aa54272eb748f5f85 = L.popup({
+        var popup_dbc043299e1eba6245b1b38a7fbfeae6 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_c539b1e963912fee07499ec116769bad = $(`<div id="html_c539b1e963912fee07499ec116769bad" style="width: 100.0%; height: 100.0%;"><b>Suecia</b><br>Autoempleo joven 2025: <b>2,95 %</b><br>Tramo: menos del 5 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>3,64 %</td></tr><tr><td>2016</td><td style='text-align:right'>3,30 %</td></tr><tr><td>2017</td><td style='text-align:right'>3,40 %</td></tr><tr><td>2018</td><td style='text-align:right'>3,61 %</td></tr><tr><td>2019</td><td style='text-align:right'>3,64 %</td></tr><tr><td>2020</td><td style='text-align:right'>3,26 %</td></tr><tr><td>2021</td><td style='text-align:right'>2,93 %</td></tr><tr><td>2022</td><td style='text-align:right'>2,76 %</td></tr><tr><td>2023</td><td style='text-align:right'>3,98 %</td></tr><tr><td>2024</td><td style='text-align:right'>2,84 %</td></tr><tr><td>2025</td><td style='text-align:right'>2,95 %</td></tr></table></div>`)[0];
-                popup_a414a1eb1357262aa54272eb748f5f85.setContent(html_c539b1e963912fee07499ec116769bad);
+                var html_446290acf2580df38dfafe97fafc8d2f = $(`<div id="html_446290acf2580df38dfafe97fafc8d2f" style="width: 100.0%; height: 100.0%;"><b>Suecia</b><br>Autoempleo joven 2025: <b>2,95 %</b><br>Tramo: menos del 5 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>3,64 %</td></tr><tr><td>2016</td><td style='text-align:right'>3,30 %</td></tr><tr><td>2017</td><td style='text-align:right'>3,40 %</td></tr><tr><td>2018</td><td style='text-align:right'>3,61 %</td></tr><tr><td>2019</td><td style='text-align:right'>3,64 %</td></tr><tr><td>2020</td><td style='text-align:right'>3,26 %</td></tr><tr><td>2021</td><td style='text-align:right'>2,93 %</td></tr><tr><td>2022</td><td style='text-align:right'>2,76 %</td></tr><tr><td>2023</td><td style='text-align:right'>3,98 %</td></tr><tr><td>2024</td><td style='text-align:right'>2,84 %</td></tr><tr><td>2025</td><td style='text-align:right'>2,95 %</td></tr></table></div>`)[0];
+                popup_dbc043299e1eba6245b1b38a7fbfeae6.setContent(html_446290acf2580df38dfafe97fafc8d2f);
             
         
 
-        circle_marker_b34d8f4c2f8926ea98b61bf6a095b949.bindPopup(popup_a414a1eb1357262aa54272eb748f5f85)
+        circle_marker_36ab94a83186d4a16ac8f481a8e8c602.bindPopup(popup_dbc043299e1eba6245b1b38a7fbfeae6)
         ;
 
         
     
     
-            circle_marker_b34d8f4c2f8926ea98b61bf6a095b949.bindTooltip(
+            circle_marker_36ab94a83186d4a16ac8f481a8e8c602.bindTooltip(
                 `<div>
                      Suecia: 2,95 %
                  </div>`,
@@ -378,30 +378,30 @@
             );
         
     
-            var circle_marker_4a037db19b326d714669ce8c73d2ed90 = L.circleMarker(
+            var circle_marker_d64be1b2c4c8862025c726eb1f996d49 = L.circleMarker(
                 [46.0, 15.0],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#21918C", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.16, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_dd28b93f3f4185f83b131dc8c936d6e6 = L.popup({
+        var popup_2ba53779dc52c93dd6ce8f0b8945c21c = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_0c73473536cbd79e1cb55d55ca63d9b5 = $(`<div id="html_0c73473536cbd79e1cb55d55ca63d9b5" style="width: 100.0%; height: 100.0%;"><b>Eslovenia</b><br>Autoempleo joven 2025: <b>5,60 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>6,51 %</td></tr><tr><td>2016</td><td style='text-align:right'>4,57 %</td></tr><tr><td>2017</td><td style='text-align:right'>5,05 %</td></tr><tr><td>2018</td><td style='text-align:right'>5,50 %</td></tr><tr><td>2019</td><td style='text-align:right'>6,71 %</td></tr><tr><td>2020</td><td style='text-align:right'>4,98 %</td></tr><tr><td>2021</td><td style='text-align:right'>5,62 %</td></tr><tr><td>2022</td><td style='text-align:right'>5,43 %</td></tr><tr><td>2023</td><td style='text-align:right'>5,40 %</td></tr><tr><td>2024</td><td style='text-align:right'>6,49 %</td></tr><tr><td>2025</td><td style='text-align:right'>5,60 %</td></tr></table></div>`)[0];
-                popup_dd28b93f3f4185f83b131dc8c936d6e6.setContent(html_0c73473536cbd79e1cb55d55ca63d9b5);
+                var html_1014bf36800a0af23ad58e2b0ab4f6f6 = $(`<div id="html_1014bf36800a0af23ad58e2b0ab4f6f6" style="width: 100.0%; height: 100.0%;"><b>Eslovenia</b><br>Autoempleo joven 2025: <b>5,60 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>6,51 %</td></tr><tr><td>2016</td><td style='text-align:right'>4,57 %</td></tr><tr><td>2017</td><td style='text-align:right'>5,05 %</td></tr><tr><td>2018</td><td style='text-align:right'>5,50 %</td></tr><tr><td>2019</td><td style='text-align:right'>6,71 %</td></tr><tr><td>2020</td><td style='text-align:right'>4,98 %</td></tr><tr><td>2021</td><td style='text-align:right'>5,62 %</td></tr><tr><td>2022</td><td style='text-align:right'>5,43 %</td></tr><tr><td>2023</td><td style='text-align:right'>5,40 %</td></tr><tr><td>2024</td><td style='text-align:right'>6,49 %</td></tr><tr><td>2025</td><td style='text-align:right'>5,60 %</td></tr></table></div>`)[0];
+                popup_2ba53779dc52c93dd6ce8f0b8945c21c.setContent(html_1014bf36800a0af23ad58e2b0ab4f6f6);
             
         
 
-        circle_marker_4a037db19b326d714669ce8c73d2ed90.bindPopup(popup_dd28b93f3f4185f83b131dc8c936d6e6)
+        circle_marker_d64be1b2c4c8862025c726eb1f996d49.bindPopup(popup_2ba53779dc52c93dd6ce8f0b8945c21c)
         ;
 
         
     
     
-            circle_marker_4a037db19b326d714669ce8c73d2ed90.bindTooltip(
+            circle_marker_d64be1b2c4c8862025c726eb1f996d49.bindTooltip(
                 `<div>
                      Eslovenia: 5,60 %
                  </div>`,
@@ -411,30 +411,30 @@
             );
         
     
-            var circle_marker_c198013e505746aa727f3921cab6674a = L.circleMarker(
+            var circle_marker_342617650b644855592a70b364f6de01 = L.circleMarker(
                 [40.2, -3.5],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#21918C", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.193000000000001, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_7d10722fd5383598fed23fdacdf42b72 = L.popup({
+        var popup_4c67aba29f429eea9866a1a3d95f66b6 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_46b6ec85b2a5ecadb49bd580f572131f = $(`<div id="html_46b6ec85b2a5ecadb49bd580f572131f" style="width: 100.0%; height: 100.0%;"><b>España</b><br>Autoempleo joven 2025: <b>5,63 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>8,09 %</td></tr><tr><td>2016</td><td style='text-align:right'>7,18 %</td></tr><tr><td>2017</td><td style='text-align:right'>7,34 %</td></tr><tr><td>2018</td><td style='text-align:right'>6,69 %</td></tr><tr><td>2019</td><td style='text-align:right'>5,88 %</td></tr><tr><td>2020</td><td style='text-align:right'>6,23 %</td></tr><tr><td>2021</td><td style='text-align:right'>6,27 %</td></tr><tr><td>2022</td><td style='text-align:right'>5,62 %</td></tr><tr><td>2023</td><td style='text-align:right'>5,89 %</td></tr><tr><td>2024</td><td style='text-align:right'>5,98 %</td></tr><tr><td>2025</td><td style='text-align:right'>5,63 %</td></tr></table></div>`)[0];
-                popup_7d10722fd5383598fed23fdacdf42b72.setContent(html_46b6ec85b2a5ecadb49bd580f572131f);
+                var html_79dc2ae31a971daa1323964a445a4486 = $(`<div id="html_79dc2ae31a971daa1323964a445a4486" style="width: 100.0%; height: 100.0%;"><b>España</b><br>Autoempleo joven 2025: <b>5,63 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>8,09 %</td></tr><tr><td>2016</td><td style='text-align:right'>7,18 %</td></tr><tr><td>2017</td><td style='text-align:right'>7,34 %</td></tr><tr><td>2018</td><td style='text-align:right'>6,69 %</td></tr><tr><td>2019</td><td style='text-align:right'>5,88 %</td></tr><tr><td>2020</td><td style='text-align:right'>6,23 %</td></tr><tr><td>2021</td><td style='text-align:right'>6,27 %</td></tr><tr><td>2022</td><td style='text-align:right'>5,62 %</td></tr><tr><td>2023</td><td style='text-align:right'>5,89 %</td></tr><tr><td>2024</td><td style='text-align:right'>5,98 %</td></tr><tr><td>2025</td><td style='text-align:right'>5,63 %</td></tr></table></div>`)[0];
+                popup_4c67aba29f429eea9866a1a3d95f66b6.setContent(html_79dc2ae31a971daa1323964a445a4486);
             
         
 
-        circle_marker_c198013e505746aa727f3921cab6674a.bindPopup(popup_7d10722fd5383598fed23fdacdf42b72)
+        circle_marker_342617650b644855592a70b364f6de01.bindPopup(popup_4c67aba29f429eea9866a1a3d95f66b6)
         ;
 
         
     
     
-            circle_marker_c198013e505746aa727f3921cab6674a.bindTooltip(
+            circle_marker_342617650b644855592a70b364f6de01.bindTooltip(
                 `<div>
                      España: 5,63 %
                  </div>`,
@@ -444,30 +444,30 @@
             );
         
     
-            var circle_marker_20d1b928fe4910fe383e62f41898dae3 = L.circleMarker(
+            var circle_marker_0f9965fd915001df7398df8a2ab43cc7 = L.circleMarker(
                 [49.77, 6.13],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": "5,4", "dashOffset": null, "fill": true, "fillColor": "#21918C", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.304, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_b229930154377c562957f3359544d262 = L.popup({
+        var popup_3e383bf98b72b81cb85e4734aeaa02b3 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_85364246bde0546b7d6b7fc63990ff8e = $(`<div id="html_85364246bde0546b7d6b7fc63990ff8e" style="width: 100.0%; height: 100.0%;"><b>Luxemburgo</b><br>Autoempleo joven 2025: <b>6,64 %</b><br>Tramo: del 5 al 10 %<br>Poco fiable (Eurostat)<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>5,11 %</td></tr><tr><td>2016</td><td style='text-align:right'>6,69 %</td></tr><tr><td>2017</td><td style='text-align:right'>4,25 %</td></tr><tr><td>2018</td><td style='text-align:right'>4,24 %</td></tr><tr><td>2019</td><td style='text-align:right'>4,20 %</td></tr><tr><td>2020</td><td style='text-align:right'>5,12 %</td></tr><tr><td>2021</td><td style='text-align:right'>6,28 %</td></tr><tr><td>2022</td><td style='text-align:right'>6,38 %</td></tr><tr><td>2023</td><td style='text-align:right'>6,21 %</td></tr><tr><td>2024</td><td style='text-align:right'>4,42 %</td></tr><tr><td>2025</td><td style='text-align:right'>6,64 %</td></tr></table></div>`)[0];
-                popup_b229930154377c562957f3359544d262.setContent(html_85364246bde0546b7d6b7fc63990ff8e);
+                var html_7b550211f763d684860c886b03f5cd69 = $(`<div id="html_7b550211f763d684860c886b03f5cd69" style="width: 100.0%; height: 100.0%;"><b>Luxemburgo</b><br>Autoempleo joven 2025: <b>6,64 %</b><br>Tramo: del 5 al 10 %<br>Poco fiable según Eurostat<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>5,11 %</td></tr><tr><td>2016</td><td style='text-align:right'>6,69 %</td></tr><tr><td>2017</td><td style='text-align:right'>4,25 %</td></tr><tr><td>2018</td><td style='text-align:right'>4,24 %</td></tr><tr><td>2019</td><td style='text-align:right'>4,20 %</td></tr><tr><td>2020</td><td style='text-align:right'>5,12 %</td></tr><tr><td>2021</td><td style='text-align:right'>6,28 %</td></tr><tr><td>2022</td><td style='text-align:right'>6,38 %</td></tr><tr><td>2023</td><td style='text-align:right'>6,21 %</td></tr><tr><td>2024</td><td style='text-align:right'>4,42 %</td></tr><tr><td>2025</td><td style='text-align:right'>6,64 %</td></tr></table></div>`)[0];
+                popup_3e383bf98b72b81cb85e4734aeaa02b3.setContent(html_7b550211f763d684860c886b03f5cd69);
             
         
 
-        circle_marker_20d1b928fe4910fe383e62f41898dae3.bindPopup(popup_b229930154377c562957f3359544d262)
+        circle_marker_0f9965fd915001df7398df8a2ab43cc7.bindPopup(popup_3e383bf98b72b81cb85e4734aeaa02b3)
         ;
 
         
     
     
-            circle_marker_20d1b928fe4910fe383e62f41898dae3.bindTooltip(
+            circle_marker_0f9965fd915001df7398df8a2ab43cc7.bindTooltip(
                 `<div>
                      Luxemburgo: 6,64 %
                  </div>`,
@@ -477,30 +477,30 @@
             );
         
     
-            var circle_marker_107918fc88c4220996e3e322d2df05b7 = L.circleMarker(
+            var circle_marker_5b408e4ba19cbfb52113683e777deff5 = L.circleMarker(
                 [45.25, 15.466667],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#21918C", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.359000000000002, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_7befb2c1179743f8f9434439b1c7bfa7 = L.popup({
+        var popup_021ccc0a339c9a6467ecb21731b64086 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_358ec32039eaa6e5eca5bc5e4746dfe0 = $(`<div id="html_358ec32039eaa6e5eca5bc5e4746dfe0" style="width: 100.0%; height: 100.0%;"><b>Croacia</b><br>Autoempleo joven 2025: <b>6,69 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>3,58 %</td></tr><tr><td>2016</td><td style='text-align:right'>4,15 %</td></tr><tr><td>2017</td><td style='text-align:right'>3,15 %</td></tr><tr><td>2018</td><td style='text-align:right'>3,01 %</td></tr><tr><td>2019</td><td style='text-align:right'>3,56 %</td></tr><tr><td>2020</td><td style='text-align:right'>3,30 %</td></tr><tr><td>2021</td><td style='text-align:right'>4,60 %</td></tr><tr><td>2022</td><td style='text-align:right'>5,22 %</td></tr><tr><td>2023</td><td style='text-align:right'>7,22 %</td></tr><tr><td>2024</td><td style='text-align:right'>7,02 %</td></tr><tr><td>2025</td><td style='text-align:right'>6,69 %</td></tr></table></div>`)[0];
-                popup_7befb2c1179743f8f9434439b1c7bfa7.setContent(html_358ec32039eaa6e5eca5bc5e4746dfe0);
+                var html_63e4ba9b8c396efb33ea6990c5baf98f = $(`<div id="html_63e4ba9b8c396efb33ea6990c5baf98f" style="width: 100.0%; height: 100.0%;"><b>Croacia</b><br>Autoempleo joven 2025: <b>6,69 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>3,58 %</td></tr><tr><td>2016</td><td style='text-align:right'>4,15 %</td></tr><tr><td>2017</td><td style='text-align:right'>3,15 %</td></tr><tr><td>2018</td><td style='text-align:right'>3,01 %</td></tr><tr><td>2019</td><td style='text-align:right'>3,56 %</td></tr><tr><td>2020</td><td style='text-align:right'>3,30 %</td></tr><tr><td>2021</td><td style='text-align:right'>4,60 %</td></tr><tr><td>2022</td><td style='text-align:right'>5,22 %</td></tr><tr><td>2023</td><td style='text-align:right'>7,22 %</td></tr><tr><td>2024</td><td style='text-align:right'>7,02 %</td></tr><tr><td>2025</td><td style='text-align:right'>6,69 %</td></tr></table></div>`)[0];
+                popup_021ccc0a339c9a6467ecb21731b64086.setContent(html_63e4ba9b8c396efb33ea6990c5baf98f);
             
         
 
-        circle_marker_107918fc88c4220996e3e322d2df05b7.bindPopup(popup_7befb2c1179743f8f9434439b1c7bfa7)
+        circle_marker_5b408e4ba19cbfb52113683e777deff5.bindPopup(popup_021ccc0a339c9a6467ecb21731b64086)
         ;
 
         
     
     
-            circle_marker_107918fc88c4220996e3e322d2df05b7.bindTooltip(
+            circle_marker_5b408e4ba19cbfb52113683e777deff5.bindTooltip(
                 `<div>
                      Croacia: 6,69 %
                  </div>`,
@@ -510,30 +510,30 @@
             );
         
     
-            var circle_marker_8ebd4280254f4b90b03af8e78e40de5f = L.circleMarker(
+            var circle_marker_43f05a87bee80d19f28b14040f57ecf0 = L.circleMarker(
                 [52.366667, 4.883333],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#21918C", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.414000000000001, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_55f4c16eef8a5b6cc09aba8597cb1eb3 = L.popup({
+        var popup_9ef8088bb1ea12f638506a8d512e5151 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_2ef4fbd734baa436664feb1513915f88 = $(`<div id="html_2ef4fbd734baa436664feb1513915f88" style="width: 100.0%; height: 100.0%;"><b>Países Bajos</b><br>Autoempleo joven 2025: <b>6,74 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>7,55 %</td></tr><tr><td>2016</td><td style='text-align:right'>7,79 %</td></tr><tr><td>2017</td><td style='text-align:right'>7,76 %</td></tr><tr><td>2018</td><td style='text-align:right'>8,11 %</td></tr><tr><td>2019</td><td style='text-align:right'>7,60 %</td></tr><tr><td>2020</td><td style='text-align:right'>7,83 %</td></tr><tr><td>2021</td><td style='text-align:right'>7,01 %</td></tr><tr><td>2022</td><td style='text-align:right'>7,09 %</td></tr><tr><td>2023</td><td style='text-align:right'>7,97 %</td></tr><tr><td>2024</td><td style='text-align:right'>7,78 %</td></tr><tr><td>2025</td><td style='text-align:right'>6,74 %</td></tr></table></div>`)[0];
-                popup_55f4c16eef8a5b6cc09aba8597cb1eb3.setContent(html_2ef4fbd734baa436664feb1513915f88);
+                var html_df71c142824bb2498bedc2d47c98f46d = $(`<div id="html_df71c142824bb2498bedc2d47c98f46d" style="width: 100.0%; height: 100.0%;"><b>Países Bajos</b><br>Autoempleo joven 2025: <b>6,74 %</b><br>Tramo: del 5 al 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>7,55 %</td></tr><tr><td>2016</td><td style='text-align:right'>7,79 %</td></tr><tr><td>2017</td><td style='text-align:right'>7,76 %</td></tr><tr><td>2018</td><td style='text-align:right'>8,11 %</td></tr><tr><td>2019</td><td style='text-align:right'>7,60 %</td></tr><tr><td>2020</td><td style='text-align:right'>7,83 %</td></tr><tr><td>2021</td><td style='text-align:right'>7,01 %</td></tr><tr><td>2022</td><td style='text-align:right'>7,09 %</td></tr><tr><td>2023</td><td style='text-align:right'>7,97 %</td></tr><tr><td>2024</td><td style='text-align:right'>7,78 %</td></tr><tr><td>2025</td><td style='text-align:right'>6,74 %</td></tr></table></div>`)[0];
+                popup_9ef8088bb1ea12f638506a8d512e5151.setContent(html_df71c142824bb2498bedc2d47c98f46d);
             
         
 
-        circle_marker_8ebd4280254f4b90b03af8e78e40de5f.bindPopup(popup_55f4c16eef8a5b6cc09aba8597cb1eb3)
+        circle_marker_43f05a87bee80d19f28b14040f57ecf0.bindPopup(popup_9ef8088bb1ea12f638506a8d512e5151)
         ;
 
         
     
     
-            circle_marker_8ebd4280254f4b90b03af8e78e40de5f.bindTooltip(
+            circle_marker_43f05a87bee80d19f28b14040f57ecf0.bindTooltip(
                 `<div>
                      Países Bajos: 6,74 %
                  </div>`,
@@ -543,30 +543,30 @@
             );
         
     
-            var circle_marker_833b2eef2a211c9bfc0e7dc6332f20d2 = L.circleMarker(
+            var circle_marker_85527adf7f01ad4e3a526f9f1152ade2 = L.circleMarker(
                 [52.0, 19.0],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#440154", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.781000000000002, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_6cacfcec2c946fbf48d13c1dadc55aab = L.popup({
+        var popup_b44cce57c2a6a0dbc12c1dfbb5074a4e = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_5d388816d910767a244a0cec7a98de87 = $(`<div id="html_5d388816d910767a244a0cec7a98de87" style="width: 100.0%; height: 100.0%;"><b>Polonia</b><br>Autoempleo joven 2025: <b>10,71 %</b><br>Tramo: más del 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>8,92 %</td></tr><tr><td>2016</td><td style='text-align:right'>9,07 %</td></tr><tr><td>2017</td><td style='text-align:right'>8,42 %</td></tr><tr><td>2018</td><td style='text-align:right'>8,90 %</td></tr><tr><td>2019</td><td style='text-align:right'>8,40 %</td></tr><tr><td>2020</td><td style='text-align:right'>9,97 %</td></tr><tr><td>2021</td><td style='text-align:right'>10,18 %</td></tr><tr><td>2022</td><td style='text-align:right'>10,69 %</td></tr><tr><td>2023</td><td style='text-align:right'>11,83 %</td></tr><tr><td>2024</td><td style='text-align:right'>11,41 %</td></tr><tr><td>2025</td><td style='text-align:right'>10,71 %</td></tr></table></div>`)[0];
-                popup_6cacfcec2c946fbf48d13c1dadc55aab.setContent(html_5d388816d910767a244a0cec7a98de87);
+                var html_9db93966751c07e47cac8fdc3cfa40d9 = $(`<div id="html_9db93966751c07e47cac8fdc3cfa40d9" style="width: 100.0%; height: 100.0%;"><b>Polonia</b><br>Autoempleo joven 2025: <b>10,71 %</b><br>Tramo: más del 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>8,92 %</td></tr><tr><td>2016</td><td style='text-align:right'>9,07 %</td></tr><tr><td>2017</td><td style='text-align:right'>8,42 %</td></tr><tr><td>2018</td><td style='text-align:right'>8,90 %</td></tr><tr><td>2019</td><td style='text-align:right'>8,40 %</td></tr><tr><td>2020</td><td style='text-align:right'>9,97 %</td></tr><tr><td>2021</td><td style='text-align:right'>10,18 %</td></tr><tr><td>2022</td><td style='text-align:right'>10,69 %</td></tr><tr><td>2023</td><td style='text-align:right'>11,83 %</td></tr><tr><td>2024</td><td style='text-align:right'>11,41 %</td></tr><tr><td>2025</td><td style='text-align:right'>10,71 %</td></tr></table></div>`)[0];
+                popup_b44cce57c2a6a0dbc12c1dfbb5074a4e.setContent(html_9db93966751c07e47cac8fdc3cfa40d9);
             
         
 
-        circle_marker_833b2eef2a211c9bfc0e7dc6332f20d2.bindPopup(popup_6cacfcec2c946fbf48d13c1dadc55aab)
+        circle_marker_85527adf7f01ad4e3a526f9f1152ade2.bindPopup(popup_b44cce57c2a6a0dbc12c1dfbb5074a4e)
         ;
 
         
     
     
-            circle_marker_833b2eef2a211c9bfc0e7dc6332f20d2.bindTooltip(
+            circle_marker_85527adf7f01ad4e3a526f9f1152ade2.bindTooltip(
                 `<div>
                      Polonia: 10,71 %
                  </div>`,
@@ -576,30 +576,30 @@
             );
         
     
-            var circle_marker_2cbe664e5b0f8e4b0271d5d4ff5fabb7 = L.circleMarker(
+            var circle_marker_60af429ed2ca47a8f146cc9d690fe92e = L.circleMarker(
                 [38.5, 23.0],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#440154", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.968000000000004, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_c7ac2cec46ae6da1d2d9e6ec9dc4da6b = L.popup({
+        var popup_569355b043de204a5f5340360e5d6f6f = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_cc07cc8b55e552159729821890fac5f6 = $(`<div id="html_cc07cc8b55e552159729821890fac5f6" style="width: 100.0%; height: 100.0%;"><b>Grecia</b><br>Autoempleo joven 2025: <b>10,88 %</b><br>Tramo: más del 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>13,65 %</td></tr><tr><td>2016</td><td style='text-align:right'>13,64 %</td></tr><tr><td>2017</td><td style='text-align:right'>13,52 %</td></tr><tr><td>2018</td><td style='text-align:right'>12,57 %</td></tr><tr><td>2019</td><td style='text-align:right'>12,78 %</td></tr><tr><td>2020</td><td style='text-align:right'>12,83 %</td></tr><tr><td>2021</td><td style='text-align:right'>11,15 %</td></tr><tr><td>2022</td><td style='text-align:right'>11,50 %</td></tr><tr><td>2023</td><td style='text-align:right'>11,17 %</td></tr><tr><td>2024</td><td style='text-align:right'>10,56 %</td></tr><tr><td>2025</td><td style='text-align:right'>10,88 %</td></tr></table></div>`)[0];
-                popup_c7ac2cec46ae6da1d2d9e6ec9dc4da6b.setContent(html_cc07cc8b55e552159729821890fac5f6);
+                var html_e03177a04cac7b61e764e7d339ab1a95 = $(`<div id="html_e03177a04cac7b61e764e7d339ab1a95" style="width: 100.0%; height: 100.0%;"><b>Grecia</b><br>Autoempleo joven 2025: <b>10,88 %</b><br>Tramo: más del 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>13,65 %</td></tr><tr><td>2016</td><td style='text-align:right'>13,64 %</td></tr><tr><td>2017</td><td style='text-align:right'>13,52 %</td></tr><tr><td>2018</td><td style='text-align:right'>12,57 %</td></tr><tr><td>2019</td><td style='text-align:right'>12,78 %</td></tr><tr><td>2020</td><td style='text-align:right'>12,83 %</td></tr><tr><td>2021</td><td style='text-align:right'>11,15 %</td></tr><tr><td>2022</td><td style='text-align:right'>11,50 %</td></tr><tr><td>2023</td><td style='text-align:right'>11,17 %</td></tr><tr><td>2024</td><td style='text-align:right'>10,56 %</td></tr><tr><td>2025</td><td style='text-align:right'>10,88 %</td></tr></table></div>`)[0];
+                popup_569355b043de204a5f5340360e5d6f6f.setContent(html_e03177a04cac7b61e764e7d339ab1a95);
             
         
 
-        circle_marker_2cbe664e5b0f8e4b0271d5d4ff5fabb7.bindPopup(popup_c7ac2cec46ae6da1d2d9e6ec9dc4da6b)
+        circle_marker_60af429ed2ca47a8f146cc9d690fe92e.bindPopup(popup_569355b043de204a5f5340360e5d6f6f)
         ;
 
         
     
     
-            circle_marker_2cbe664e5b0f8e4b0271d5d4ff5fabb7.bindTooltip(
+            circle_marker_60af429ed2ca47a8f146cc9d690fe92e.bindTooltip(
                 `<div>
                      Grecia: 10,88 %
                  </div>`,
@@ -609,30 +609,30 @@
             );
         
     
-            var circle_marker_f447667ac2de4568dd0e9d6cd869bbba = L.circleMarker(
+            var circle_marker_7b53e0a69556cb14195ce92b1fe39998 = L.circleMarker(
                 [48.7, 19.7],
                 {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#440154", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.796, "stroke": true, "weight": 2}
-            ).addTo(map_e3644e70d4391d39f2c66d9e31a8d5f4);
+            ).addTo(map_87d0b5d0dd6379e82d1f8763494c3b8b);
         
     
-        var popup_6998657f44bd22e61ec3a94a6e6520ea = L.popup({
+        var popup_70160e1d18927f3a0de8c2da7eaa0dc4 = L.popup({
   "maxWidth": 220,
 });
 
         
             
-                var html_bd2f193bae9f595ae5f0d70c9924500d = $(`<div id="html_bd2f193bae9f595ae5f0d70c9924500d" style="width: 100.0%; height: 100.0%;"><b>Eslovaquia</b><br>Autoempleo joven 2025: <b>14,36 %</b><br>Tramo: más del 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>9,69 %</td></tr><tr><td>2016</td><td style='text-align:right'>10,88 %</td></tr><tr><td>2017</td><td style='text-align:right'>10,43 %</td></tr><tr><td>2018</td><td style='text-align:right'>10,23 %</td></tr><tr><td>2019</td><td style='text-align:right'>10,64 %</td></tr><tr><td>2020</td><td style='text-align:right'>11,94 %</td></tr><tr><td>2021</td><td style='text-align:right'>13,90 %</td></tr><tr><td>2022</td><td style='text-align:right'>12,46 %</td></tr><tr><td>2023</td><td style='text-align:right'>13,84 %</td></tr><tr><td>2024</td><td style='text-align:right'>13,82 %</td></tr><tr><td>2025</td><td style='text-align:right'>14,36 %</td></tr></table></div>`)[0];
-                popup_6998657f44bd22e61ec3a94a6e6520ea.setContent(html_bd2f193bae9f595ae5f0d70c9924500d);
+                var html_99675e546f83951b430cbe4d9cbfaef7 = $(`<div id="html_99675e546f83951b430cbe4d9cbfaef7" style="width: 100.0%; height: 100.0%;"><b>Eslovaquia</b><br>Autoempleo joven 2025: <b>14,36 %</b><br>Tramo: más del 10 %<br>Fiable<br><table style='font-size:11px;margin-top:4px'><tr><td>2015</td><td style='text-align:right'>9,69 %</td></tr><tr><td>2016</td><td style='text-align:right'>10,88 %</td></tr><tr><td>2017</td><td style='text-align:right'>10,43 %</td></tr><tr><td>2018</td><td style='text-align:right'>10,23 %</td></tr><tr><td>2019</td><td style='text-align:right'>10,64 %</td></tr><tr><td>2020</td><td style='text-align:right'>11,94 %</td></tr><tr><td>2021</td><td style='text-align:right'>13,90 %</td></tr><tr><td>2022</td><td style='text-align:right'>12,46 %</td></tr><tr><td>2023</td><td style='text-align:right'>13,84 %</td></tr><tr><td>2024</td><td style='text-align:right'>13,82 %</td></tr><tr><td>2025</td><td style='text-align:right'>14,36 %</td></tr></table></div>`)[0];
+                popup_70160e1d18927f3a0de8c2da7eaa0dc4.setContent(html_99675e546f83951b430cbe4d9cbfaef7);
             
         
 
-        circle_marker_f447667ac2de4568dd0e9d6cd869bbba.bindPopup(popup_6998657f44bd22e61ec3a94a6e6520ea)
+        circle_marker_7b53e0a69556cb14195ce92b1fe39998.bindPopup(popup_70160e1d18927f3a0de8c2da7eaa0dc4)
         ;
 
         
     
     
-            circle_marker_f447667ac2de4568dd0e9d6cd869bbba.bindTooltip(
+            circle_marker_7b53e0a69556cb14195ce92b1fe39998.bindTooltip(
                 `<div>
                      Eslovaquia: 14,36 %
                  </div>`,
