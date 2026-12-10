@@ -143,7 +143,7 @@ El resto de fuentes ya está en el repositorio. Casi todas tienen su script de d
 
 ### 3. Crear las bases de MySQL
 
-Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. Los tres comandos de este paso usan `sudo mysql -u root -p`, que vale para los dos casos que nos hemos encontrado. Con el MySQL de los paquetes de Ubuntu, `root` entra por el usuario del sistema y, cuando pide la contraseña, se pulsa Intro sin escribir nada. Con el MySQL Community Server de Oracle, `root` tiene contraseña y se escribe esa. Sin `-u root -p`, el de Oracle da `ERROR 1045 Access denied`, y sin `sudo`, el de Ubuntu da `ERROR 1698`. Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
+Con MySQL arrancado (en Ubuntu, `sudo systemctl start mysql`), se crean las dos bases con el usuario `root`. Los tres comandos de este paso usan `sudo mysql -u root -p`, que vale para los dos casos que nos hemos encontrado. Con el MySQL de los paquetes de Ubuntu, `root` entra por el usuario del sistema y, cuando pide la contraseña, se pulsa Intro sin escribir nada. Con el MySQL Community Server de Oracle, `root` tiene contraseña y se escribe esa. Sin `-u root -p`, el de Oracle da `ERROR 1045 Access denied`, y sin `sudo`, el de Ubuntu da `ERROR 1698`. Con el de Oracle salen dos contraseñas seguidas: primero la de tu usuario de Linux (la de `sudo`) y después la de `root` de MySQL. En Windows no hay `sudo`, así que los tres comandos se escriben sin él (`mysql -u root -p < sql/...`). Los dos scripts empiezan con `DROP SCHEMA IF EXISTS`, así que borran lo que hubiera en `staging` y `almacen`.
 
 ```bash
 sudo mysql -u root -p < sql/crear_staging.sql
@@ -215,7 +215,7 @@ El primero escribe `tripletas/emprendimiento.ttl` con 8.368 tripletas, y el segu
 jupyter nbconvert --to notebook --execute --inplace graficos/visualizaciones.ipynb
 ```
 
-Ejecuta el cuaderno del Apartado 6 de arriba abajo. Comprueba que las tripletas y el CSV dicen lo mismo y escribe en `graficos/` la consulta y el enlace del mapa de Wikidata, el mapa de Folium, la gráfica V2 y las respuestas. En la terminal solo sale una línea con `Writing` y los bytes escritos, sin más. Eso quiere decir que ha cuadrado, porque si algo no cuadra se para con un error. El mensaje final, `Todo cuadra: K1 a K9 se cumplen.`, queda escrito dentro del cuaderno y se ve al abrirlo. Las dos capturas de los mapas se hacen a mano, porque los mapas se dibujan en el navegador.
+Ejecuta el cuaderno del Apartado 6 de arriba abajo. Comprueba que las tripletas y el CSV dicen lo mismo y escribe en `graficos/` la consulta y el enlace del mapa de Wikidata, el mapa de Folium, la gráfica V2 y las respuestas. En la terminal acaba con una línea `Writing` y los bytes escritos, sin más. Eso quiere decir que ha cuadrado, porque si algo no cuadra se para con un error. El mensaje final, `Todo cuadra: K1 a K9 se cumplen.`, queda escrito dentro del cuaderno y se ve al abrirlo. Las dos capturas de los mapas se hacen a mano, porque los mapas se dibujan en el navegador.
 
 Al abrir el cuaderno después de ejecutarlo así, Jupyter no dibuja el mapa de Folium, porque el cuaderno no está marcado como de confianza. Se marca con este comando, o se abre `graficos/v1_mapa_folium.html` en el navegador:
 
@@ -231,7 +231,7 @@ Después de este paso, `git status` enseña tres cambios más que también son e
 |---|---|
 | `graficos/v1_mapa_folium.html` | Folium pone identificadores aleatorios a cada elemento del mapa |
 | `graficos/v2_evolucion.png` | Cambian unos pocos píxeles según el ordenador |
-| `graficos/visualizaciones.ipynb` | El cuaderno apunta la versión de Python con la que se ejecutó |
+| `graficos/visualizaciones.ipynb` | Lleva dentro el mapa y la gráfica, que cambian igual, y la versión de Python con la que se ejecutó |
 
 También se puede abrir sin instalar nada con el botón **launch binder** de arriba. [Binder](https://mybinder.org) es un servicio gratuito que copia el repositorio, instala las librerías de `requirements.txt` y abre el cuaderno en el navegador, listo para ejecutar. Es lo que propone el Tema 9 para que otros puedan repetir un cuaderno. La primera vez tarda unos minutos en prepararse, y solo funciona con el repositorio público.
 
