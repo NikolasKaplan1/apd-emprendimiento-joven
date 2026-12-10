@@ -7,23 +7,11 @@
 
 Todo el proceso está en Pentaho Data Integration y se reparte en cuatro bloques de limpieza, uno por fuente (\cp{f1_limpiar_*}), una unificación (\cp{f2_unificar}) y dos cargas (\cp{f3_cargar_staging} y \cp{f4_cargar_almacen}). Con unos criterios comunes, cada bloque deja su CSV en \cp{datos/limpios/} con las mismas 11 columnas en formato largo, y así la integración que vimos en el Tema 5 se reduce a apilar y pivotar. Cada paso, con sus filas y capturas, está en \repo{pentaho/EVIDENCIAS.md}.
 
-En la preparación solo usamos Python en tres casos, porque Pentaho no los cubre. El GEM por persona viene en \cp{.sav} de SPSS, que Pentaho no lee, y \repo{scripts/descargar_gem_aps.py} baja el fichero mundial y lo pasa a CSV sin tocar ningún valor. Los gráficos de caja (\repo{scripts/grafico_caja.py}) y los algoritmos de atípicos con varias variables tampoco existen en Pentaho (apartado~\ref{sec:a4-atipicos}). Los demás scripts no cambian los datos. \repo{scripts/validar_ktr.py} y \repo{scripts/explicar_tea.py} comprueban resultados, y las tripletas del apartado~\ref{sec:a5} se generan con rdflib.
+Solo usamos Python en tres casos que Pentaho no cubre: pasar a CSV el \cp{.sav} de SPSS del GEM sin tocar ningún valor (\repo{scripts/descargar_gem_aps.py}), los gráficos de caja (\repo{scripts/grafico_caja.py}) y los atípicos con varias variables. Los demás scripts solo comprueban resultados (\repo{scripts/validar_ktr.py} y \repo{scripts/explicar_tea.py}) o generan las tripletas del apartado~\ref{sec:a5}.
 
 \subsection{Extraer, fusionar y seleccionar}
 
-\begin{table}[H]
-\centering\small
-\caption{Tarea 1 del enunciado y dónde se hace.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} L}
-\toprule
-\tit{Lo que pide} & \tit{Cómo lo hacemos} \\
-\midrule
-Conectar con ficheros, una BD y un servicio web & Los \cp{f1_} y \cp{f2} leen CSV con \emph{CSV file input}. \cp{f4_cargar_almacen} lee la base \cp{staging} con \emph{Table input}. El job consulta Wikidata por SPARQL con la entrada \emph{HTTP} \\
-Fusionar fuentes & Con \emph{Stream lookup}, \cp{yth_empl_040} con \cp{lfsa_egaps} en autoempleo y el GEM con Wikidata en territorio. \cp{f2} junta los cuatro bloques (6.177 filas) y con \emph{Row denormaliser} los pasa a 1.089 filas, una por celda del hecho \\
-\fila Seleccionar, filtrar y ordenar & \emph{Select values}, \emph{Filter rows} y \emph{Sort rows} en todos los bloques, por ejemplo para quedarnos con nuestros 10 países y los años 2015 a 2025 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Leemos ficheros CSV con \emph{CSV file input}, una base de datos con \emph{Table input} (\cp{f4_cargar_almacen} lee \cp{staging}) y un servicio web, Wikidata, con la entrada \emph{HTTP} del job. Fusionamos con \emph{Stream lookup} (\cp{yth_empl_040} con \cp{lfsa_egaps}, y el GEM con Wikidata), y \cp{f2} junta los cuatro bloques (6.177 filas) y con \emph{Row denormaliser} los pasa a 1.089, una por celda del hecho. \emph{Select values}, \emph{Filter rows} y \emph{Sort rows} seleccionan, filtran y ordenan en todos los bloques, por ejemplo para quedarnos con nuestros 10 países y los años 2015 a 2025.
 
 \subsection{Las tareas obligatorias de limpieza}
 
@@ -47,66 +35,42 @@ T7 Validar & Rangos (porcentajes entre 0 y 100, latitudes), dominios (cada país
 \end{tabularx}
 \end{table}
 
-\begin{decision}{Comparar la TEA que calculamos con la que publica el GEM}
-Es la validación que cruza las dos fuentes del GEM. Con un margen de una décima, que es la precisión con la que publica el GEM, cuadran 67 de 75 país-año y España cuadra los 8 años. No movimos el margen para que cuadraran todas, porque una validación que nunca falla no valida nada. Al analizar las 8 vimos que el GEM también cuenta a las personas que no dicen su edad, y con su regla cuadran 74 de 75. Mantenemos la nuestra, porque sin la edad no sabemos si esa persona tiene de 18 a 64 años y debe entrar en \cp{todos}. Alemania 2019 queda como dato sin explicación y no se toca.
-\end{decision}
-
 \subsection{Valores atípicos}\label{sec:a4-atipicos}
 
-Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72 (figura~\ref{fig:caja}). Los gráficos de caja y de líneas de las demás medidas están en \repo{pentaho/evidencias/}.
+Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72. Los gráficos de caja y de líneas de cada medida están en \repo{pentaho/evidencias/}.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.78\linewidth]{bloque-1_tea_calculada_caja.png}
-\caption{TEA calculada de los jóvenes por país, de 2015 a 2022. Ninguna caja llega a los límites en rojo, así que con una sola variable no hay atípicos.}\label{fig:caja}
-\end{figure}
 
-Pero un país puede ser normal en cada medida y raro en la combinación. Por eso, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos. Las de uno se explican en la tabla, pero no las tratamos como atípicos firmes.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{atipicos/atipicos_dispersion_consenso.png}
-\caption{Atípicos con varias variables, jóvenes de 2015 a 2022. Polonia 2022, con una TEA baja y la mayor pobreza de los autónomos, lo marcan los tres métodos. Lo que marca cada método por separado está en \protect\repo{pentaho/evidencias/atipicos/}.}\label{fig:consenso}
-\end{figure}
+Pero un país puede ser normal en cada medida y raro en la combinación, así que, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos. Las de uno se explican en la tabla, pero no las tratamos como atípicos firmes.
 
-\begin{table}[H]
+\begin{table}[!tb]
 \centering\small
-\caption{Atípicos con varias variables. Ningún dato se borra. Detalle en \protect\repo{pentaho/evidencias/atipicos.md}.}
+\caption{Atípicos con varias variables. Ningún dato se borra. Gráficos y detalle en \protect\repo{pentaho/evidencias/atipicos.md}.}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.8cm} L L}
 \toprule
 \tit{Atípico} & \tit{Tipo del Tema 6} & \tit{Análisis} & \tit{Decisión} \\
 \midrule
-Polonia 2022 (3 métodos) & Extraordinario sin explicación & La pobreza de los autónomos jóvenes sube de 26,0 a 40,9 y Eurostat la da como fiable. Su TEA sale de 1.579 encuestados, así que tampoco es ruido de la muestra & Se mantiene y las conclusiones se comprueban con y sin él \\
-\fila Eslovaquia 2020 (2), 2016, 2017 y 2019 (1) & Grupo con un patrón distinto & Serie que sube y baja mucho, con muestras de 284 a 418 personas & Se analiza como grupo, avisando de la muestra \\
-Polonia 2016 (2) y 2015 (1) & Extraordinario sin explicación & Unos 330 encuestados, frente a más de 1.100 desde 2017 & Se mantiene y se avisa de la muestra pequeña \\
-\fila Alemania 2015 (1, solo LOF) & Error de la fuente & Eurostat marca su pobreza como poco fiable y casi duplica la del año siguiente & Ya lleva \cp{fiable = no} y no se usa para concluir \\
-Grecia 2020 (1) & Acontecimiento real & Pico de un solo año que vuelve a su nivel en 2021 & Se mantiene \\
+Polonia 2022 (3 métodos) & Extraordinario sin explicación & La pobreza de los autónomos jóvenes sube de 26,0 a 40,9, Eurostat la da como fiable y su TEA sale de 1.579 encuestados & Se mantiene y las conclusiones se comprueban con y sin él \\
+\fila Eslovaquia 2020 y Polonia 2016 (2 métodos) & Grupo con un patrón distinto y extraordinario & Series que suben y bajan mucho, con muestras de 284 a 418 personas en Eslovaquia y unas 330 en Polonia 2016 & Se mantienen avisando de la muestra pequeña \\
+Eslovaquia 2016, 2017 y 2019, Polonia 2015, Alemania 2015 y Grecia 2020 (1 método) & No firmes & Muestras pequeñas, un dato que Eurostat ya marca como poco fiable (Alemania) y un pico de un año que vuelve a su nivel (Grecia, acontecimiento real) & Se mantienen. Alemania 2015 lleva \cp{fiable = no} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Flujo de trabajo}
 
-El job \repo{pentaho/cargar_todo.kjb} rehace todo, desde la consulta a Wikidata hasta el almacén lleno, con el inicio, el \emph{Set variables} y el fin que vimos en el Tema 7. La figura~\ref{fig:job} lo enseña con sus decisiones.
+El job \repo{pentaho/cargar_todo.kjb} rehace todo, desde la consulta a Wikidata hasta el almacén lleno, con el inicio, el \emph{Set variables} y el fin que vimos en el Tema 7 (figura~\ref{fig:job}).
 
-\begin{figure}[H]
-\begin{minipage}[c]{0.36\linewidth}
+\begin{figure}[!tb]
+\begin{minipage}[c]{0.26\linewidth}
 \centering
 \captura[\linewidth]{../pentaho/evidencias/job/job_03_lienzo_con_wikidata_y_staging.png}
 \caption{El job en Spoon. La flecha roja solo se sigue si falla Wikidata.}\label{fig:job}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.6\linewidth}
+\begin{minipage}[c]{0.7\linewidth}
 \sffamily\small
-\begin{itemize}[leftmargin=1em]
-\item La ruta del proyecto se guarda una vez en una variable, así que el job funciona en el ordenador de cualquiera del grupo.
-\item El bloque del territorio va el primero, porque el GEM por persona valida sus países contra \cp{territorio.csv}.
-\item Las flechas solo siguen si el paso va bien. Si una transformación falla, el job se para y no unifica datos a medias.
-\item Wikidata se baja a una carpeta intermedia. Solo si la consulta va bien se copia a \cp{datos/originales/wikidata/}. Si falla, el job lo avisa en el log y sigue con la copia que ya había.
-\item Antes de cargar se vacía el almacén, primero el hecho y luego las dimensiones, al revés que las claves foráneas. Sin esto, la segunda ejecución falla con clave duplicada.
-\end{itemize}
+La ruta del proyecto va en una variable, así que el job funciona en el ordenador de cualquiera. El territorio va primero, porque el GEM valida sus países contra \cp{territorio.csv}, y si un paso falla el job se para y no unifica datos a medias. Wikidata se baja a una carpeta intermedia y solo se copia a \cp{datos/originales/wikidata/} si la consulta va bien; si falla, el job sigue con la copia que había. Antes de cargar se vacía el almacén, el hecho primero y luego las dimensiones, para que una segunda ejecución no falle con clave duplicada.
 \end{minipage}
 \end{figure}
 
-Lo lanzamos dos veces seguidas con \cp{kitchen.sh}. Las dos terminan bien, el hecho tiene sus 1.089 filas y los CSV de \cp{datos/} salen idénticos a los del repositorio, así que el proceso es reproducible y no duplica nada.
-
-\textbf{Métricas de calidad.} Son las que anunciamos en el apartado~1, medidas sobre \cp{emprendimiento.csv}. \textbf{Completitud}: en el perfil joven (363 filas) hay tasa de autoempleo en el 98,6\,\%, pobreza de los autónomos en el 74,1\,\% y TEA calculada en el 62,0\,\%, porque el GEM por persona solo cubre los países y años de su encuesta. Los huecos se quedan vacíos (T2). \textbf{Validez}: las reglas de T7 dejan 0 filas fuera de rango en los cuatro bloques. \textbf{Consistencia}: la TEA calculada cuadra con la publicada en 67 de 75 país-año. \cp{validar_ktr.py} da «TODO CUADRA» en los 183 pasos de los cinco \cp{.ktr} del job que limpian y unifican. Comprueba que ninguno da errores y que los 18 que leen un fichero leen todas sus filas. \textbf{Fiabilidad}: por la bandera \cp{u} de Eurostat llevan \cp{fiable = no} 111 de los 632 valores de pobreza de autónomos y 81 de los 1.069 de autónomos. También llevan la marca 3 valores de ocupados (Luxemburgo, mujeres adultas, de 2023 a 2025), y las demás marcas están en celdas vacías. \textbf{Reproducibilidad}: las dos ejecuciones idénticas de arriba.
+\textbf{Métricas de calidad}, las que anunciamos en el apartado~1, medidas sobre \cp{emprendimiento.csv}. \textbf{Completitud}: en el perfil joven (363 filas) hay tasa de autoempleo en el 98,6\,\%, pobreza de los autónomos en el 74,1\,\% y TEA calculada en el 62,0\,\%, porque el GEM por persona no cubre todos los países y años. \textbf{Validez}: 0 filas fuera de rango en los cuatro bloques. \textbf{Consistencia}: la TEA calculada cuadra con la publicada en 67 de 75 país-año, y \cp{validar_ktr.py} da «TODO CUADRA» en los 183 pasos de los cinco \cp{.ktr} que limpian y unifican. \textbf{Fiabilidad}: llevan \cp{fiable = no} 111 de los 632 valores de pobreza de autónomos y 81 de los 1.069 de autónomos. \textbf{Reproducibilidad}: lanzado dos veces seguidas con \cp{kitchen.sh}, el hecho tiene sus 1.089 filas y los CSV salen idénticos a los del repositorio.
