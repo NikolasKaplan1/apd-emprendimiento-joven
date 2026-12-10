@@ -11,7 +11,7 @@ Partimos de lo que ya está integrado en el apartado~\ref{sec:a4} (\cp{emprendim
 
 Para cada clase y propiedad comprobamos en schema.org que existe y que su dominio admite la clase donde la usamos. El modelo completo, con el mapeo columna a columna, está en la guía \repo{docs/guia_a5_03-12.pdf}.
 
-\begin{figure}[H]
+\begin{figure}[!tb]
 \centering
 \colorlet{diagborde}{acento}\colorlet{diagfondo}{acento!7}\colorlet{diagtitulo}{acento}\colorlet{diagflecha}{acento!45!gris}%
 \newcommand{\anchodiagrama}{0.62\linewidth}%
@@ -19,33 +19,21 @@ Para cada clase y propiedad comprobamos en schema.org que existe y que su domini
 \caption{Modelo de clases y propiedades de schema.org.}\label{fig:modelo-tripletas}
 \end{figure}
 
-La observación es el centro. Cada una dice qué variable mide, de qué país es, de qué año y cuánto vale, y si toca, de qué sexo es y si es poco fiable. La variable se define una sola vez, con su fuente y su fórmula en español e inglés. Cada país lleva su código ISO (y \cp{EL}, el de Eurostat, en Grecia). La marca de poco fiable es un solo recurso que comparten las 157 observaciones dudosas, y así no se pierde lo que dice Eurostat. El \cp{Dataset} lo añadimos porque, al revisar el borrador, el profesor Gustavo nos pidió relacionar la observación con más tipos de cosas, como personas u organizaciones. Es el envoltorio del conjunto, con título, licencia y años. Lo crean cuatro \cp{Person} de la UA, lo publica la UA y sus fuentes son Eurostat y el GEM, las tres como \cp{Organization}. Llega a las observaciones a través de sus variables y sus países, porque \cp{isPartOf} solo vale para obras y una observación no lo es.
+La observación es el centro. Cada una dice qué variable mide, de qué país es, de qué año y cuánto vale, y si toca, de qué sexo es y si es poco fiable. La variable se define una sola vez, con su fuente y su fórmula en español e inglés. Cada país lleva su código ISO (y \cp{EL}, el de Eurostat, en Grecia). La marca de poco fiable es un solo recurso que comparten las 157 observaciones dudosas, y así no se pierde lo que dice Eurostat. El \cp{Dataset}, que nos pidió el profesor Gustavo para relacionar la observación con personas y organizaciones, envuelve el conjunto: lo crean cuatro \cp{Person}, lo publica la UA y sus fuentes son Eurostat y el GEM (\cp{Organization}). Llega a las observaciones por sus variables y países, porque \cp{isPartOf} solo vale para obras.
 
 El sexo va en \cp{measurementQualifier} con \cp{schema:Male} y \cp{schema:Female}, porque \cp{gender} solo admite \cp{Person} y \cp{SportsTeam}. Las 83 observaciones de la UE-27 apuntan a \cp{wd:Q458}, porque la UE no es un país y así no hace falta otra clase. Como los datos no traen URIs, acuñamos una base con la dirección del repositorio seguida de \cp{/id/}, como vimos en el Tema 8. Esas URIs identifican, pero no abren ninguna página.
 
-Así queda una observación en Turtle. Los prefijos \cp{obs:}, \cp{var:} y \cp{pais:} abrevian la base seguida de \cp{observacion/}, \cp{variable/} y \cp{pais/}.
-
-\begin{lstlisting}
-obs:ES-2022-mujer-joven-tasa_autoempleo a schema:Observation ;
-    schema:variableMeasured var:tasa_autoempleo ;
-    schema:observationAbout pais:ES ;
-    schema:observationDate "2022"^^xsd:gYear ;
-    schema:measurementQualifier schema:Female ;
-    schema:value 4.77 ;
-    schema:unitText "%" .
-\end{lstlisting}
-
 \subsection{Implementación y enriquecimiento}
 
-Generamos las tripletas con Python y \cp{rdflib}. Así se repiten con un comando. \repo{scripts/generar_tripletas.py} crea primero los países, las variables y la marca. Después, un bucle crea una observación por cada celda con valor, y al final se describe el conjunto. El resultado es \repo{tripletas/emprendimiento.ttl}. Para entender bien el apartado, cada uno lo programamos por separado con la misma comprobación. Después comparamos las cuatro soluciones y nos quedamos con la que ya cumplía el modelo entero.
+\repo{scripts/generar_tripletas.py}, con Python y \cp{rdflib}, crea los países, las variables y la marca, después una observación por cada celda con valor y al final el conjunto, en \repo{tripletas/emprendimiento.ttl}. Cada uno lo programó por separado con la misma comprobación, y nos quedamos con la solución que cumplía el modelo entero.
 
 El enriquecimiento llega por dos caminos. Cada país lleva su \cp{owl:sameAs} a Wikidata con el identificador que añadimos en la limpieza, y la UE-27 apunta directamente a \cp{wd:Q458}. Además usamos vocabularios controlados, los códigos ISO de los países y \cp{schema:Male} y \cp{schema:Female} para el sexo. Gracias al \cp{owl:sameAs}, el mapa de las visualizaciones puede sacar las coordenadas directamente de Wikidata.
 
 \subsection{Comprobación de las tripletas}
 
-Las cifras que tenían que salir las fijamos antes de programar, contándolas en el CSV. Después las comprobamos con consultas SPARQL, como en el cuaderno del Tema 8, en \repo{scripts/comprobar_tripletas.py}, y congelamos el programa antes de comparar las cuatro soluciones. Una primera versión solo contaba, y aprobaba \cp{.ttl} con errores, como Países Bajos enlazado con un identificador de Wikidata equivocado. Por eso las comprobaciones más importantes comparan cada dato con los CSV y no con un número.
+\repo{scripts/comprobar_tripletas.py} comprueba con SPARQL, como en el Tema 8, las cifras que fijamos antes en el CSV. Una primera versión solo contaba y aprobaba errores, como Países Bajos con un identificador de Wikidata equivocado, así que las más importantes comparan cada dato con los CSV.
 
-\begin{table}[H]
+\begin{table}[!tb]
 \centering\small
 \caption{Las comprobaciones de \protect\cp{comprobar_tripletas.py}. El \protect\cp{.ttl} las pasa todas, y la C12 solo da el total. La C16 entró al añadir el conjunto.}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm} L}
@@ -61,6 +49,3 @@ Conjunto (C16) & Mide las 4 variables, cubre los 11 lugares, lo hacen 4 personas
 \end{tabularx}
 \end{table}
 
-\begin{nota}{Limitaciones}
-La TEA calculada llega con seis decimales (7,663779) y las demás medidas, con uno o dos. Es el valor exacto de nuestro cálculo, y lo dejamos porque cada tripleta tiene que llevar lo mismo que el CSV.
-\end{nota}

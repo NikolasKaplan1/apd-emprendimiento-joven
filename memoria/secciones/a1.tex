@@ -6,9 +6,9 @@
 
 \subsection{Temática y problema}
 
-Elegimos el \textbf{emprendimiento y el empleo joven}, dentro de economía y sociedad. Nos toca de cerca, y hay muchas fuentes abiertas que lo miran desde ángulos distintos, lo que obliga a integrarlas. El problema es este. \textbf{¿Cómo es emprender joven en España frente a otros países de la UE, qué riesgos tiene y para quién?} Los datos existen, pero repartidos entre organismos, formatos y tramos de edad distintos, así que un joven decide por intuición.
+Elegimos el \textbf{emprendimiento y el empleo joven}, dentro de economía y sociedad, porque nos toca de cerca y sus fuentes abiertas lo miran desde ángulos distintos, lo que obliga a integrarlas. El problema: \textbf{¿cómo es emprender joven en España frente a otros países de la UE, qué riesgos tiene y para quién?} Los datos existen, pero repartidos entre organismos, formatos y tramos de edad, así que un joven decide por intuición. La versión larga de este apartado está en \repo{memoria/apartado-1.md}.
 
-Como vimos en el Tema 4 al definir un proyecto centrado en los datos, un problema está bien acotado cuando se puede formular como preguntas que se responden con datos. Por eso lo bajamos a cuatro. \textbf{Joven} es siempre de 20 a 29 años, el único tramo que comparten el GEM y Eurostat (Wikidata no tiene edades).
+Como vimos en el Tema 4, un problema está bien acotado cuando se formula como preguntas que se responden con datos, y lo bajamos a cuatro. \textbf{Joven} es siempre de 20 a 29 años, el único tramo que comparten el GEM y Eurostat.
 
 \begin{table}[!htb]
 \centering\small
@@ -36,17 +36,17 @@ Las que dejamos fuera (P2 y P6 a P8) y por qué están en el apartado~\ref{sec:a
 \toprule
 \tit{W} & \tit{Respuesta} \\
 \midrule
-Who & Jóvenes de 20 a 29 años que dudan entre emprender o trabajar por cuenta ajena, los servicios universitarios que los orientan, las administraciones que diseñan las ayudas y quien reutiliza los datos \\
-What & Falta información \textbf{integrada y comparable}. Los datos están dispersos, con granularidad distinta (persona o país), tramos de edad y años distintos. Debajo hay una pregunta de desigualdad, si emprender joven en España es más arriesgado que fuera y si lo es más para las mujeres \\
-Where & España frente a Alemania, Croacia, Eslovaquia, Eslovenia, Grecia, Luxemburgo, Países Bajos, Polonia y Suecia, los países de la UE con la encuesta del GEM por persona de 2015 a 2022, y la UE-27 cuando Eurostat la publica. De 2015 a 2025, con la COVID en medio y un paro juvenil español de los más altos de la UE \\
-Why & El joven decide con datos de su edad y su sexo. Universidades y administraciones ven dónde está España y a qué perfiles orientar las ayudas. La sociedad gana datos abiertos, limpios y enlazados que hoy no existen juntos \\
+Who & Jóvenes de 20 a 29 años que dudan entre emprender o trabajar por cuenta ajena, quien los orienta, quien diseña las ayudas y quien reutiliza los datos \\
+What & Falta información \textbf{integrada y comparable}: datos dispersos, por persona o por país, con tramos de edad y años distintos. Debajo hay una pregunta de desigualdad, si emprender joven es más arriesgado en España y para las mujeres \\
+Where & España frente a Alemania, Croacia, Eslovaquia, Eslovenia, Grecia, Luxemburgo, Países Bajos, Polonia y Suecia (los de la UE con el GEM por persona de 2015 a 2022) y la UE-27 cuando Eurostat la publica. De 2015 a 2025, con la COVID en medio \\
+Why & El joven decide con datos de su edad y su sexo, las administraciones ven a qué perfiles orientar las ayudas y quedan datos abiertos, limpios y enlazados que hoy no existen juntos \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Objetivos, casos de uso y métricas}
 
-El \textbf{objetivo general} es medir cuánto emprenden los jóvenes en España frente a otros países de la UE entre 2015 y 2025, qué riesgo de pobreza tiene ser autónomo y cómo cambia según el sexo, integrando fuentes abiertas en un almacén de datos. Cada objetivo específico tiene un caso de uso que lo justifica y una métrica que dice si se ha cumplido.
+El \textbf{objetivo general} es medir cuánto emprenden los jóvenes en España frente a otros países de la UE entre 2015 y 2025, qué riesgo de pobreza tiene ser autónomo y cómo cambia según el sexo, integrando fuentes abiertas en un almacén de datos.
 
 \begin{table}[!htb]
 \centering\small
@@ -55,7 +55,7 @@ El \textbf{objetivo general} es medir cuánto emprenden los jóvenes en España 
 \toprule
 \tit{\#} & \tit{Objetivo} & \tit{Caso de uso (quién, qué y para qué)} & \tit{Métrica y cuándo se cumple} \\
 \midrule
-O1 & Integrar GEM, Eurostat y Wikidata en MySQL con un proceso repetible & Un investigador consulta los datos ya limpios para reutilizarlos sin repetir la limpieza & Fuentes cargadas con un único job. Se cumple si entran todas con un clic \\
+O1 & Integrar GEM, Eurostat y Wikidata en MySQL con un proceso repetible & Un investigador consulta los datos ya limpios para reutilizarlos sin repetir la limpieza & Se cumple si un único job carga todas las fuentes \\
 O2 & Comparar cuánto se emprende en España con los otros 9 países (P1) & Un orientador universitario explica a sus estudiantes en qué contexto emprenderían & Puesto de España por TEA y diferencia en puntos con cada país, en cada año \\
 O3 & Cuantificar el riesgo de pobreza de autónomos frente a asalariados jóvenes (P3) & Un joven ve qué riesgo asume si se hace autónomo & Brecha de pobreza (autónomos − asalariados de 20-29) en España y la UE-27 \\
 O4 & Medir el peso del autoempleo joven por país (P4) & Una administración ve en un mapa si España necesita más ayudas & Tasa de autoempleo joven (autónomos ÷ ocupados × 100) en los 10 países y la UE-27 \\
@@ -65,7 +65,7 @@ O6 & Visualizar las respuestas y publicar datos como tripletas & Todos los anter
 \end{tabularx}
 \end{table}
 
-Estas métricas dicen si respondemos a las preguntas. Las \textbf{métricas de los datos} (completitud, validez, consistencia, fiabilidad y reproducibilidad) dicen si podemos fiarnos de la respuesta, y las medimos en el apartado~\ref{sec:a4}.
+Las \textbf{métricas de los datos} (completitud, validez, consistencia, fiabilidad y reproducibilidad) dicen si podemos fiarnos de la respuesta, y las medimos en el apartado~\ref{sec:a4}.
 
 \subsection{Consenso con el profesorado}
 

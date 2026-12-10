@@ -1,3 +1,41 @@
-% Pendiente
+% =====================================================================
+% Apartado 6 · Visualizaciones
+% Fuente: graficos/visualizaciones.ipynb, graficos/respuestas.md,
+% docs/guia_a6_07-12.pdf y DECISIONES.md (07/12 a 10/12)
+% =====================================================================
 \section{Visualizaciones}\label{sec:a6}
-\textcolor{aviso}{\bfseries Pendiente.}
+
+Las dos visualizaciones salen de las tripletas del apartado~\ref{sec:a5}, como nos pidió el profesor Gustavo, y no del CSV. Están en el cuaderno \repo{graficos/visualizaciones.ipynb}. Cada uno hizo su propuesta con las nueve comprobaciones de \repo{docs/guia_a6_07-12.pdf}, las cuatro dieron las mismas cifras y el cuaderno junta lo mejor de cada una.
+
+Una consulta SPARQL con \cp{rdflib} saca las 1.215 observaciones del \cp{.ttl}, y el cuaderno las compara una a una con \cp{emprendimiento.csv} antes de dibujar: si sobra, falta o cambia alguna, se para. Cada TEA lleva su margen de error al 95\,\%, $\pm 1{,}96\sqrt{p(1-p)/n}$, con los encuestados del CSV (con los pesos del GEM, el margen real es algo mayor). Para elegir los gráficos seguimos el Tema 9: primero la pregunta y después el gráfico, un mapa para comparar países en un año (P4) y líneas para la evolución (P1, P3 y P5). Evitamos los cuatro problemas que vimos en clase: España sobre una banda gris con el resto en vez de diez líneas, colores que se distinguen con daltonismo junto con tipos de línea y marcadores, un panel por pregunta, y ejes desde 0, con hueco en los años sin dato y lo poco fiable dibujado distinto, sin esconderlo.
+
+\subsection{V1. Mapa del autoempleo joven (P4)}
+
+Es la tasa de 2025, el único año con los diez países y la UE-27, en tres tramos redondos. Lo hicimos de las dos formas que vimos en clase. En Wikidata partimos de la consulta del mapa de GLAM Labs y le pasamos nuestros países y tasas con \cp{VALUES}~\cite{wikidata}, que genera el cuaderno desde las tripletas, y fijamos los colores con \cp{?rgb}, porque los de Wikidata (verde y rojo) se confunden con el daltonismo. Con Folium~\cite{folium}, el tamaño del círculo también crece con la tasa y un borde discontinuo marca Luxemburgo, cuyo dato Eurostat marca como poco fiable. La consulta, el enlace que abre el mapa y el mapa interactivo están en \repo{graficos/}.
+
+\begin{figure}[!b]
+\centering
+\begin{subfigure}{0.42\linewidth}\centering\captura[\linewidth]{../graficos/v1_mapa_wikidata.png}\caption{Wikidata.}\end{subfigure}\hspace{1em}
+\begin{subfigure}{0.42\linewidth}\centering\captura[\linewidth]{../graficos/v1_mapa_folium.png}\caption{Folium.}\end{subfigure}
+\caption{V1. Jóvenes de 20 a 29 años que trabajan por su cuenta, en \% de los ocupados, en 2025. Fuente: Eurostat.}\label{fig:v1}
+\end{figure}
+
+\textbf{Respuesta a P4.} En 2025, el autoempleo joven va del 2,7\,\% de Alemania al 14,4\,\% de Eslovaquia. España, con un 5,6\,\%, está en el tramo del medio, algo por debajo de la UE-27 (6,5\,\%). Donde más hay es en Eslovaquia, Grecia y Polonia, por encima del 10\,\%.
+
+\subsection{V2. Riesgo de pobreza y emprendimiento en el tiempo (P3, P1 y P5)}
+
+Arriba, el riesgo de pobreza de los jóvenes autónomos y asalariados de España y la UE-27, de 2015 a 2025. Abajo, la TEA joven de España con su margen frente al resto de países, con el puesto de España cada año, y la de hombres y mujeres, con $\neq$ cuando las barras no se tocan. Los dos paneles de abajo comparten escala, porque son la misma medida. La TEA acaba en 2022, el último año de la encuesta del GEM por persona.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.74\linewidth]{v2_evolucion.png}
+\caption{V2. Una pregunta en cada panel, con los mismos colores y ejes desde 0.}\label{fig:v2}
+\end{figure}
+
+\textbf{Respuesta a P3.} Un joven autónomo tiene más riesgo de pobreza que uno asalariado todos los años, en España y en la UE-27. En España, en 2024, es un 22,7\,\% frente a un 8,3\,\%, casi el triple. En 2025 cae al 10,4\,\%, pero en el fichero original de Eurostat el tramo de 20 a 24 años que va dentro está marcado como poco fiable, así que lo dejamos con una nota y no sacamos conclusiones de ese año.
+
+\textbf{Respuesta a P1.} En España se emprende menos que en casi todos los países que comparamos. De 2015 a 2022, su TEA joven está cada año entre las tres más bajas, y en 2022, contando el margen, está claramente por debajo de 6 de los otros 8 países.
+
+\textbf{Respuesta a P5.} Solo en 3 de los 8 años la diferencia es clara: más los hombres en 2016 y más las mujeres en 2021 y 2022. Los demás años las barras se solapan, así que no podemos decir que un sexo emprenda más que el otro.
+
+Las frases las calcula el cuaderno y las guarda en \repo{graficos/respuestas.md}, así que si cambia un dato cambia también la respuesta.
