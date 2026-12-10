@@ -1,6 +1,7 @@
 # Sistema
 .DS_Store
 __pycache__/
+.ipynb_checkpoints/
 *.bak
 
 # Entorno virtual de Python (rdflib para el A5)
