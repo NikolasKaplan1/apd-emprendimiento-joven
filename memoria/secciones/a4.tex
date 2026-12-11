@@ -41,9 +41,11 @@ Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por e
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[height=2.8cm]{bloque-1_tea_calculada_caja.png}\hfill
-\includegraphics[height=2.8cm]{atipicos/atipicos_dispersion_consenso.png}
-\caption{Atípicos de los jóvenes. Izquierda: ninguna caja llega a los límites en rojo. Derecha: Polonia 2022 la marcan los tres métodos.}\label{fig:atipicos}
+\includegraphics[height=4.2cm]{bloque-1_tea_calculada_caja.png}
+
+\medskip
+\includegraphics[height=4.2cm]{atipicos/atipicos_dispersion_consenso.png}
+\caption{Atípicos de los jóvenes. Arriba: ninguna caja llega a los límites en rojo. Abajo: Polonia 2022 la marcan los tres métodos.}\label{fig:atipicos}
 \end{figure}
 
 Pero un país puede ser normal en cada medida y raro en la combinación, así que, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos. Las de uno se explican en la tabla, pero no las tratamos como atípicos firmes.

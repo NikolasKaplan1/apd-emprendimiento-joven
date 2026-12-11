@@ -20,7 +20,7 @@ Los sacamos de las preguntas y del Tema 4, que pide fuentes fiables, datos repre
 \tit{Requisito} & \tit{Cómo lo cumplimos} \\
 \midrule
 Tramo joven común & 20-29 en el GEM y en Eurostat, las dos fuentes con edades. En \cp{ilc_iw01} los autónomos de 20-24 están vacíos en 59 de 121 filas, y los de 20-29 solo en 11 \\
-Muestra representativa & La TEA se pondera con el peso de cada encuestado, y la de España redondeada da la que publica el GEM (6,2 en 2019 y 6,0 en 2022). Guardamos los \cp{encuestados} de cada grupo (de 104 a 2.849 jóvenes de un sexo por país y año), porque con pocos la TEA se mueve mucho \\
+Muestra representativa & La TEA se pondera con el peso de cada encuestado, y la de España se acerca a la que publica el GEM (6,1 frente a 6,2 en 2019, y 6,0 en 2022). Guardamos los \cp{encuestados} de cada grupo (de 104 a 2.849 jóvenes de un sexo por país y año), porque con pocos la TEA se mueve mucho \\
 Calidad marcada en origen & Guardamos la bandera de Eurostat (\cp{u} poco fiable, \cp{b} ruptura de serie) en las columnas \cp{_fiable} y \cp{nota}, sin borrar el valor \\
 Licencia y privacidad & Eurostat es CC BY 4.0 y Wikidata CC0. El GEM no publica licencia y lo citamos como fuente. El GEM por persona es anónimo y el resto son agregados por país, así que no hay datos personales (RGPD) \\
 \bottomrule
@@ -38,8 +38,8 @@ Del 30/10 al 06/11 exploramos nueve fuentes, Wikidata incluida, con los \cp{.ktr
 \toprule
 \tit{Fuente} & \tit{Decisión} & \tit{Por qué} \\
 \midrule
-GEM, encuesta a adultos & \textcolor{acento}{\bfseries Versión 1} & TEA por persona hasta 2022 (P1 y P5) y por país hasta 2025, para comprobarla \\
-Eurostat & \textcolor{acento}{\bfseries Versión 1} & Autónomos, ocupados y pobreza con tramo joven y sexo, hasta 2025 (P3 a P5) \\
+GEM, encuesta a adultos & \textcolor{acento}{\bfseries Versión 1} & TEA por persona~\cite{gem-aps} hasta 2022 (P1 y P5) y por país~\cite{gem-pais} hasta 2025, para comprobarla \\
+Eurostat & \textcolor{acento}{\bfseries Versión 1} & Autónomos, ocupados y pobreza con tramo joven y sexo, hasta 2025 (P3 a P5)~\cite{eurostat-iw01,eurostat-yth,eurostat-egaps} \\
 Wikidata & \textcolor{acento}{\bfseries Versión 1} & Códigos para cruzar fuentes y datos para enriquecer \\
 GEM, encuesta a expertos & Más adelante & Sirve para P8 (financiación), pero falta confirmar la escala de las notas \\
 INE, Ministerio de Trabajo y Seguridad Social & Más adelante & Solo traen España, así que no se comparan con otros países \\
