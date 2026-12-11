@@ -37,16 +37,23 @@ T7 Validar & Rangos (porcentajes entre 0 y 100, latitudes), dominios (cada país
 
 \subsection{Valores atípicos}\label{sec:a4-atipicos}
 
-Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72. Los gráficos de caja y de líneas de cada medida están en \repo{pentaho/evidencias/}.
+Con una sola variable no sale ningún atípico. En la TEA de los jóvenes, por ejemplo, los límites son −5,41 y 25,16, y los valores van de 2,06 a 21,72. Los gráficos de caja y de líneas de cada medida están en \repo{pentaho/evidencias/} (figura~\ref{fig:atipicos}).
 
+\begin{figure}[!tb]
+\centering
+\includegraphics[height=4.2cm]{bloque-1_tea_calculada_caja.png}
 
+\medskip
+\includegraphics[height=4.2cm]{atipicos/atipicos_dispersion_consenso.png}
+\caption{Atípicos de los jóvenes. Arriba: ninguna caja llega a los límites en rojo. Abajo: Polonia 2022 la marcan los tres métodos.}\label{fig:atipicos}
+\end{figure}
 
 Pero un país puede ser normal en cada medida y raro en la combinación, así que, aunque era opcional, aplicamos los tres algoritmos del Tema 6 a cada país y año de los jóvenes, con la TEA calculada, la tasa de autoempleo y la pobreza de los autónomos escaladas con Z-score (70 filas sin huecos). Isolation Forest y LOF van con los parámetros de clase. En DBSCAN, con el \cp{eps} de 0,5 salía como ruido el 93 \% de las filas, y con el gráfico k-distancia lo subimos a 1,15. Como con 70 filas el resultado cambia con los parámetros, solo damos por firmes las marcas de dos o tres métodos. Las de uno se explican en la tabla, pero no las tratamos como atípicos firmes.
 
 \begin{table}[!tb]
 \centering\small
 \caption{Atípicos con varias variables. Ningún dato se borra. Gráficos y detalle en \protect\repo{pentaho/evidencias/atipicos.md}.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.8cm} L L}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.6cm} L L}
 \toprule
 \tit{Atípico} & \tit{Tipo del Tema 6} & \tit{Análisis} & \tit{Decisión} \\
 \midrule
