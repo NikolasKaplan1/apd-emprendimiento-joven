@@ -23,7 +23,7 @@ La pregunta principal se reparte en cuatro preguntas, cada una con datos detrás
 | P1 | ¿Se emprende más o menos en España que en otros países de la UE? | TEA joven calculada con el GEM por persona, de 2015 a 2022. La publicada por país, de 18 a 64 años, sirve para comprobarla |
 | P3 | ¿Qué diferencia de riesgo de pobreza hay entre un joven autónomo y uno asalariado? | Riesgo de pobreza de Eurostat (`ilc_iw01`), hasta 2025 |
 | P4 | ¿Cuánto autoempleo joven hay y dónde? | Autoempleo de Eurostat (`lfsa_egaps`, `yth_empl_040`), hasta 2025 |
-| P5 | ¿Emprenden más los hombres o las mujeres? | TEA del GEM y autoempleo de Eurostat por sexo |
+| P5 | ¿Emprenden más los hombres o las mujeres? | TEA del GEM, y autoempleo y riesgo de pobreza de Eurostat, por sexo |
 
 **P1 compara España con 9 países, no con la UE entera.** El GEM no publica una media europea, así que la TEA solo existe país a país. Son los 9 países de la UE que tienen el GEM por persona los 8 años, de 2015 a 2022. La UE-27 entera sí sale en autoempleo y pobreza (P3 y P4), porque Eurostat la publica.
 
@@ -33,10 +33,10 @@ Al explorar las fuentes planteamos cuatro preguntas más, que se quedan para amp
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/arquitectura-oscuro.png">
-  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM por persona y Eurostat se descargan con scripts de Bash y Python a datos/originales, y el GEM por país se exportó a mano. El job cargar_todo.kjb de Pentaho ejecuta todo en orden. Consulta Wikidata por SPARQL, guarda la respuesta en datos/intermedios y, si responde, la copia a datos/originales, y si falla sigue con la copia de antes. f1 limpia los cuatro bloques y escribe 7 CSV en datos/limpios, f2 une 4 de ellos en datos/unificado/emprendimiento.csv con 1.089 filas, f3 carga los 8 CSV en las tablas stg_ de staging en MySQL y f4 lee staging y carga el almacén, que antes se vacía. Con rdflib, generar_tripletas.py lee territorio.csv y emprendimiento.csv y escribe emprendimiento.ttl con 8.368 tripletas de schema.org.">
+  <img src="docs/arquitectura.png" alt="Arquitectura del proyecto. El GEM por persona y Eurostat se descargan con scripts de Bash y Python a datos/originales, y el GEM por país se exportó a mano. El job cargar_todo.kjb de Pentaho ejecuta todo en orden. Consulta Wikidata por SPARQL, guarda la respuesta en datos/intermedios y, si responde, la copia a datos/originales, y si falla sigue con la copia de antes. f1 limpia los cuatro bloques y escribe 7 CSV en datos/limpios, f2 une 4 de ellos en datos/unificado/emprendimiento.csv con 1.089 filas, f3 carga los 8 CSV en las tablas stg_ de staging en MySQL y f4 lee staging y carga el almacén, que antes se vacía. Con rdflib, generar_tripletas.py lee territorio.csv y emprendimiento.csv y escribe emprendimiento.ttl con 8.368 tripletas de schema.org, que comprueba comprobar_tripletas.py (C1 a C16). El cuaderno visualizaciones.ipynb del Apartado 6 lee el .ttl con SPARQL y dibuja los dos mapas y la gráfica V2.">
 </picture>
 
-Las fuentes abiertas se descargan con scripts (de Bash, y de Python el GEM por persona) y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata y, si responde, guarda la respuesta en `datos/intermedios/` y la copia a `datos/originales/wikidata/`. Si no responde, sigue con la copia que ya había. Después limpia los cuatro bloques (`f1_`) y los unifica en un CSV (`f2_`). La carga en MySQL va en dos pasos. Primero `f3_` lleva a `staging` los ocho CSV (los siete de `datos/limpios/` y el unificado), y después, tras vaciar el almacén, `f4_` carga el almacén en estrella. Por último, `generar_tripletas.py` publica con rdflib el CSV unificado como tripletas de schema.org, y toma de `datos/limpios/territorio.csv` los datos de cada país.
+Las fuentes abiertas se descargan con scripts (de Bash, y de Python el GEM por persona) y se guardan tal cual en `datos/originales/`. Desde ahí todo lo hace Pentaho con un solo job, `cargar_todo.kjb`. Consulta Wikidata y, si responde, guarda la respuesta en `datos/intermedios/` y la copia a `datos/originales/wikidata/`. Si no responde, sigue con la copia que ya había. Después limpia los cuatro bloques (`f1_`) y los unifica en un CSV (`f2_`). La carga en MySQL va en dos pasos. Primero `f3_` lleva a `staging` los ocho CSV (los siete de `datos/limpios/` y el unificado), y después, tras vaciar el almacén, `f4_` carga el almacén en estrella. Por último, `generar_tripletas.py` publica con rdflib el CSV unificado como tripletas de schema.org, y toma de `datos/limpios/territorio.csv` los datos de cada país. `comprobar_tripletas.py` comprueba el `.ttl` (C1 a C16), y el cuaderno del Apartado 6 lo lee con SPARQL para dibujar las dos visualizaciones.
 
 El modelo tiene **un hecho, EMPRENDIMIENTO**, en el que una fila es un país, en un año, para un perfil (sexo y grupo de edad). Las dimensiones son Territorio, Tiempo y Perfil, y Sector se quedó fuera porque en el GEM solo viene en 2020. Se integran el GEM por persona (hasta 2022), el GEM por país (hasta 2025) y Eurostat (hasta 2025). Las decisiones de diseño y de limpieza, con su porqué, están en [`DECISIONES.md`](DECISIONES.md), y lo que hizo cada transformación, con los problemas que encontramos y cómo los resolvimos, en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md).
 
@@ -52,7 +52,7 @@ La tabla relaciona cada apartado del enunciado con su sección de la memoria y c
 | 4. Limpieza, transformación y normalización con Pentaho | 20 % | Apartado 4 | [`pentaho/`](pentaho/README.md), con lo que hizo cada bloque en [`pentaho/EVIDENCIAS.md`](pentaho/EVIDENCIAS.md) |
 | 5. Transformar los datos a tripletas con schema.org | 15 % | Apartado 5 | [`tripletas/emprendimiento.ttl`](tripletas/emprendimiento.ttl), `scripts/generar_tripletas.py` y la [guía del modelo](docs/guia_a5_03-12.pdf) |
 | 6. Visualizar | 10 % | Apartado 6 | [`graficos/visualizaciones.ipynb`](graficos/visualizaciones.ipynb), con el mapa y la gráfica, y la [guía del apartado](docs/guia_a6_07-12.pdf) |
-| 7. Memoria (10 páginas como máximo) | 5 % | `memoria/main.tex` | Se compila con `pdflatex` (ver abajo) |
+| 7. Memoria (10 páginas como máximo) | 5 % | [`memoria/memoria.pdf`](memoria/memoria.pdf) | Su LaTeX, `memoria/main.tex`, se compila con `pdflatex` (ver abajo) |
 | 8. Repositorio reproducible, con licencia y referencias | 5 % | Apartado 8 | Este repositorio |
 
 La exposición y defensa (10 %) está prevista para el 18/12/2026.
@@ -63,7 +63,7 @@ La exposición y defensa (10 %) está prevista para el 18/12/2026.
 
 **Apartado 6.** Las dos visualizaciones salen de las tripletas con SPARQL, después de comprobar que dicen lo mismo que el CSV, y están en un cuaderno, [`graficos/visualizaciones.ipynb`](graficos/visualizaciones.ipynb), que explica cada paso. Cada uno hizo su propuesta en su rama con las mismas comprobaciones (K1 a K9 de la [guía](docs/guia_a6_07-12.pdf)), y el cuaderno junta lo mejor de las cuatro (`DECISIONES.md`, 10/12). Las respuestas a las cuatro preguntas, calculadas con los datos, están en [`graficos/respuestas.md`](graficos/respuestas.md).
 
-**V1** es un mapa del autoempleo joven en 2025 (P4), hecho de las dos formas que vimos en clase: en Wikidata, a partir de la consulta de GLAM Labs con nuestros datos en `VALUES` ([consulta](graficos/v1_mapa_wikidata.rq) y [enlace que abre el mapa](graficos/v1_mapa_wikidata.url)), y con Folium ([mapa interactivo](graficos/v1_mapa_folium.html)). Los dos usan los mismos colores, aptos para daltonismo, y marcan aparte el valor poco fiable de Luxemburgo.
+**V1** es un mapa del autoempleo joven en 2025 (P4), hecho de las dos formas que vimos en clase: en Wikidata, a partir de la consulta de GLAM Labs con nuestros datos en `VALUES` ([consulta](graficos/v1_mapa_wikidata.rq) y [enlace que abre el mapa](graficos/v1_mapa_wikidata.url)), y con Folium ([mapa interactivo](https://htmlpreview.github.io/?https://github.com/NikolasKaplan1/apd-emprendimiento-joven/blob/main/graficos/v1_mapa_folium.html), que GitHub no dibuja y se abre así, o con el botón de Binder de arriba). Los dos usan los mismos colores, aptos para daltonismo, y marcan aparte el valor poco fiable de Luxemburgo.
 
 | V1 en Wikidata | V1 en Folium (el tamaño también crece con la tasa) |
 |---|---|
@@ -257,7 +257,7 @@ Los gráficos del Apartado 4 se rehacen con `python3 scripts/atipicos_varias_var
 ├── sql/                       Modelo de Workbench, scripts de las bases staging y almacen y del usuario apd
 ├── tripletas/                 emprendimiento.ttl, los datos en schema.org
 ├── graficos/                  El cuaderno del Apartado 6 y lo que genera: consulta y enlace de Wikidata, mapa de Folium, gráfica V2 y respuestas
-├── memoria/                   La memoria en LaTeX (main.tex y una sección por apartado) y la versión extendida de los apartados 1 y 2
+├── memoria/                   La memoria en PDF (memoria.pdf), su LaTeX (main.tex y una sección por apartado) y la versión extendida de los apartados 1 y 2
 ├── docs/                      Arquitectura (PNG y su HTML editable), esquema conceptual, diccionario de medidas, diagrama del modelo del A5 y las guías del grupo (PDF y su LaTeX en docs/guias/)
 ├── DECISIONES.md              Cada decisión del grupo, con su fecha y su porqué
 ├── requirements.txt           Librerías de Python de los scripts y del cuaderno
@@ -290,10 +290,14 @@ Lo demás lo hicimos entre los cuatro. Eso incluye la exploración de fuentes, e
 | 16/10 | Explorar todas las columnas y quitar del diseño lo que no tenga datos. Buscar medidas como el capital social. La IA, solo como atributo de empresa |
 | 23/10 | Un solo hecho, EMPRENDIMIENTO, con la persona como dimensión. Empezar sencillo y ampliar si hay datos |
 | 23/10 | Un almacén intermedio (`staging`) antes del almacén final. Pentaho obligatorio y Python solo justificado |
-| 30/10 | Integrar el GEM por persona y por país. Periodo común 2019-2022, salvo fuentes con datos reales más recientes |
+| 30/10 | Integrar el GEM por persona y por país. Periodo común 2019-2022, salvo fuentes con datos reales más recientes. El 06/11 lo ampliamos a 2015-2025 al entrar el GEM por persona mundial, que tiene datos reales desde 2015 ([`DECISIONES.md`](DECISIONES.md)) |
 | 30/10 | Todas las tareas del Apartado 4 son obligatorias. Si una no aplica, se justifica que se ha comprobado |
 | 06/11 | Pentaho también para orquestar. Un dato que falta se consigue o se renuncia a él. Quitar lo que no aporta al problema cuenta como redundancia. Basta con una técnica de características (un *split* ya cumple). Enriquecer es añadir variables valiosas, como la latitud y la longitud. Los atípicos se miran con al menos dos gráficos y la decisión se escribe. Validar rangos, formatos y dominios |
 | 13/11 | El trabajo `.kjb` es el punto 3 del Apartado 4 y es obligatorio. Se hace después de unificar, con un inicio, un *Set variables*, las transformaciones en orden y un fin. Los atípicos ya están cubiertos con la caja y el RIC, y mirar varias variables a la vez es opcional. Hay que explicar por qué la TEA calculada no cuadra con la publicada. Cerrar hasta el Apartado 4 antes de la memoria |
+| 20/11 | Profesor Gustavo: el Apartado 6 tiene que aprovechar lo hecho en el 5, así que las visualizaciones salen de las tripletas |
+| 27/11 | Profesor Gustavo: en el Apartado 5 no hace falta pasarlo todo a tripletas. Basta con lo que responde a las preguntas y con dos o tres clases de schema.org |
+| 01/12 | Con el profesor Gustavo comentamos la licencia y elegimos CC BY 4.0 para los datos elaborados y la memoria, y MIT para el código |
+| 04/12 | Profesor Gustavo, revisión del Apartado 5: añadir un `Dataset` que envuelva los datos (quién los hizo, título y licencia) y relacionar la observación con personas y organizaciones |
 | 06/12 | Revisión del borrador de la memoria (apartados 1 a 4). La pregunta principal y la P3 tienen que hablar de riesgos, no de si emprender «compensa», porque con nuestros datos no se puede medir. Dar el tamaño de la muestra del GEM en cada grupo. Poner en la memoria los gráficos de atípicos que justifican la decisión |
 
 ## Fechas

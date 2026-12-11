@@ -44,7 +44,7 @@ El Tema 3 recomienda claves autogeneradas. Usamos los códigos naturales (\cp{ES
 
 El sistema gestor es \textbf{MySQL 8.4} con tablas InnoDB, que hacen cumplir las claves foráneas. Seguimos el método del Taller 2. El modelo de Workbench (\repo{sql/modelo_almacen.mwb}) genera con \emph{Forward Engineering} los scripts de creación, que no copiamos aquí.
 
-Son dos bases: \cp{staging} (\repo{sql/crear_staging.sql}), con 8 tablas sin claves para los cuatro CSV limpios y la salida de la unificación, y \cp{almacen} (\repo{sql/crear_almacen.sql}), con la estrella y sus tres claves foráneas. \repo{sql/crear_usuario.sql} crea el usuario \cp{apd}, con permisos solo sobre las dos.
+Son dos bases: \cp{staging} (\repo{sql/crear_staging.sql}), con 8 tablas sin claves para los siete CSV limpios (cuatro bloques y tres dimensiones) y la salida de la unificación, y \cp{almacen} (\repo{sql/crear_almacen.sql}), con la estrella y sus tres claves foráneas. \repo{sql/crear_usuario.sql} crea el usuario \cp{apd}, con permisos solo sobre las dos.
 
 Los tipos se eligieron con los valores reales, porque MySQL trabaja en modo estricto, y las medidas admiten \cp{NULL}, ya que un dato que la fuente no publica se deja vacío y nunca a 0. La \cp{tea_calculada} guarda 6 decimales para compararla con la publicada.
 
