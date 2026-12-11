@@ -21,7 +21,7 @@ Para cada clase y propiedad comprobamos en schema.org que existe y que su domini
 
 La observación es el centro. Cada una dice qué variable mide, de qué país es, de qué año y cuánto vale, y si toca, de qué sexo es y si es poco fiable. La variable se define una sola vez, con su fuente y su fórmula en español e inglés. Cada país lleva su código ISO (y \cp{EL}, el de Eurostat, en Grecia). La marca de poco fiable es un solo recurso que comparten las 157 observaciones dudosas, y así no se pierde lo que dice Eurostat. El \cp{Dataset}, que nos pidió el profesor Gustavo para relacionar la observación con personas y organizaciones, envuelve el conjunto: lo crean cuatro \cp{Person}, lo publica la UA y sus fuentes son Eurostat y el GEM (\cp{Organization}). Llega a las observaciones por sus variables y países, porque \cp{isPartOf} solo vale para obras.
 
-El sexo va en \cp{measurementQualifier} con \cp{schema:Male} y \cp{schema:Female}, porque \cp{gender} solo admite \cp{Person} y \cp{SportsTeam}. Las 83 observaciones de la UE-27 apuntan a \cp{wd:Q458}, porque la UE no es un país y así no hace falta otra clase. Como los datos no traen URIs, acuñamos una base con la dirección del repositorio seguida de \cp{/id/}, como vimos en el Tema 8. Esas URIs identifican, pero no abren ninguna página.
+El sexo va en \cp{measurementQualifier} con \cp{schema:Male} y \cp{schema:Female}, porque \cp{gender} solo admite \cp{Person} y \cp{SportsTeam}. Las 83 observaciones de la UE-27 apuntan a \cp{wd:Q458}, porque la UE no es un país y así no hace falta otra clase. Como los datos no traen URIs, acuñamos una base con la dirección del repositorio seguida de \cp{/id/}, como vimos en el Tema 8.
 
 \subsection{Implementación y enriquecimiento}
 
